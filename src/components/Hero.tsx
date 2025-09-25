@@ -1,0 +1,130 @@
+import { Button } from "@/components/ui/button";
+import { Badge } from "@/components/ui/badge";
+import { ArrowDown, Github, Linkedin, Mail, MapPin, Phone } from "lucide-react";
+import profileImage from "@/assets/semir-profile.jpg";
+
+const Hero = () => {
+  const scrollToSection = (sectionId: string) => {
+    document.getElementById(sectionId)?.scrollIntoView({ behavior: 'smooth' });
+  };
+
+  return (
+    <section id="hero" className="min-h-screen flex items-center justify-center bg-gradient-hero relative overflow-hidden">
+      {/* Animated background elements */}
+      <div className="absolute inset-0 opacity-10">
+        <div className="absolute top-20 left-20 w-72 h-72 bg-primary/20 rounded-full blur-3xl animate-pulse"></div>
+        <div className="absolute bottom-20 right-20 w-96 h-96 bg-accent/20 rounded-full blur-3xl animate-pulse delay-1000"></div>
+      </div>
+      
+      <div className="container mx-auto px-6 z-10">
+        <div className="flex flex-col lg:flex-row items-center gap-12">
+          {/* Profile Image */}
+          <div className="flex-shrink-0">
+            <div className="relative">
+              <div className="w-64 h-64 lg:w-80 lg:h-80 rounded-full overflow-hidden shadow-elegant border-4 border-glass">
+                <img 
+                  src={profileImage} 
+                  alt="Semir Kahvedzic - QA Engineer" 
+                  className="w-full h-full object-cover"
+                />
+              </div>
+              <div className="absolute -inset-1 bg-gradient-primary rounded-full opacity-30 blur-xl"></div>
+            </div>
+          </div>
+
+          {/* Content */}
+          <div className="flex-1 text-center lg:text-left">
+            <Badge variant="outline" className="mb-4 text-primary border-primary">
+              Available for Opportunities
+            </Badge>
+            
+            <h1 className="text-4xl lg:text-6xl font-bold mb-6 bg-gradient-primary bg-clip-text text-transparent">
+              Semir Kahvedzic
+            </h1>
+            
+            <h2 className="text-xl lg:text-2xl text-muted-foreground mb-6">
+              Software Quality Assurance Engineer
+            </h2>
+            
+            <p className="text-lg text-muted-foreground mb-8 max-w-2xl leading-relaxed">
+              Specialized in ensuring software reliability and performance through comprehensive testing methodologies. 
+              Expert in security testing, automation, and collaborating with development teams to deliver high-quality products.
+            </p>
+
+            {/* Contact Info */}
+            <div className="flex flex-wrap justify-center lg:justify-start gap-4 mb-8 text-sm text-muted-foreground">
+              <div className="flex items-center gap-2">
+                <Mail size={16} />
+                <span>semirfsk@gmail.com</span>
+              </div>
+              <div className="flex items-center gap-2">
+                <Phone size={16} />
+                <span>061371995</span>
+              </div>
+              <div className="flex items-center gap-2">
+                <MapPin size={16} />
+                <span>Sarajevo, Bosnia</span>
+              </div>
+            </div>
+
+            {/* Action Buttons */}
+            <div className="flex flex-col sm:flex-row gap-4 justify-center lg:justify-start mb-8">
+              <Button 
+                variant="hero" 
+                size="lg"
+                onClick={() => scrollToSection('contact')}
+              >
+                Get In Touch
+              </Button>
+              <Button 
+                variant="outline" 
+                size="lg"
+                onClick={() => scrollToSection('experience')}
+              >
+                View Experience
+              </Button>
+            </div>
+
+            {/* Social Links */}
+            <div className="flex gap-4 justify-center lg:justify-start">
+              <Button 
+                variant="ghost" 
+                size="icon"
+                className="hover:text-primary transition-smooth"
+                asChild
+              >
+                <a href="https://linkedin.com/in/semir-kahvedžić-469482238" target="_blank" rel="noopener noreferrer">
+                  <Linkedin size={20} />
+                </a>
+              </Button>
+              <Button 
+                variant="ghost" 
+                size="icon"
+                className="hover:text-primary transition-smooth"
+                asChild
+              >
+                <a href="mailto:semirfsk@gmail.com">
+                  <Mail size={20} />
+                </a>
+              </Button>
+            </div>
+          </div>
+        </div>
+
+        {/* Scroll indicator */}
+        <div className="absolute bottom-8 left-1/2 transform -translate-x-1/2 animate-bounce">
+          <Button 
+            variant="ghost" 
+            size="icon"
+            onClick={() => scrollToSection('skills')}
+            className="text-muted-foreground hover:text-primary"
+          >
+            <ArrowDown size={24} />
+          </Button>
+        </div>
+      </div>
+    </section>
+  );
+};
+
+export default Hero;
