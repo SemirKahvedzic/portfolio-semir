@@ -1,9 +1,9 @@
 import { Card, CardContent, CardHeader, CardTitle } from "@/components/ui/card";
 import { Badge } from "@/components/ui/badge";
 import { Building, Calendar, MapPin } from "lucide-react";
-import roaringtonLogo from "@/assets/roarington-logo.png";
-import ovrlayLogo from "@/assets/ovrlay-logo.png";
-import weownLogo from "@/assets/weown-logo.png";
+import roaringtonLogo from "@/assets/roarington-real-logo.png";
+import ovrlayLogo from "@/assets/ovrlay-real-logo.png";
+import weownLogo from "@/assets/weown-real-logo.png";
 import gimnazijaLogo from "@/assets/gimnazija-logo.png";
 
 const Experience = () => {
