@@ -7,8 +7,8 @@
 @layer base {
   :root {
     /* Base colors */
-    --background: 0 0% 100%;
-    --foreground: 220 15% 4%;
+    --background: 220 10% 95%;
+    --foreground: 220 15% 15%;
 
     /* Card system */
     --card: 220 15% 8%;
