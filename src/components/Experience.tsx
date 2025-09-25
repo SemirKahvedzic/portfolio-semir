@@ -1,12 +1,17 @@
 import { Card, CardContent, CardHeader, CardTitle } from "@/components/ui/card";
 import { Badge } from "@/components/ui/badge";
 import { Building, Calendar, MapPin } from "lucide-react";
+import roaringtonLogo from "@/assets/roarington-logo.png";
+import ovrlayLogo from "@/assets/ovrlay-logo.png";
+import weownLogo from "@/assets/weown-logo.png";
+import gimnazijaLogo from "@/assets/gimnazija-logo.png";
 
 const Experience = () => {
   const experiences = [
     {
       title: "QA Engineer",
       company: "Roarington by TCCT",
+      logo: roaringtonLogo,
       location: "Sarajevo",
       period: "Mar 2025 - Present",
       current: true,
@@ -16,6 +21,7 @@ const Experience = () => {
     {
       title: "Software Quality Assurance Engineer",
       company: "OVRLAY",
+      logo: ovrlayLogo,
       location: "Sarajevo",
       period: "Dec 2023 - Mar 2025",
       current: false,
@@ -25,6 +31,7 @@ const Experience = () => {
     {
       title: "Software Quality Assurance Tester",
       company: "WeOWN",
+      logo: weownLogo,
       location: "Sarajevo",
       period: "May 2022 - Jun 2024",
       current: false,
@@ -34,6 +41,7 @@ const Experience = () => {
     {
       title: "Technical Support / Content Editor",
       company: "Roarington by TCCT",
+      logo: roaringtonLogo,
       location: "Sarajevo",
       period: "May 2023 - May 2024",
       current: false,
@@ -45,6 +53,7 @@ const Experience = () => {
   const education = {
     title: "High School",
     institution: "IV Gimnazija",
+    logo: gimnazijaLogo,
     location: "Sarajevo",
     period: "Jan 2007 - Jan 2011"
   };
@@ -75,27 +84,36 @@ const Experience = () => {
                 <Card className="lg:ml-16 bg-glass border-glass backdrop-blur-glass hover:shadow-card transition-smooth">
                   <CardHeader>
                     <div className="flex flex-col lg:flex-row lg:items-center lg:justify-between gap-4">
-                      <div>
-                        <CardTitle className="text-xl text-foreground flex items-center gap-2">
-                          {exp.title}
-                          {exp.current && (
-                            <Badge variant="default" className="bg-success text-success-foreground">
-                              Current
-                            </Badge>
-                          )}
-                        </CardTitle>
-                        <div className="flex items-center gap-4 text-muted-foreground mt-2">
-                          <div className="flex items-center gap-1">
-                            <Building size={16} />
-                            <span className="font-medium">{exp.company}</span>
-                          </div>
-                          <div className="flex items-center gap-1">
-                            <MapPin size={16} />
-                            <span>{exp.location}</span>
-                          </div>
-                          <div className="flex items-center gap-1">
-                            <Calendar size={16} />
-                            <span>{exp.period}</span>
+                      <div className="flex items-start gap-4">
+                        <div className="flex-shrink-0">
+                          <img 
+                            src={exp.logo} 
+                            alt={`${exp.company} logo`} 
+                            className="w-12 h-12 rounded-lg object-contain bg-background/50 p-2" 
+                          />
+                        </div>
+                        <div>
+                          <CardTitle className="text-xl text-foreground flex items-center gap-2">
+                            {exp.title}
+                            {exp.current && (
+                              <Badge variant="default" className="bg-success text-success-foreground">
+                                Current
+                              </Badge>
+                            )}
+                          </CardTitle>
+                          <div className="flex flex-col sm:flex-row sm:items-center gap-2 sm:gap-4 text-muted-foreground mt-2">
+                            <div className="flex items-center gap-1">
+                              <Building size={16} />
+                              <span className="font-medium">{exp.company}</span>
+                            </div>
+                            <div className="flex items-center gap-1">
+                              <MapPin size={16} />
+                              <span>{exp.location}</span>
+                            </div>
+                            <div className="flex items-center gap-1">
+                              <Calendar size={16} />
+                              <span>{exp.period}</span>
+                            </div>
                           </div>
                         </div>
                       </div>
@@ -130,19 +148,28 @@ const Experience = () => {
           </h3>
           <Card className="bg-glass border-glass backdrop-blur-glass max-w-2xl mx-auto">
             <CardHeader>
-              <CardTitle className="text-foreground">{education.title}</CardTitle>
-              <div className="flex items-center gap-4 text-muted-foreground">
-                <div className="flex items-center gap-1">
-                  <Building size={16} />
-                  <span className="font-medium">{education.institution}</span>
-                </div>
-                <div className="flex items-center gap-1">
-                  <MapPin size={16} />
-                  <span>{education.location}</span>
-                </div>
-                <div className="flex items-center gap-1">
-                  <Calendar size={16} />
-                  <span>{education.period}</span>
+              <div className="flex items-center gap-4">
+                <img 
+                  src={education.logo} 
+                  alt={`${education.institution} logo`} 
+                  className="w-12 h-12 rounded-lg object-contain bg-background/50 p-2" 
+                />
+                <div>
+                  <CardTitle className="text-foreground">{education.title}</CardTitle>
+                  <div className="flex flex-col sm:flex-row sm:items-center gap-2 sm:gap-4 text-muted-foreground mt-2">
+                    <div className="flex items-center gap-1">
+                      <Building size={16} />
+                      <span className="font-medium">{education.institution}</span>
+                    </div>
+                    <div className="flex items-center gap-1">
+                      <MapPin size={16} />
+                      <span>{education.location}</span>
+                    </div>
+                    <div className="flex items-center gap-1">
+                      <Calendar size={16} />
+                      <span>{education.period}</span>
+                    </div>
+                  </div>
                 </div>
               </div>
             </CardHeader>
