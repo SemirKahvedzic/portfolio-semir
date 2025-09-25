@@ -38,7 +38,7 @@ const Hero = () => {
             </Badge>
             
             <h1 className="text-4xl lg:text-6xl font-bold mb-6 bg-gradient-primary bg-clip-text text-transparent">
-              Semir Kahvedzic
+              Semir Kahvedzic - QA Engineer
             </h1>
             
             <h2 className="text-xl lg:text-2xl text-muted-foreground mb-6">
