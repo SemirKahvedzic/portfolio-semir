@@ -18,7 +18,7 @@ const Hero = () => {
       <div className="container mx-auto px-6 z-10">
         <div className="flex flex-col lg:flex-row items-center gap-12">
           {/* Profile Image */}
-          <div className="flex-shrink-0">
+          <div className="flex-shrink-0 mt-16 sm:mt-8 lg:mt-0">
             <div className="relative">
               <div className="w-64 h-64 lg:w-80 lg:h-80 rounded-full overflow-hidden shadow-elegant border-4 border-glass">
                 <img src={profileImage} alt="Semir Kahvedzic - QA Engineer" className="w-full h-full object-cover" />
