@@ -41,7 +41,7 @@ const HeroAnimatedBackground = () => {
 
     // Create hero-focused particles
     const createHeroParticles = () => {
-      const colors = ['rgba(168, 85, 247, 0.3)', 'rgba(59, 130, 246, 0.3)', 'rgba(16, 185, 129, 0.3)'];
+      const colors = ['rgba(168, 85, 247, 0.6)', 'rgba(59, 130, 246, 0.6)', 'rgba(16, 185, 129, 0.6)'];
       
       for (let i = 0; i < 30; i++) {
         const x = Math.random() * canvas.width;
@@ -53,8 +53,8 @@ const HeroAnimatedBackground = () => {
           baseY: y,
           vx: (Math.random() - 0.5) * 0.3,
           vy: (Math.random() - 0.5) * 0.3,
-          size: Math.random() * 2 + 0.5,
-          opacity: Math.random() * 0.4 + 0.1,
+          size: Math.random() * 3 + 1,
+          opacity: Math.random() * 0.7 + 0.3,
           color: colors[Math.floor(Math.random() * colors.length)],
           angle: Math.random() * Math.PI * 2
         });
@@ -86,7 +86,7 @@ const HeroAnimatedBackground = () => {
         if (particle.baseY > canvas.height + 20) particle.baseY = -20;
 
         // Breathing opacity effect
-        const breathingOpacity = particle.opacity * (0.7 + 0.3 * Math.sin(time * 2 + particle.angle));
+        const breathingOpacity = particle.opacity * (0.8 + 0.4 * Math.sin(time * 2 + particle.angle));
 
         // Draw particle with glow effect
         ctx.save();
@@ -95,7 +95,7 @@ const HeroAnimatedBackground = () => {
         // Glow
         ctx.beginPath();
         ctx.arc(particle.x, particle.y, particle.size * 3, 0, Math.PI * 2);
-        ctx.fillStyle = particle.color.replace('0.3', '0.1');
+        ctx.fillStyle = particle.color.replace('0.6', '0.2');
         ctx.fill();
         
         // Core
@@ -113,9 +113,9 @@ const HeroAnimatedBackground = () => {
             const dy = particle.y - otherParticle.y;
             const distance = Math.sqrt(dx * dx + dy * dy);
 
-            if (distance < 100) {
+            if (distance < 120) {
               ctx.save();
-              ctx.globalAlpha = (1 - distance / 100) * 0.15;
+              ctx.globalAlpha = (1 - distance / 120) * 0.25;
               ctx.beginPath();
               ctx.moveTo(particle.x, particle.y);
               ctx.lineTo(otherParticle.x, otherParticle.y);
@@ -142,7 +142,7 @@ const HeroAnimatedBackground = () => {
     <canvas
       ref={canvasRef}
       className="absolute inset-0 pointer-events-none"
-      style={{ opacity: 0.7 }}
+      style={{ opacity: 1 }}
     />
   );
 };
