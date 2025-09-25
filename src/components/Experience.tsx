@@ -2,7 +2,7 @@ import { Card, CardContent, CardHeader, CardTitle } from "@/components/ui/card";
 import { Badge } from "@/components/ui/badge";
 import { Building, Calendar, MapPin } from "lucide-react";
 import roaringtonLogo from "@/assets/roarington-logo-new.png";
-import ovrlayLogo from "@/assets/ovrlay-real-logo.png";
+import ovrlayLogo from "@/assets/ovrlay-logo-new.png";
 import weownLogo from "@/assets/weown-real-logo.png";
 import gimnazijaLogo from "@/assets/gimnazija-logo.png";
 
