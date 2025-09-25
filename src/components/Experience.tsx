@@ -90,6 +90,8 @@ const Experience = () => {
                             src={exp.logo} 
                             alt={`${exp.company} logo`} 
                             className="w-16 h-16 rounded-lg object-contain bg-background/50 p-2" 
+                            width="64" 
+                            height="64"
                           />
                         </div>
                         <div>
