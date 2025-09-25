@@ -1,7 +1,7 @@
 import { Button } from "@/components/ui/button";
 import { Badge } from "@/components/ui/badge";
 import { ArrowDown, Github, Linkedin, Mail, MapPin, Phone } from "lucide-react";
-import profileImage from "@/assets/semir-profile.jpg";
+import profileImage from "@/assets/profile-new.jpg";
 
 const Hero = () => {
   const scrollToSection = (sectionId: string) => {
