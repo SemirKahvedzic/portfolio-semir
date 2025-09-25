@@ -37,8 +37,8 @@ const Hero = () => {
               ✨ Available for Opportunities
             </Badge>
             
-            <h1 className="text-4xl lg:text-6xl font-bold mb-6 bg-gradient-primary bg-clip-text text-transparent animate-fade-in hover:scale-105 transition-all duration-500 cursor-default relative">
-              <span className="relative z-10 hover:drop-shadow-[0_0_20px_rgba(168,85,247,0.5)] transition-all duration-300">
+            <h1 className="text-4xl lg:text-6xl font-bold mb-6 text-foreground animate-fade-in hover:scale-105 transition-all duration-500 cursor-default relative">
+              <span className="relative z-10 bg-gradient-to-r from-foreground via-primary to-accent bg-clip-text text-transparent hover:drop-shadow-[0_0_20px_rgba(96,165,250,0.6)] transition-all duration-300">
                 Semir Kahvedzic
               </span>
             </h1>
