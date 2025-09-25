@@ -2,14 +2,13 @@ import { Button } from "@/components/ui/button";
 import { Badge } from "@/components/ui/badge";
 import { ArrowDown, Github, Linkedin, Mail, MapPin, Phone } from "lucide-react";
 import profileImage from "@/assets/profile-new.jpg";
-
 const Hero = () => {
   const scrollToSection = (sectionId: string) => {
-    document.getElementById(sectionId)?.scrollIntoView({ behavior: 'smooth' });
+    document.getElementById(sectionId)?.scrollIntoView({
+      behavior: 'smooth'
+    });
   };
-
-  return (
-    <section id="hero" className="min-h-screen flex items-center justify-center bg-gradient-hero relative overflow-hidden">
+  return <section id="hero" className="min-h-screen flex items-center justify-center bg-gradient-hero relative overflow-hidden">
       {/* Animated background elements */}
       <div className="absolute inset-0 opacity-10">
         <div className="absolute top-20 left-20 w-72 h-72 bg-primary/20 rounded-full blur-3xl animate-pulse"></div>
@@ -22,13 +21,9 @@ const Hero = () => {
           <div className="flex-shrink-0">
             <div className="relative">
               <div className="w-64 h-64 lg:w-80 lg:h-80 rounded-full overflow-hidden shadow-elegant border-4 border-glass">
-                <img 
-                  src={profileImage} 
-                  alt="Semir Kahvedzic - QA Engineer" 
-                  className="w-full h-full object-cover"
-                />
+                <img src={profileImage} alt="Semir Kahvedzic - QA Engineer" className="w-full h-full object-cover" />
               </div>
-              <div className="absolute -inset-1 bg-gradient-primary rounded-full opacity-30 blur-xl"></div>
+              <div className="absolute -inset-1 bg-gradient-primary rounded-full opacity-30 "></div>
             </div>
           </div>
 
@@ -69,40 +64,22 @@ const Hero = () => {
 
             {/* Action Buttons */}
             <div className="flex flex-col sm:flex-row gap-4 justify-center lg:justify-start mb-8">
-              <Button 
-                variant="hero" 
-                size="lg"
-                onClick={() => scrollToSection('contact')}
-              >
+              <Button variant="hero" size="lg" onClick={() => scrollToSection('contact')}>
                 Get In Touch
               </Button>
-              <Button 
-                variant="outline" 
-                size="lg"
-                onClick={() => scrollToSection('experience')}
-              >
+              <Button variant="outline" size="lg" onClick={() => scrollToSection('experience')}>
                 View Experience
               </Button>
             </div>
 
             {/* Social Links */}
             <div className="flex gap-4 justify-center lg:justify-start">
-              <Button 
-                variant="ghost" 
-                size="icon"
-                className="hover:text-primary transition-smooth"
-                asChild
-              >
+              <Button variant="ghost" size="icon" className="hover:text-primary transition-smooth" asChild>
                 <a href="https://linkedin.com/in/semir-kahvedžić-469482238" target="_blank" rel="noopener noreferrer">
                   <Linkedin size={20} />
                 </a>
               </Button>
-              <Button 
-                variant="ghost" 
-                size="icon"
-                className="hover:text-primary transition-smooth"
-                asChild
-              >
+              <Button variant="ghost" size="icon" className="hover:text-primary transition-smooth" asChild>
                 <a href="mailto:semirfsk@gmail.com">
                   <Mail size={20} />
                 </a>
@@ -113,18 +90,11 @@ const Hero = () => {
 
         {/* Scroll indicator */}
         <div className="absolute bottom-8 left-1/2 transform -translate-x-1/2 animate-bounce">
-          <Button 
-            variant="ghost" 
-            size="icon"
-            onClick={() => scrollToSection('skills')}
-            className="text-muted-foreground hover:text-primary"
-          >
+          <Button variant="ghost" size="icon" onClick={() => scrollToSection('skills')} className="text-muted-foreground hover:text-primary">
             <ArrowDown size={24} />
           </Button>
         </div>
       </div>
-    </section>
-  );
+    </section>;
 };
-
 export default Hero;
