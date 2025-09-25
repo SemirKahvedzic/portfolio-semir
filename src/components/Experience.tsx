@@ -148,28 +148,19 @@ const Experience = () => {
           </h3>
           <Card className="bg-glass border-glass backdrop-blur-glass max-w-2xl mx-auto">
             <CardHeader>
-              <div className="flex items-center gap-4">
-                <img 
-                  src={education.logo} 
-                  alt={`${education.institution} logo`} 
-                  className="w-16 h-16 rounded-lg object-contain bg-background/50 p-2" 
-                />
-                <div>
-                  <CardTitle className="text-foreground">{education.title}</CardTitle>
-                  <div className="flex flex-col sm:flex-row sm:items-center gap-2 sm:gap-4 text-muted-foreground mt-2">
-                    <div className="flex items-center gap-1">
-                      <Building size={16} />
-                      <span className="font-medium">{education.institution}</span>
-                    </div>
-                    <div className="flex items-center gap-1">
-                      <MapPin size={16} />
-                      <span>{education.location}</span>
-                    </div>
-                    <div className="flex items-center gap-1">
-                      <Calendar size={16} />
-                      <span>{education.period}</span>
-                    </div>
-                  </div>
+              <CardTitle className="text-foreground">{education.title}</CardTitle>
+              <div className="flex flex-col sm:flex-row sm:items-center gap-2 sm:gap-4 text-muted-foreground mt-2">
+                <div className="flex items-center gap-1">
+                  <Building size={16} />
+                  <span className="font-medium">{education.institution}</span>
+                </div>
+                <div className="flex items-center gap-1">
+                  <MapPin size={16} />
+                  <span>{education.location}</span>
+                </div>
+                <div className="flex items-center gap-1">
+                  <Calendar size={16} />
+                  <span>{education.period}</span>
                 </div>
               </div>
             </CardHeader>
