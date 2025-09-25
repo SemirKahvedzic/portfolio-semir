@@ -89,7 +89,7 @@ const Experience = () => {
                           <img 
                             src={exp.logo} 
                             alt={`${exp.company} logo`} 
-                            className="w-12 h-12 rounded-lg object-contain bg-background/50 p-2" 
+                            className="w-16 h-16 rounded-lg object-contain bg-background/50 p-2" 
                           />
                         </div>
                         <div>
@@ -152,7 +152,7 @@ const Experience = () => {
                 <img 
                   src={education.logo} 
                   alt={`${education.institution} logo`} 
-                  className="w-12 h-12 rounded-lg object-contain bg-background/50 p-2" 
+                  className="w-16 h-16 rounded-lg object-contain bg-background/50 p-2" 
                 />
                 <div>
                   <CardTitle className="text-foreground">{education.title}</CardTitle>
