@@ -1,6 +1,6 @@
 import { Button } from "@/components/ui/button";
 import { Card, CardContent, CardHeader, CardTitle } from "@/components/ui/card";
-import { Mail, Phone, MapPin, Linkedin, Calendar } from "lucide-react";
+import { Mail, Phone, MapPin, Linkedin, Instagram, Calendar } from "lucide-react";
 
 const Contact = () => {
   const contactInfo = [
@@ -27,6 +27,12 @@ const Contact = () => {
       label: "LinkedIn",
       value: "linkedin.com/in/semir-kahvedžić-469482238",
       href: "https://linkedin.com/in/semir-kahvedžić-469482238"
+    },
+    {
+      icon: <Instagram className="w-5 h-5" />,
+      label: "Instagram",
+      value: "instagram.com/semirkhv",
+      href: "https://www.instagram.com/semirkhv/"
     }
   ];
 
