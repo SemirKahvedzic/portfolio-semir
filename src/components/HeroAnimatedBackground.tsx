@@ -1,0 +1,150 @@
+import { useEffect, useRef } from 'react';
+
+const HeroAnimatedBackground = () => {
+  const canvasRef = useRef<HTMLCanvasElement>(null);
+
+  useEffect(() => {
+    const canvas = canvasRef.current;
+    if (!canvas) return;
+
+    const ctx = canvas.getContext('2d');
+    if (!ctx) return;
+
+    // Set canvas size to match hero section
+    const resizeCanvas = () => {
+      const heroSection = canvas.parentElement;
+      if (heroSection) {
+        canvas.width = heroSection.offsetWidth;
+        canvas.height = heroSection.offsetHeight;
+      }
+    };
+    resizeCanvas();
+
+    const resizeObserver = new ResizeObserver(resizeCanvas);
+    if (canvas.parentElement) {
+      resizeObserver.observe(canvas.parentElement);
+    }
+
+    // Particle system optimized for hero section
+    const particles: Array<{
+      x: number;
+      y: number;
+      vx: number;
+      vy: number;
+      size: number;
+      opacity: number;
+      color: string;
+      angle: number;
+      baseX: number;
+      baseY: number;
+    }> = [];
+
+    // Create hero-focused particles
+    const createHeroParticles = () => {
+      const colors = ['rgba(168, 85, 247, 0.3)', 'rgba(59, 130, 246, 0.3)', 'rgba(16, 185, 129, 0.3)'];
+      
+      for (let i = 0; i < 30; i++) {
+        const x = Math.random() * canvas.width;
+        const y = Math.random() * canvas.height;
+        particles.push({
+          x,
+          y,
+          baseX: x,
+          baseY: y,
+          vx: (Math.random() - 0.5) * 0.3,
+          vy: (Math.random() - 0.5) * 0.3,
+          size: Math.random() * 2 + 0.5,
+          opacity: Math.random() * 0.4 + 0.1,
+          color: colors[Math.floor(Math.random() * colors.length)],
+          angle: Math.random() * Math.PI * 2
+        });
+      }
+    };
+
+    createHeroParticles();
+
+    let time = 0;
+
+    // Animation loop
+    const animate = () => {
+      ctx.clearRect(0, 0, canvas.width, canvas.height);
+      time += 0.01;
+
+      particles.forEach((particle, index) => {
+        // Gentle orbital motion around base position
+        particle.x = particle.baseX + Math.sin(time + particle.angle) * 30;
+        particle.y = particle.baseY + Math.cos(time + particle.angle) * 20;
+
+        // Slow drift
+        particle.baseX += particle.vx;
+        particle.baseY += particle.vy;
+
+        // Boundary wrapping
+        if (particle.baseX < -20) particle.baseX = canvas.width + 20;
+        if (particle.baseX > canvas.width + 20) particle.baseX = -20;
+        if (particle.baseY < -20) particle.baseY = canvas.height + 20;
+        if (particle.baseY > canvas.height + 20) particle.baseY = -20;
+
+        // Breathing opacity effect
+        const breathingOpacity = particle.opacity * (0.7 + 0.3 * Math.sin(time * 2 + particle.angle));
+
+        // Draw particle with glow effect
+        ctx.save();
+        ctx.globalAlpha = breathingOpacity;
+        
+        // Glow
+        ctx.beginPath();
+        ctx.arc(particle.x, particle.y, particle.size * 3, 0, Math.PI * 2);
+        ctx.fillStyle = particle.color.replace('0.3', '0.1');
+        ctx.fill();
+        
+        // Core
+        ctx.beginPath();
+        ctx.arc(particle.x, particle.y, particle.size, 0, Math.PI * 2);
+        ctx.fillStyle = particle.color;
+        ctx.fill();
+        
+        ctx.restore();
+
+        // Draw subtle connections to nearby particles
+        particles.forEach((otherParticle, otherIndex) => {
+          if (index !== otherIndex) {
+            const dx = particle.x - otherParticle.x;
+            const dy = particle.y - otherParticle.y;
+            const distance = Math.sqrt(dx * dx + dy * dy);
+
+            if (distance < 100) {
+              ctx.save();
+              ctx.globalAlpha = (1 - distance / 100) * 0.15;
+              ctx.beginPath();
+              ctx.moveTo(particle.x, particle.y);
+              ctx.lineTo(otherParticle.x, otherParticle.y);
+              ctx.strokeStyle = 'rgba(168, 85, 247, 0.5)';
+              ctx.lineWidth = 0.5;
+              ctx.stroke();
+              ctx.restore();
+            }
+          }
+        });
+      });
+
+      requestAnimationFrame(animate);
+    };
+
+    animate();
+
+    return () => {
+      resizeObserver.disconnect();
+    };
+  }, []);
+
+  return (
+    <canvas
+      ref={canvasRef}
+      className="absolute inset-0 pointer-events-none"
+      style={{ opacity: 0.7 }}
+    />
+  );
+};
+
+export default HeroAnimatedBackground;
