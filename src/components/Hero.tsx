@@ -29,8 +29,8 @@ const Hero = () => {
 
           {/* Content */}
           <div className="flex-1 text-center lg:text-left">
-            <Badge variant="outline" className="mb-4 text-primary border-primary">
-              Available for Opportunities
+            <Badge className="mb-4 bg-green-500/20 text-green-400 border border-green-400/30 animate-pulse shadow-[0_0_20px_rgba(34,197,94,0.3)]">
+              ✨ Available for Opportunities
             </Badge>
             
             <h1 className="text-4xl lg:text-6xl font-bold mb-6 bg-gradient-primary bg-clip-text text-transparent">

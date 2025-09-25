@@ -50,7 +50,7 @@ const Navigation = () => {
                 key={item.id}
                 variant="ghost"
                 onClick={() => scrollToSection(item.id)}
-                className="text-foreground hover:text-primary transition-smooth"
+                className="text-foreground hover:text-accent hover:bg-accent/10 transition-smooth"
               >
                 {item.label}
               </Button>
@@ -77,7 +77,7 @@ const Navigation = () => {
                   key={item.id}
                   variant="ghost"
                   onClick={() => scrollToSection(item.id)}
-                  className="w-full text-left justify-start text-foreground hover:text-primary transition-smooth"
+                  className="w-full text-left justify-start text-foreground hover:text-accent hover:bg-accent/10 transition-smooth"
                 >
                   {item.label}
                 </Button>
