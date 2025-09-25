@@ -79,7 +79,7 @@ const Hero = () => {
             </div>
 
             {/* Social Links */}
-            <div className="flex gap-4 justify-center lg:justify-start">
+            <div className="flex gap-4 justify-center lg:justify-start mt-2.5 mb-2.5">
               <Button variant="ghost" size="icon" className="hover:text-primary transition-smooth" asChild>
                 <a href="https://linkedin.com/in/semir-kahvedžić-469482238" target="_blank" rel="noopener noreferrer">
                   <Linkedin size={20} />
