@@ -23,7 +23,7 @@ const Hero = () => {
               <div className="w-64 h-64 lg:w-80 lg:h-80 rounded-full overflow-hidden shadow-elegant border-4 border-glass">
                 <img src={profileImage} alt="Semir Kahvedzic - QA Engineer" className="w-full h-full object-cover" />
               </div>
-              <div className="absolute -inset-1 bg-gradient-primary rounded-full opacity-30 "></div>
+              
             </div>
           </div>
 
