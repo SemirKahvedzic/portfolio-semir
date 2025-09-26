@@ -1,8 +1,7 @@
 import { Button } from "@/components/ui/button";
 import { Badge } from "@/components/ui/badge";
 import { ArrowDown, Github, Linkedin, Mail, MapPin, Phone } from "lucide-react";
-import profileImage from "@/assets/profile-final-optimized.webp";
-import profileImageMobile from "@/assets/profile-final-mobile.webp";
+import profileImage from "@/assets/profile-new.webp";
 import HeroAnimatedBackground from "@/components/HeroAnimatedBackground";
 const Hero = () => {
   const scrollToSection = (sectionId: string) => {
@@ -26,19 +25,16 @@ const Hero = () => {
           <div className="flex-shrink-0 mt-16 sm:mt-8 lg:mt-0">
             <div className="relative">
               <div className="w-64 h-64 lg:w-80 lg:h-80 rounded-full overflow-hidden shadow-elegant border-4 border-glass">
-                <picture>
-                  <source media="(max-width: 768px)" srcSet={profileImageMobile} />
-                  <img 
-                    src={profileImage} 
-                    alt="Semir Kahvedzic - QA Engineer" 
-                    className="w-full h-full object-cover" 
-                    width="320" 
-                    height="320" 
-                    title="Semir Kahvedzic - Quality Assurance Engineer Profile Photo" 
-                    loading="eager" 
-                    fetchPriority="high" 
-                  />
-                </picture>
+                <img 
+                  src={profileImage} 
+                  alt="Semir Kahvedzic - QA Engineer" 
+                  className="w-full h-full object-cover" 
+                  width="320" 
+                  height="320" 
+                  title="Semir Kahvedzic - Quality Assurance Engineer Profile Photo" 
+                  loading="eager" 
+                  fetchPriority="high" 
+                />
               </div>
               
             </div>
