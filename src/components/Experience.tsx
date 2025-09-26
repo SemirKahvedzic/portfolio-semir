@@ -70,77 +70,74 @@ const Experience = () => {
           </p>
         </div>
 
-        {/* Experience Timeline - Alternating Layout */}
-        <div className="relative max-w-6xl mx-auto">
-          {/* Central line */}
-          <div className="absolute left-1/2 transform -translate-x-1/2 top-0 bottom-0 w-1 bg-gradient-primary shadow-[0_0_15px_hsl(var(--primary)/0.5)] hidden lg:block"></div>
+        {/* Experience Timeline - Simple Clean Design */}
+        <div className="relative">
+          {/* Simple timeline line */}
+          <div className="absolute left-8 top-0 bottom-0 w-0.5 bg-border hidden lg:block"></div>
           
-          <div className="space-y-12 lg:space-y-16">
+          <div className="space-y-8">
             {experiences.map((exp, index) => (
-              <div key={index} className={`relative flex items-center ${index % 2 === 0 ? 'lg:justify-start' : 'lg:justify-end'}`}>
-                {/* Central dot */}
-                <div className="absolute left-1/2 transform -translate-x-1/2 w-8 h-8 bg-gradient-primary rounded-full border-4 border-background shadow-[0_0_20px_hsl(var(--primary)/0.7)] hidden lg:block z-10"></div>
+              <div key={index} className="relative">
+                {/* Simple timeline dot */}
+                <div className="absolute left-6 w-4 h-4 bg-primary rounded-full border-2 border-background hidden lg:block"></div>
                 
-                {/* Card */}
-                <div className={`w-full lg:w-7/12 ${index % 2 === 0 ? 'lg:pr-8' : 'lg:pl-8'}`}>
-                  <Card className="bg-glass border-glass backdrop-blur-glass hover:shadow-card transition-smooth">
-                    <CardHeader>
-                      <div className="flex items-start gap-4">
-                        <div className="flex-shrink-0">
-                          <img 
-                            src={exp.logo} 
-                            alt={`${exp.company} logo`} 
-                            className="w-16 h-16 rounded-lg object-contain bg-background/50 p-2" 
-                            width="64" 
-                            height="64"
-                            title={`${exp.company} company logo`}
-                            loading="lazy"
-                          />
-                        </div>
-                        <div>
-                          <CardTitle className="text-xl text-foreground flex items-center gap-2">
-                            {exp.title}
-                            {exp.current && (
-                              <Badge variant="default" className="bg-success text-success-foreground">
-                                Current
-                              </Badge>
-                            )}
-                          </CardTitle>
-                          <div className="flex flex-col sm:flex-row sm:items-center gap-2 sm:gap-4 text-muted-foreground mt-2">
-                            <div className="flex items-center gap-1">
-                              <Building size={16} />
-                              <span className="font-medium">{exp.company}</span>
-                            </div>
-                            <div className="flex items-center gap-1">
-                              <MapPin size={16} />
-                              <span>{exp.location}</span>
-                            </div>
-                            <div className="flex items-center gap-1">
-                              <Calendar size={16} />
-                              <span>{exp.period}</span>
-                            </div>
+                <Card className="lg:ml-16 bg-card border-border hover:shadow-lg transition-shadow">
+                  <CardHeader>
+                    <div className="flex items-start gap-4">
+                      <div className="flex-shrink-0">
+                        <img 
+                          src={exp.logo} 
+                          alt={`${exp.company} logo`} 
+                          className="w-16 h-16 rounded-lg object-contain bg-background/50 p-2" 
+                          width="64" 
+                          height="64"
+                          title={`${exp.company} company logo`}
+                          loading="lazy"
+                        />
+                      </div>
+                      <div>
+                        <CardTitle className="text-xl text-foreground flex items-center gap-2">
+                          {exp.title}
+                          {exp.current && (
+                            <Badge variant="default" className="bg-success text-success-foreground">
+                              Current
+                            </Badge>
+                          )}
+                        </CardTitle>
+                        <div className="flex flex-col sm:flex-row sm:items-center gap-2 sm:gap-4 text-muted-foreground mt-2">
+                          <div className="flex items-center gap-1">
+                            <Building size={16} />
+                            <span className="font-medium">{exp.company}</span>
+                          </div>
+                          <div className="flex items-center gap-1">
+                            <MapPin size={16} />
+                            <span>{exp.location}</span>
+                          </div>
+                          <div className="flex items-center gap-1">
+                            <Calendar size={16} />
+                            <span>{exp.period}</span>
                           </div>
                         </div>
                       </div>
-                    </CardHeader>
-                    <CardContent>
-                      <p className="text-muted-foreground mb-4 leading-relaxed">
-                        {exp.description}
-                      </p>
-                      <div className="flex flex-wrap gap-2">
-                        {exp.technologies.map((tech, techIndex) => (
-                          <Badge 
-                            key={techIndex} 
-                            variant="secondary"
-                            className="bg-secondary/50 hover:bg-primary hover:text-primary-foreground transition-smooth"
-                          >
-                            {tech}
-                          </Badge>
-                        ))}
-                      </div>
-                    </CardContent>
-                  </Card>
-                </div>
+                    </div>
+                  </CardHeader>
+                  <CardContent>
+                    <p className="text-muted-foreground mb-4 leading-relaxed">
+                      {exp.description}
+                    </p>
+                    <div className="flex flex-wrap gap-2">
+                      {exp.technologies.map((tech, techIndex) => (
+                        <Badge 
+                          key={techIndex} 
+                          variant="secondary"
+                          className="bg-secondary/50 hover:bg-primary hover:text-primary-foreground transition-colors"
+                        >
+                          {tech}
+                        </Badge>
+                      ))}
+                    </div>
+                  </CardContent>
+                </Card>
               </div>
             ))}
           </div>
@@ -151,7 +148,7 @@ const Experience = () => {
           <h3 className="text-2xl font-bold mb-6 text-center bg-gradient-primary bg-clip-text text-transparent">
             Education
           </h3>
-          <Card className="bg-glass border-glass backdrop-blur-glass max-w-2xl mx-auto">
+          <Card className="bg-card border-border max-w-2xl mx-auto">
             <CardHeader>
               <CardTitle className="text-foreground">{education.title}</CardTitle>
               <div className="flex flex-col sm:flex-row sm:items-center gap-2 sm:gap-4 text-muted-foreground mt-2">
