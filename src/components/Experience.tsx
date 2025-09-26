@@ -82,7 +82,7 @@ const Experience = () => {
                 <div className="absolute left-1/2 transform -translate-x-1/2 w-8 h-8 bg-gradient-primary rounded-full border-4 border-background shadow-[0_0_20px_hsl(var(--primary)/0.7)] hidden lg:block z-10"></div>
                 
                 {/* Card */}
-                <div className={`w-full lg:w-5/12 ${index % 2 === 0 ? 'lg:pr-8' : 'lg:pl-8'}`}>
+                <div className={`w-full lg:w-7/12 ${index % 2 === 0 ? 'lg:pr-8' : 'lg:pl-8'}`}>
                   <Card className="bg-glass border-glass backdrop-blur-glass hover:shadow-card transition-smooth">
                     <CardHeader>
                       <div className="flex items-start gap-4">
