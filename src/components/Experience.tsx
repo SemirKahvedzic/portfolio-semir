@@ -3,7 +3,7 @@ import { Badge } from "@/components/ui/badge";
 import { Building, Calendar, MapPin, Award, ExternalLink } from "lucide-react";
 import { Button } from "@/components/ui/button";
 import roaringtonLogo from "@/assets/roarington-logo-new.webp";
-import ovrlayLogo from "@/assets/ovrlay-logo-new.webp";
+import ovrlayLogo from "@/assets/ovrlay-logo-new.png";
 import weownLogo from "@/assets/weown-real-logo.webp";
 import gimnazijaLogo from "@/assets/gimnazija-logo.png";
 
