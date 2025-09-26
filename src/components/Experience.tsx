@@ -53,14 +53,6 @@ const Experience = () => {
 
   const certificates = [
     {
-      title: "Google Cybersecurity Professional Certificate",
-      issuer: "Google",
-      date: "Feb 27, 2024",
-      description: "Completed 8 courses covering foundations of cybersecurity, risk management, networks, Linux, SQL, SIEM tools, IDS, Python automation, and job preparation.",
-      file: "https://www.coursera.org/account/accomplishments/specialization/EY4EJY3GAA5R",
-      skills: ["Python", "Linux", "SQL", "SIEM", "IDS", "Risk Management"]
-    },
-    {
       title: "Web Application Pentesting Learning Path",
       issuer: "TryHackMe",
       date: "Sep 12, 2025",
@@ -77,6 +69,14 @@ const Experience = () => {
       skills: ["Security Fundamentals", "Risk Assessment", "Security Policies"]
     },
     {
+      title: "Search Engine Optimization and Content Marketing",
+      issuer: "IBM",
+      date: "Aug 1, 2025",
+      description: "Digital marketing course covering SEO strategies and content marketing best practices.",
+      file: "https://www.coursera.org/account/accomplishments/verify/165V6VXTRHL2",
+      skills: ["SEO", "Content Marketing", "Digital Marketing"]
+    },
+    {
       title: "Playwright Python and Pytest for Web Automation Testing",
       issuer: "Packt",
       date: "Apr 26, 2025",
@@ -85,12 +85,12 @@ const Experience = () => {
       skills: ["Playwright", "Python", "Pytest", "Test Automation"]
     },
     {
-      title: "Search Engine Optimization and Content Marketing",
-      issuer: "IBM",
-      date: "Aug 1, 2025",
-      description: "Digital marketing course covering SEO strategies and content marketing best practices.",
-      file: "https://www.coursera.org/account/accomplishments/verify/165V6VXTRHL2",
-      skills: ["SEO", "Content Marketing", "Digital Marketing"]
+      title: "Google Cybersecurity Professional Certificate",
+      issuer: "Google",
+      date: "Feb 27, 2024",
+      description: "Completed 8 courses covering foundations of cybersecurity, risk management, networks, Linux, SQL, SIEM tools, IDS, Python automation, and job preparation.",
+      file: "https://www.coursera.org/account/accomplishments/specialization/EY4EJY3GAA5R",
+      skills: ["Python", "Linux", "SQL", "SIEM", "IDS", "Risk Management"]
     },
     {
       title: "Quality Assurance Certification",
