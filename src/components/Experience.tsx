@@ -91,6 +91,14 @@ const Experience = () => {
       description: "Digital marketing course covering SEO strategies and content marketing best practices.",
       file: "https://www.coursera.org/account/accomplishments/verify/165V6VXTRHL2",
       skills: ["SEO", "Content Marketing", "Digital Marketing"]
+    },
+    {
+      title: "Quality Assurance Certification",
+      issuer: "freeCodeCamp",
+      date: "2024",
+      description: "Comprehensive quality assurance certification covering testing methodologies, automation, and best practices in software quality assurance.",
+      file: "https://www.freecodecamp.org/certification/kahvedzic-semir/quality-assurance-v7",
+      skills: ["Quality Assurance", "Testing Methodologies", "Test Automation", "Software Testing"]
     }
   ];
 
