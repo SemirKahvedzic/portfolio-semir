@@ -57,23 +57,23 @@ const Experience = () => {
       issuer: "Google",
       date: "Feb 27, 2024",
       description: "Completed 8 courses covering foundations of cybersecurity, risk management, networks, Linux, SQL, SIEM tools, IDS, Python automation, and job preparation.",
-      file: "/certificates/Google_Cybersecurity.pdf",
+      file: "https://www.coursera.org/account/accomplishments/specialization/EY4EJY3GAA5R",
       skills: ["Python", "Linux", "SQL", "SIEM", "IDS", "Risk Management"]
     },
     {
       title: "Web Application Pentesting Learning Path",
-      issuer: "Cybersecurity Training Provider",
+      issuer: "TryHackMe",
       date: "Sep 12, 2025",
       description: "31 hours 53 minutes of comprehensive web application penetration testing training.",
-      file: "/certificates/Web_Application_Pentesting.pdf",
+      file: "https://tryhackme-certificates.s3-eu-west-1.amazonaws.com/THM-W0KR2LMB4O.pdf",
       skills: ["Penetration Testing", "Web Security", "Vulnerability Assessment"]
     },
     {
       title: "Cyber Security 101 Learning Path",
-      issuer: "Cybersecurity Training Provider",
+      issuer: "TryHackMe",
       date: "Aug 28, 2025",
       description: "45 hours 53 minutes of foundational cybersecurity knowledge and practices.",
-      file: "/certificates/Cyber_Security_101.pdf",
+      file: "https://tryhackme-certificates.s3-eu-west-1.amazonaws.com/THM-HLX9OKCHI7.pdf",
       skills: ["Security Fundamentals", "Risk Assessment", "Security Policies"]
     },
     {
@@ -81,7 +81,7 @@ const Experience = () => {
       issuer: "Packt",
       date: "Apr 26, 2025",
       description: "Comprehensive course on web automation testing using Playwright, Python, and Pytest frameworks.",
-      file: "/certificates/Playwright_Python_and_Pytest_for_Web_Automation_Testing.pdf",
+      file: "https://www.coursera.org/account/accomplishments/verify/C4XTJV2P8YYY?utm_source=link&utm_medium=certificate&utm_content=cert_image&utm_campaign=sharing_cta&utm_product=course",
       skills: ["Playwright", "Python", "Pytest", "Test Automation"]
     },
     {
@@ -89,7 +89,7 @@ const Experience = () => {
       issuer: "IBM",
       date: "Aug 1, 2025",
       description: "Digital marketing course covering SEO strategies and content marketing best practices.",
-      file: "/certificates/Search_Engine_Optimization_and_Content.pdf",
+      file: "https://www.coursera.org/account/accomplishments/verify/165V6VXTRHL2",
       skills: ["SEO", "Content Marketing", "Digital Marketing"]
     }
   ];
