@@ -12,15 +12,16 @@ const HeroAnimatedBackground = () => {
 
     // Set canvas size to match hero section
     const resizeCanvas = () => {
-      const heroSection = canvas.parentElement;
-      if (heroSection) {
-        canvas.width = heroSection.offsetWidth;
-        canvas.height = heroSection.offsetHeight;
-      }
+      // Use window dimensions to avoid forced reflow from reading offsetWidth/offsetHeight
+      canvas.width = window.innerWidth;
+      canvas.height = window.innerHeight;
     };
     resizeCanvas();
 
-    const resizeObserver = new ResizeObserver(resizeCanvas);
+    const resizeObserver = new ResizeObserver(() => {
+      // Use requestAnimationFrame to defer layout reads and prevent forced reflow
+      requestAnimationFrame(resizeCanvas);
+    });
     if (canvas.parentElement) {
       resizeObserver.observe(canvas.parentElement);
     }
