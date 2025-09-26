@@ -16,14 +16,6 @@ export default defineConfig(({ mode }) => ({
     },
   },
   build: {
-    // Optimize build for better compression
-    minify: 'terser',
-    terserOptions: {
-      compress: {
-        drop_console: true,
-        drop_debugger: true,
-      },
-    },
     // Disable source maps in production to avoid serving .tsx files
     sourcemap: false,
     rollupOptions: {
