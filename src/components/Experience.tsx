@@ -209,7 +209,12 @@ const Experience = () => {
               <Card key={index} className="bg-card border-border hover:shadow-lg transition-shadow">
                 <CardHeader>
                   <div className="flex items-start justify-between">
-                    <Award className="w-8 h-8 text-primary flex-shrink-0" />
+                    <div className="flex items-start gap-[13px]">
+                      <Award className="w-8 h-8 text-primary flex-shrink-0" />
+                      <CardTitle className="text-lg text-foreground leading-tight">
+                        {cert.title}
+                      </CardTitle>
+                    </div>
                     <Button
                       variant="ghost"
                       size="icon"
@@ -221,9 +226,6 @@ const Experience = () => {
                       </a>
                     </Button>
                   </div>
-                  <CardTitle className="text-lg text-foreground leading-tight">
-                    {cert.title}
-                  </CardTitle>
                   <div className="flex flex-col gap-1 text-sm text-muted-foreground">
                     <div className="flex items-center gap-1">
                       <Building size={14} />
