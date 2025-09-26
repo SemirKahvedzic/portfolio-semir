@@ -72,8 +72,6 @@ const Experience = () => {
 
         {/* Experience Timeline */}
         <div className="relative">
-          {/* Timeline line */}
-          <div className="absolute left-7 top-0 bottom-0 w-1 bg-gradient-primary shadow-[0_0_20px_hsl(var(--primary)/0.6)] hidden lg:block before:absolute before:inset-0 before:bg-gradient-primary before:blur-md before:opacity-75"></div>
           
           <div className="space-y-8">
             {experiences.map((exp, index) => (
