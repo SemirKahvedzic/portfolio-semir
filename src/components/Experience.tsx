@@ -70,23 +70,21 @@ const Experience = () => {
           </p>
         </div>
 
-        {/* Experience Timeline */}
-        <div className="relative">
+        {/* Experience Timeline - Alternating Layout */}
+        <div className="relative max-w-6xl mx-auto">
+          {/* Central line */}
+          <div className="absolute left-1/2 transform -translate-x-1/2 top-0 bottom-0 w-1 bg-gradient-primary shadow-[0_0_15px_hsl(var(--primary)/0.5)] hidden lg:block"></div>
           
-          <div className="space-y-8">
+          <div className="space-y-12 lg:space-y-16">
             {experiences.map((exp, index) => (
-              <div key={index} className="relative">
-                {/* Line segment to next bullet */}
-                {index < experiences.length - 1 && (
-                  <div className="absolute left-7 top-3 w-1 h-20 bg-gradient-primary shadow-[0_0_20px_hsl(var(--primary)/0.6)] hidden lg:block before:absolute before:inset-0 before:bg-gradient-primary before:blur-md before:opacity-75"></div>
-                )}
+              <div key={index} className={`relative flex items-center ${index % 2 === 0 ? 'lg:justify-start' : 'lg:justify-end'}`}>
+                {/* Central dot */}
+                <div className="absolute left-1/2 transform -translate-x-1/2 w-8 h-8 bg-gradient-primary rounded-full border-4 border-background shadow-[0_0_20px_hsl(var(--primary)/0.7)] hidden lg:block z-10"></div>
                 
-                {/* Timeline dot */}
-                <div className="absolute left-5 w-6 h-6 bg-gradient-primary rounded-full border-4 border-background shadow-[0_0_25px_hsl(var(--primary)/0.8)] hidden lg:block before:absolute before:inset-0 before:bg-gradient-primary before:rounded-full before:blur-lg before:opacity-90 animate-pulse"></div>
-                
-                <Card className="lg:ml-16 bg-glass border-glass backdrop-blur-glass hover:shadow-card transition-smooth">
-                  <CardHeader>
-                    <div className="flex flex-col lg:flex-row lg:items-center lg:justify-between gap-4">
+                {/* Card */}
+                <div className={`w-full lg:w-5/12 ${index % 2 === 0 ? 'lg:pr-8' : 'lg:pl-8'}`}>
+                  <Card className="bg-glass border-glass backdrop-blur-glass hover:shadow-card transition-smooth">
+                    <CardHeader>
                       <div className="flex items-start gap-4">
                         <div className="flex-shrink-0">
                           <img 
@@ -124,25 +122,25 @@ const Experience = () => {
                           </div>
                         </div>
                       </div>
-                    </div>
-                  </CardHeader>
-                  <CardContent>
-                    <p className="text-muted-foreground mb-4 leading-relaxed">
-                      {exp.description}
-                    </p>
-                    <div className="flex flex-wrap gap-2">
-                      {exp.technologies.map((tech, techIndex) => (
-                        <Badge 
-                          key={techIndex} 
-                          variant="secondary"
-                          className="bg-secondary/50 hover:bg-primary hover:text-primary-foreground transition-smooth"
-                        >
-                          {tech}
-                        </Badge>
-                      ))}
-                    </div>
-                  </CardContent>
-                </Card>
+                    </CardHeader>
+                    <CardContent>
+                      <p className="text-muted-foreground mb-4 leading-relaxed">
+                        {exp.description}
+                      </p>
+                      <div className="flex flex-wrap gap-2">
+                        {exp.technologies.map((tech, techIndex) => (
+                          <Badge 
+                            key={techIndex} 
+                            variant="secondary"
+                            className="bg-secondary/50 hover:bg-primary hover:text-primary-foreground transition-smooth"
+                          >
+                            {tech}
+                          </Badge>
+                        ))}
+                      </div>
+                    </CardContent>
+                  </Card>
+                </div>
               </div>
             ))}
           </div>
