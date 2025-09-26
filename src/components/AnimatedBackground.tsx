@@ -37,7 +37,7 @@ const AnimatedBackground = () => {
     const createParticles = () => {
       const colors = ['rgba(168, 85, 247, 0.4)', 'rgba(59, 130, 246, 0.4)', 'rgba(16, 185, 129, 0.4)'];
       
-      for (let i = 0; i < 50; i++) {
+      for (let i = 0; i < 35; i++) {
         particles.push({
           x: Math.random() * canvas.width,
           y: Math.random() * canvas.height,
@@ -60,8 +60,13 @@ const AnimatedBackground = () => {
     };
     window.addEventListener('mousemove', handleMouseMove);
 
-    // Animation loop
-    const animate = () => {
+    // Animation loop with frame limiting
+    let lastTime = 0;
+    const targetFPS = 30;
+    const frameInterval = 1000 / targetFPS;
+    
+    const animate = (currentTime: number) => {
+      if (currentTime - lastTime >= frameInterval) {
       ctx.clearRect(0, 0, canvas.width, canvas.height);
 
       particles.forEach((particle, index) => {
@@ -112,11 +117,14 @@ const AnimatedBackground = () => {
           }
         });
       });
+      
+      lastTime = currentTime;
+      }
 
       requestAnimationFrame(animate);
     };
 
-    animate();
+    animate(0);
 
     return () => {
       window.removeEventListener('resize', deferredResize);

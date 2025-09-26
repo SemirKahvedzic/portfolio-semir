@@ -44,7 +44,7 @@ const HeroAnimatedBackground = () => {
     const createHeroParticles = () => {
       const colors = ['rgba(168, 85, 247, 0.6)', 'rgba(59, 130, 246, 0.6)', 'rgba(16, 185, 129, 0.6)'];
       
-      for (let i = 0; i < 30; i++) {
+      for (let i = 0; i < 20; i++) {
         const x = Math.random() * canvas.width;
         const y = Math.random() * canvas.height;
         particles.push({
@@ -66,8 +66,13 @@ const HeroAnimatedBackground = () => {
 
     let time = 0;
 
-    // Animation loop
-    const animate = () => {
+    // Animation loop with frame limiting
+    let lastTime = 0;
+    const targetFPS = 30;
+    const frameInterval = 1000 / targetFPS;
+
+    const animate = (currentTime: number) => {
+      if (currentTime - lastTime >= frameInterval) {
       ctx.clearRect(0, 0, canvas.width, canvas.height);
       time += 0.01;
 
@@ -128,11 +133,14 @@ const HeroAnimatedBackground = () => {
           }
         });
       });
+      
+      lastTime = currentTime;
+      }
 
       requestAnimationFrame(animate);
     };
 
-    animate();
+    animate(0);
 
     return () => {
       resizeObserver.disconnect();
