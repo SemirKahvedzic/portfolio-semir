@@ -78,11 +78,11 @@ const Experience = () => {
           <div className="space-y-8">
             {experiences.map((exp, index) => (
               <div key={index} className="relative">
-                {/* Timeline dot - shiny for first item */}
-                <div className={`absolute left-6 w-4 h-4 rounded-full border-2 border-background hidden lg:block ${
+                {/* Timeline dot - larger and shiny for first item */}
+                <div className={`absolute border-2 border-background rounded-full hidden lg:block ${
                   index === 0 
-                    ? 'bg-gradient-primary shadow-[0_0_20px_hsl(var(--primary)/0.6)] animate-pulse' 
-                    : 'bg-primary'
+                    ? 'left-5 w-6 h-6 bg-gradient-primary shadow-[0_0_20px_hsl(var(--primary)/0.6)] animate-pulse' 
+                    : 'left-6 w-4 h-4 bg-primary'
                 }`}></div>
                 
                 <Card className="lg:ml-16 bg-card border-border hover:shadow-lg transition-shadow">
