@@ -73,13 +73,13 @@ const Experience = () => {
         {/* Experience Timeline */}
         <div className="relative">
           {/* Timeline line */}
-          <div className="absolute left-8 top-0 bottom-0 w-0.5 bg-gradient-primary shadow-glow hidden lg:block before:absolute before:inset-0 before:bg-gradient-primary before:blur-sm before:opacity-50"></div>
+          <div className="absolute left-7 top-0 bottom-0 w-1 bg-gradient-primary shadow-[0_0_20px_hsl(var(--primary)/0.6)] hidden lg:block before:absolute before:inset-0 before:bg-gradient-primary before:blur-md before:opacity-75"></div>
           
           <div className="space-y-8">
             {experiences.map((exp, index) => (
               <div key={index} className="relative">
                 {/* Timeline dot */}
-                <div className="absolute left-6 w-4 h-4 bg-gradient-primary rounded-full border-4 border-background shadow-glow hidden lg:block before:absolute before:inset-0 before:bg-gradient-primary before:rounded-full before:blur-sm before:opacity-75 animate-pulse"></div>
+                <div className="absolute left-5 w-6 h-6 bg-gradient-primary rounded-full border-4 border-background shadow-[0_0_25px_hsl(var(--primary)/0.8)] hidden lg:block before:absolute before:inset-0 before:bg-gradient-primary before:rounded-full before:blur-lg before:opacity-90 animate-pulse"></div>
                 
                 <Card className="lg:ml-16 bg-glass border-glass backdrop-blur-glass hover:shadow-card transition-smooth">
                   <CardHeader>
