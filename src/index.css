@@ -19,7 +19,7 @@
     --popover-foreground: 220 15% 96%;
 
     /* Brand colors - Professional tech blue/purple */
-    --primary: 240 100% 65%;
+    --primary: 240 100% 70%;
     --primary-foreground: 220 15% 4%;
     --primary-glow: 250 100% 75%;
 
@@ -38,7 +38,7 @@
     /* Status colors */
     --destructive: 0 84% 60%;
     --destructive-foreground: 210 40% 98%;
-    --success: 142 76% 36%;
+    --success: 142 76% 30%;
     --success-foreground: 210 40% 98%;
 
     /* UI elements */
