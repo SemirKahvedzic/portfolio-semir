@@ -78,7 +78,7 @@ const Experience = () => {
               <div key={index} className="relative">
                 {/* Line segment to next bullet */}
                 {index < experiences.length - 1 && (
-                  <div className="absolute left-7 top-8 w-1 h-16 bg-gradient-primary shadow-[0_0_20px_hsl(var(--primary)/0.6)] hidden lg:block before:absolute before:inset-0 before:bg-gradient-primary before:blur-md before:opacity-75"></div>
+                  <div className="absolute left-7 top-3 w-1 h-20 bg-gradient-primary shadow-[0_0_20px_hsl(var(--primary)/0.6)] hidden lg:block before:absolute before:inset-0 before:bg-gradient-primary before:blur-md before:opacity-75"></div>
                 )}
                 
                 {/* Timeline dot */}
