@@ -16,7 +16,11 @@ const AnimatedBackground = () => {
       canvas.height = window.innerHeight;
     };
     resizeCanvas();
-    window.addEventListener('resize', resizeCanvas);
+    
+    const deferredResize = () => {
+      requestAnimationFrame(resizeCanvas);
+    };
+    window.addEventListener('resize', deferredResize);
 
     // Particle system
     const particles: Array<{
@@ -115,7 +119,7 @@ const AnimatedBackground = () => {
     animate();
 
     return () => {
-      window.removeEventListener('resize', resizeCanvas);
+      window.removeEventListener('resize', deferredResize);
       window.removeEventListener('mousemove', handleMouseMove);
     };
   }, []);
