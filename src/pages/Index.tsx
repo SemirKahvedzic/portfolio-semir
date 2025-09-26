@@ -1,22 +1,29 @@
+import { Suspense, lazy } from "react";
 import Navigation from "@/components/Navigation";
 import Hero from "@/components/Hero";
-import Skills from "@/components/Skills";
-import Experience from "@/components/Experience";
-import Contact from "@/components/Contact";
-import AnimatedBackground from "@/components/AnimatedBackground";
-import FloatingElements from "@/components/FloatingElements";
+
+// Lazy load non-critical components to improve Speed Index
+const Skills = lazy(() => import("@/components/Skills"));
+const Experience = lazy(() => import("@/components/Experience"));
+const Contact = lazy(() => import("@/components/Contact"));
+const AnimatedBackground = lazy(() => import("@/components/AnimatedBackground"));
+const FloatingElements = lazy(() => import("@/components/FloatingElements"));
 
 const Index = () => {
   return (
     <div className="min-h-screen bg-background relative">
-      <AnimatedBackground />
-      <FloatingElements />
+      <Suspense fallback={null}>
+        <AnimatedBackground />
+        <FloatingElements />
+      </Suspense>
       <div className="relative z-10">
         <Navigation />
         <Hero />
-        <Skills />
-        <Experience />
-        <Contact />
+        <Suspense fallback={<div className="h-screen" />}>
+          <Skills />
+          <Experience />
+          <Contact />
+        </Suspense>
       </div>
     </div>
   );
