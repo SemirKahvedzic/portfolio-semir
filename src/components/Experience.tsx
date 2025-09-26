@@ -95,7 +95,7 @@ const Experience = () => {
     {
       title: "Quality Assurance Certification",
       issuer: "freeCodeCamp",
-      date: "2024",
+      date: "2022",
       description: "Comprehensive quality assurance certification covering testing methodologies, automation, and best practices in software quality assurance.",
       file: "https://www.freecodecamp.org/certification/kahvedzic-semir/quality-assurance-v7",
       skills: ["Quality Assurance", "Testing Methodologies", "Test Automation", "Software Testing"]
