@@ -1,21 +1,16 @@
-import { lazy, Suspense } from "react";
 import Navigation from "@/components/Navigation";
 import Hero from "@/components/Hero";
 import Skills from "@/components/Skills";
 import Experience from "@/components/Experience";
 import Contact from "@/components/Contact";
-
-// Lazy load animated components to reduce initial bundle size
-const AnimatedBackground = lazy(() => import("@/components/AnimatedBackground"));
-const FloatingElements = lazy(() => import("@/components/FloatingElements"));
+import AnimatedBackground from "@/components/AnimatedBackground";
+import FloatingElements from "@/components/FloatingElements";
 
 const Index = () => {
   return (
     <div className="min-h-screen bg-background relative">
-      <Suspense fallback={null}>
-        <AnimatedBackground />
-        <FloatingElements />
-      </Suspense>
+      <AnimatedBackground />
+      <FloatingElements />
       <div className="relative z-10">
         <Navigation />
         <Hero />
