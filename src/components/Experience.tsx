@@ -216,7 +216,7 @@ const Experience = () => {
                       className="h-8 w-8 text-muted-foreground hover:text-primary"
                       asChild
                     >
-                      <a href={cert.file} target="_blank" rel="noopener noreferrer">
+                      <a href={cert.file} target="_blank" rel="noopener noreferrer" aria-label={`View ${cert.title} certificate`}>
                         <ExternalLink size={16} />
                       </a>
                     </Button>

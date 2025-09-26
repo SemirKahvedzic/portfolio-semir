@@ -81,12 +81,12 @@ const Hero = () => {
             {/* Social Links */}
             <div className="flex gap-4 justify-center lg:justify-start mt-2.5 mb-2.5">
               <Button variant="ghost" size="icon" className="hover:text-primary transition-smooth" asChild>
-                <a href="https://linkedin.com/in/semir-kahvedžić-469482238" target="_blank" rel="noopener noreferrer">
+                <a href="https://linkedin.com/in/semir-kahvedžić-469482238" target="_blank" rel="noopener noreferrer" aria-label="Visit LinkedIn profile">
                   <Linkedin size={20} />
                 </a>
               </Button>
               <Button variant="ghost" size="icon" className="hover:text-primary transition-smooth" asChild>
-                <a href="mailto:semirfsk@gmail.com">
+                <a href="mailto:semirfsk@gmail.com" aria-label="Send email">
                   <Mail size={20} />
                 </a>
               </Button>
