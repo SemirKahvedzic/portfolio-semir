@@ -96,7 +96,7 @@ const Hero = () => {
 
         {/* Scroll indicator */}
         <div className="absolute bottom-8 left-1/2 -translate-x-1/2 animate-bounce hidden lg:block">
-          <Button variant="ghost" size="icon" onClick={() => scrollToSection('skills')} className="text-muted-foreground hover:text-primary">
+          <Button variant="ghost" size="icon" onClick={() => scrollToSection('skills')} className="text-muted-foreground hover:text-primary" aria-label="Scroll to skills section">
             <ArrowDown size={24} />
           </Button>
         </div>
