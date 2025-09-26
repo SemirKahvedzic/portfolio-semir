@@ -1,6 +1,7 @@
 import { Card, CardContent, CardHeader, CardTitle } from "@/components/ui/card";
 import { Badge } from "@/components/ui/badge";
-import { Building, Calendar, MapPin } from "lucide-react";
+import { Building, Calendar, MapPin, Award, ExternalLink } from "lucide-react";
+import { Button } from "@/components/ui/button";
 import roaringtonLogo from "@/assets/roarington-logo-new.png";
 import ovrlayLogo from "@/assets/ovrlay-logo-new.png";
 import weownLogo from "@/assets/weown-real-logo.png";
@@ -47,6 +48,49 @@ const Experience = () => {
       current: false,
       description: "Provided technical and customer support using platforms like HubSpot, Zendesk, and MetaMask. Managed content editing and supported various technical operations.",
       technologies: ["HubSpot", "Zendesk", "MetaMask", "Technical Support", "Content Management"]
+    }
+  ];
+
+  const certificates = [
+    {
+      title: "Google Cybersecurity Professional Certificate",
+      issuer: "Google",
+      date: "Feb 27, 2024",
+      description: "Completed 8 courses covering foundations of cybersecurity, risk management, networks, Linux, SQL, SIEM tools, IDS, Python automation, and job preparation.",
+      file: "/certificates/Google_Cybersecurity.pdf",
+      skills: ["Python", "Linux", "SQL", "SIEM", "IDS", "Risk Management"]
+    },
+    {
+      title: "Web Application Pentesting Learning Path",
+      issuer: "Cybersecurity Training Provider",
+      date: "Sep 12, 2025",
+      description: "31 hours 53 minutes of comprehensive web application penetration testing training.",
+      file: "/certificates/Web_Application_Pentesting.pdf",
+      skills: ["Penetration Testing", "Web Security", "Vulnerability Assessment"]
+    },
+    {
+      title: "Cyber Security 101 Learning Path",
+      issuer: "Cybersecurity Training Provider",
+      date: "Aug 28, 2025",
+      description: "45 hours 53 minutes of foundational cybersecurity knowledge and practices.",
+      file: "/certificates/Cyber_Security_101.pdf",
+      skills: ["Security Fundamentals", "Risk Assessment", "Security Policies"]
+    },
+    {
+      title: "Playwright Python and Pytest for Web Automation Testing",
+      issuer: "Packt",
+      date: "Apr 26, 2025",
+      description: "Comprehensive course on web automation testing using Playwright, Python, and Pytest frameworks.",
+      file: "/certificates/Playwright_Python_and_Pytest_for_Web_Automation_Testing.pdf",
+      skills: ["Playwright", "Python", "Pytest", "Test Automation"]
+    },
+    {
+      title: "Search Engine Optimization and Content Marketing",
+      issuer: "IBM",
+      date: "Aug 1, 2025",
+      description: "Digital marketing course covering SEO strategies and content marketing best practices.",
+      file: "/certificates/Search_Engine_Optimization_and_Content.pdf",
+      skills: ["SEO", "Content Marketing", "Digital Marketing"]
     }
   ];
 
@@ -143,6 +187,63 @@ const Experience = () => {
                   </CardContent>
                 </Card>
               </div>
+            ))}
+          </div>
+        </div>
+
+        {/* Certificates Section */}
+        <div className="mt-20">
+          <h3 className="text-2xl font-bold mb-6 text-center bg-gradient-primary bg-clip-text text-transparent">
+            Certifications & Training
+          </h3>
+          <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-6">
+            {certificates.map((cert, index) => (
+              <Card key={index} className="bg-card border-border hover:shadow-lg transition-shadow">
+                <CardHeader>
+                  <div className="flex items-start justify-between">
+                    <Award className="w-8 h-8 text-primary flex-shrink-0" />
+                    <Button
+                      variant="ghost"
+                      size="icon"
+                      className="h-8 w-8 text-muted-foreground hover:text-primary"
+                      asChild
+                    >
+                      <a href={cert.file} target="_blank" rel="noopener noreferrer">
+                        <ExternalLink size={16} />
+                      </a>
+                    </Button>
+                  </div>
+                  <CardTitle className="text-lg text-foreground leading-tight">
+                    {cert.title}
+                  </CardTitle>
+                  <div className="flex flex-col gap-1 text-sm text-muted-foreground">
+                    <div className="flex items-center gap-1">
+                      <Building size={14} />
+                      <span className="font-medium">{cert.issuer}</span>
+                    </div>
+                    <div className="flex items-center gap-1">
+                      <Calendar size={14} />
+                      <span>{cert.date}</span>
+                    </div>
+                  </div>
+                </CardHeader>
+                <CardContent>
+                  <p className="text-muted-foreground text-sm mb-3 leading-relaxed">
+                    {cert.description}
+                  </p>
+                  <div className="flex flex-wrap gap-1">
+                    {cert.skills.map((skill, skillIndex) => (
+                      <Badge 
+                        key={skillIndex} 
+                        variant="secondary"
+                        className="text-xs bg-secondary/50 hover:bg-primary hover:text-primary-foreground transition-colors"
+                      >
+                        {skill}
+                      </Badge>
+                    ))}
+                  </div>
+                </CardContent>
+              </Card>
             ))}
           </div>
         </div>
