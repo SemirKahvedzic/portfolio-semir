@@ -1,7 +1,6 @@
 import { Button } from "@/components/ui/button";
 import { Badge } from "@/components/ui/badge";
 import { ArrowDown, Github, Linkedin, Mail, MapPin, Phone } from "lucide-react";
-import profileImage from "@/assets/profile-new-optimized.webp";
 import HeroAnimatedBackground from "@/components/HeroAnimatedBackground";
 const Hero = () => {
   const scrollToSection = (sectionId: string) => {
@@ -26,7 +25,7 @@ const Hero = () => {
             <div className="relative">
               <div className="w-64 h-64 lg:w-80 lg:h-80 rounded-full overflow-hidden shadow-elegant border-4 border-glass">
                 <img 
-                  src={profileImage} 
+                  src="/profile-hero.webp" 
                   alt="Semir Kahvedzic - QA Engineer" 
                   className="w-full h-full object-cover" 
                   width="320" 
