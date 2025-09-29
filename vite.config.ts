@@ -14,6 +14,7 @@ export default defineConfig(({ mode }) => ({
     alias: {
       "@": path.resolve(__dirname, "./src"),
     },
+    extensions: ['.mjs', '.js', '.mts', '.ts', '.jsx', '.tsx', '.json']
   },
   build: {
     // Disable source maps in production to avoid serving .tsx files
@@ -24,7 +25,23 @@ export default defineConfig(({ mode }) => ({
           vendor: ['react', 'react-dom'],
           ui: ['@radix-ui/react-accordion', '@radix-ui/react-dialog', '@radix-ui/react-dropdown-menu'],
         },
+        // Ensure proper file extensions for compiled output
+        entryFileNames: '[name]-[hash].js',
+        chunkFileNames: '[name]-[hash].js',
+        assetFileNames: (assetInfo) => {
+          if (assetInfo.name?.endsWith('.css')) {
+            return '[name]-[hash].css';
+          }
+          return '[name]-[hash][extname]';
+        }
       },
     },
+    // Ensure proper handling of different file types
+    assetsInclude: ['**/*.webp', '**/*.png', '**/*.jpg', '**/*.jpeg', '**/*.gif', '**/*.svg'],
   },
+  // Add explicit MIME type handling
+  optimizeDeps: {
+    include: ['react', 'react-dom'],
+    extensions: ['.mjs', '.js', '.ts', '.jsx', '.tsx']
+  }
 }));
