@@ -6,34 +6,34 @@
 
 @layer base {
   :root {
-    /* Base colors */
+    /* Base colors - Improved contrast */
     --background: 220 15% 4%;
-    --foreground: 220 15% 96%;
+    --foreground: 220 15% 98%;
 
-    /* Card system */
+    /* Card system - Better contrast */
     --card: 220 15% 8%;
-    --card-foreground: 220 15% 94%;
+    --card-foreground: 220 15% 96%;
 
     /* Interactive elements */
     --popover: 220 15% 10%;
-    --popover-foreground: 220 15% 96%;
+    --popover-foreground: 220 15% 98%;
 
     /* Brand colors - Professional tech blue/purple */
     --primary: 240 100% 70%;
-    --primary-foreground: 220 15% 4%;
+    --primary-foreground: 220 15% 2%;
     --primary-glow: 250 100% 75%;
 
-    /* Secondary palette */
+    /* Secondary palette - Enhanced contrast */
     --secondary: 220 15% 12%;
-    --secondary-foreground: 220 15% 90%;
+    --secondary-foreground: 220 15% 95%;
 
-    /* Muted elements */
+    /* Muted elements - Significantly improved contrast */
     --muted: 220 15% 10%;
-    --muted-foreground: 220 10% 60%;
+    --muted-foreground: 220 10% 75%;
 
     /* Accent colors */
     --accent: 260 100% 70%;
-    --accent-foreground: 220 15% 4%;
+    --accent-foreground: 220 15% 2%;
 
     /* Status colors */
     --destructive: 0 84% 60%;
