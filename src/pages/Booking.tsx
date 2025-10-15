@@ -33,7 +33,7 @@ const Booking = () => {
           <div className="bg-card rounded-lg shadow-lg p-6">
             {/* Cal.com inline widget */}
             <div
-              data-cal-link="your-username/30min"
+              data-cal-link="semir-kahvedzic-kmfakz"
               data-cal-config='{"theme":"dark"}'
               style={{ minWidth: "320px", height: "700px" }}
             ></div>
