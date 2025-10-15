@@ -6,7 +6,7 @@ const Footer = () => {
       <div className="container mx-auto px-6">
         <div className="text-center text-muted-foreground">
           <p className="text-sm">
-            © {currentYear} All rights reserved by Semir Kahvedzic
+            © {currentYear} Semir Kahvedžić. All rights reserved.
           </p>
         </div>
       </div>
