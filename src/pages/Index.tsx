@@ -1,6 +1,7 @@
 import { Suspense, lazy } from "react";
 import Navigation from "@/components/Navigation";
 import Hero from "@/components/Hero";
+import Footer from "@/components/Footer";
 
 // Lazy load non-critical components to improve Speed Index
 const Skills = lazy(() => import("@/components/Skills"));
@@ -24,6 +25,7 @@ const Index = () => {
           <Experience />
           <Contact />
         </Suspense>
+        <Footer />
       </div>
     </div>
   );
