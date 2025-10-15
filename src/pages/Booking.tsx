@@ -3,14 +3,16 @@ import Navigation from "@/components/Navigation";
 
 const Booking = () => {
   useEffect(() => {
-    // Load Calendly widget script
+    // Load Cal.com widget script
     const script = document.createElement("script");
-    script.src = "https://assets.calendly.com/assets/external/widget.js";
+    script.src = "https://app.cal.com/embed/embed.js";
     script.async = true;
     document.body.appendChild(script);
 
     return () => {
-      document.body.removeChild(script);
+      if (document.body.contains(script)) {
+        document.body.removeChild(script);
+      }
     };
   }, []);
 
@@ -29,10 +31,10 @@ const Booking = () => {
           </div>
 
           <div className="bg-card rounded-lg shadow-lg p-6">
-            {/* Calendly inline widget */}
+            {/* Cal.com inline widget */}
             <div
-              className="calendly-inline-widget"
-              data-url="https://calendly.com/your-username?hide_gdpr_banner=1&background_color=1a1a1a&text_color=ffffff&primary_color=9b87f5"
+              data-cal-link="your-username/30min"
+              data-cal-config='{"theme":"dark"}'
               style={{ minWidth: "320px", height: "700px" }}
             ></div>
           </div>
@@ -41,41 +43,32 @@ const Booking = () => {
             <h2 className="text-xl font-semibold mb-4">Setup Instructions:</h2>
             <ol className="space-y-3 text-muted-foreground">
               <li>
-                <strong>1. Create a Calendly account:</strong> Go to{" "}
+                <strong>1. Create a Cal.com account:</strong> Go to{" "}
                 <a
-                  href="https://calendly.com"
+                  href="https://cal.com"
                   target="_blank"
                   rel="noopener noreferrer"
                   className="text-primary hover:underline"
                 >
-                  calendly.com
+                  cal.com
                 </a>{" "}
                 and sign up with semirfsk@gmail.com
               </li>
               <li>
-                <strong>2. Connect Google Calendar:</strong> In Calendly settings, connect your Gmail calendar to sync availability and receive notifications
+                <strong>2. Connect Google Calendar:</strong> In Cal.com settings, connect your Gmail calendar to sync availability and receive notifications
               </li>
               <li>
-                <strong>3. Create an event type:</strong> Set up your meeting type (e.g., "30 Min Consultation")
+                <strong>3. Create an event type:</strong> Set up your meeting type (e.g., "30 Min Meeting") and customize the duration and settings
               </li>
               <li>
-                <strong>4. Get your link:</strong> Copy your Calendly username from your dashboard
+                <strong>4. Get your username:</strong> Your Cal.com username will be visible in your dashboard
               </li>
               <li>
-                <strong>5. Update this page:</strong> Replace "your-username" in the code with your actual Calendly username
+                <strong>5. Update this page:</strong> Replace "your-username" in the code with your actual Cal.com username and "30min" with your event type slug
               </li>
             </ol>
             <p className="mt-4 text-sm text-muted-foreground">
-              💡 Alternative: You can use{" "}
-              <a
-                href="https://cal.com"
-                target="_blank"
-                rel="noopener noreferrer"
-                className="text-primary hover:underline"
-              >
-                Cal.com
-              </a>{" "}
-              which is open-source and offers similar features.
+              💡 Cal.com is open-source and free to use. You can customize colors, add your branding, and integrate with your Google Calendar for automatic notifications.
             </p>
           </div>
         </div>
