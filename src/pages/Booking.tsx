@@ -7,6 +7,14 @@ const Booking = () => {
     const script = document.createElement("script");
     script.src = "https://app.cal.com/embed/embed.js";
     script.async = true;
+    
+    script.onload = () => {
+      // Initialize Cal after script loads
+      if ((window as any).Cal) {
+        (window as any).Cal("init", { origin: "https://app.cal.com" });
+      }
+    };
+    
     document.body.appendChild(script);
 
     return () => {
@@ -30,13 +38,15 @@ const Booking = () => {
             </p>
           </div>
 
-          <div className="bg-card rounded-lg shadow-lg p-6">
+          <div className="bg-card rounded-lg shadow-lg p-6 overflow-hidden">
             {/* Cal.com inline widget */}
-            <div
+            <button
               data-cal-link="semir-kahvedzic-kmfakz"
               data-cal-config='{"theme":"dark"}'
-              style={{ minWidth: "320px", height: "700px" }}
-            ></div>
+              className="w-full min-h-[700px] border-0 p-0 bg-transparent"
+            >
+              Click to Schedule
+            </button>
           </div>
 
           <div className="mt-8 p-6 bg-muted/50 rounded-lg">
