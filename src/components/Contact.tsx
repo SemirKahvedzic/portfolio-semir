@@ -108,6 +108,17 @@ const Contact = () => {
                     className="w-full"
                     asChild
                   >
+                    <a href="https://cal.com/semir-kahvedzic-kmfakz" target="_blank" rel="noopener noreferrer">
+                      <Calendar className="w-4 h-4" />
+                      Book Meeting
+                    </a>
+                  </Button>
+                  
+                  <Button 
+                    variant="outline" 
+                    className="w-full"
+                    asChild
+                  >
                     <a href="https://linkedin.com/in/semir-kahvedžić-469482238" target="_blank" rel="noopener noreferrer">
                       <Linkedin className="w-4 h-4" />
                       Connect on LinkedIn
