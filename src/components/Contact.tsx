@@ -87,7 +87,7 @@ const Contact = () => {
                 
                 <div className="space-y-3">
                   <Button 
-                    variant="contact" 
+                    variant="outline" 
                     className="w-full"
                     asChild
                   >
