@@ -26,9 +26,9 @@ const Hero = () => {
             <div className="relative">
               <div className="w-64 h-64 lg:w-80 lg:h-80 rounded-full overflow-hidden shadow-elegant border-4 border-glass">
                 <img 
-                  src="/profile-hero-enhanced.webp"
+                  src="/profile-hero-optimized.webp" 
                   alt="Semir Kahvedzic - QA Engineer" 
-                  className="w-full h-full object-contain"
+                  className="w-full h-full object-cover" 
                   width="320" 
                   height="320" 
                   title="Semir Kahvedzic - Quality Assurance Engineer Profile Photo" 
