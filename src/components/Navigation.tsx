@@ -52,11 +52,9 @@ const Navigation = () => {
                 key={item.id}
                 variant="ghost"
                 onClick={() => scrollToSection(item.id)}
-                className="text-foreground hover:bg-primary/10 transition-all duration-300"
+                className="text-foreground hover:text-primary hover:bg-accent/10 hover:drop-shadow-[0_0_15px_rgba(0,212,255,0.5)] transition-all duration-300"
               >
-                <span className="hover:drop-shadow-[0_0_20px_rgba(0,212,255,0.7)] hover:text-primary transition-all duration-300">
-                  {item.label}
-                </span>
+                {item.label}
               </Button>
             ))}
           </div>
@@ -94,11 +92,9 @@ const Navigation = () => {
                   key={item.id}
                   variant="ghost"
                   onClick={() => scrollToSection(item.id)}
-                  className="w-full text-left justify-start text-foreground hover:bg-primary/10 transition-all duration-300"
+                  className="w-full text-left justify-start text-foreground hover:text-primary hover:bg-accent/10 hover:drop-shadow-[0_0_15px_rgba(0,212,255,0.5)] transition-all duration-300"
                 >
-                  <span className="hover:drop-shadow-[0_0_20px_rgba(0,212,255,0.7)] hover:text-primary transition-all duration-300">
-                    {item.label}
-                  </span>
+                  {item.label}
                 </Button>
               ))}
               <a 
