@@ -45,13 +45,8 @@ const Navigation = () => {
     }`}>
       <div className="container mx-auto px-6">
         <div className="flex items-center justify-between h-16">
-          {/* Logo - Far Left */}
-          <Link
-            to="/"
-            className="text-xl font-bold bg-gradient-primary bg-clip-text text-transparent hover:scale-105 transition-bounce flex-shrink-0"
-          >
-            SK
-          </Link>
+          {/* Empty space for layout balance */}
+          <div className="flex-shrink-0 w-24"></div>
 
           {/* Desktop Navigation - Centered */}
           <div className="hidden md:flex items-center space-x-1 absolute left-1/2 -translate-x-1/2">
