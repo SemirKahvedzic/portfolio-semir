@@ -40,11 +40,11 @@ const HeroAnimatedBackground = () => {
       baseY: number;
     }> = [];
 
-    // Create hero-focused particles
+    // Create hero-focused particles with cyber blue colors
     const createHeroParticles = () => {
-      const colors = ['rgba(168, 85, 247, 0.6)', 'rgba(59, 130, 246, 0.6)', 'rgba(16, 185, 129, 0.6)'];
+      const colors = ['rgba(0, 212, 255, 0.7)', 'rgba(0, 255, 255, 0.6)', 'rgba(64, 224, 208, 0.5)'];
       
-      for (let i = 0; i < 20; i++) {
+      for (let i = 0; i < 30; i++) {
         const x = Math.random() * canvas.width;
         const y = Math.random() * canvas.height;
         particles.push({
@@ -52,10 +52,10 @@ const HeroAnimatedBackground = () => {
           y,
           baseX: x,
           baseY: y,
-          vx: (Math.random() - 0.5) * 0.3,
-          vy: (Math.random() - 0.5) * 0.3,
-          size: Math.random() * 3 + 1,
-          opacity: Math.random() * 0.7 + 0.3,
+          vx: (Math.random() - 0.5) * 0.4,
+          vy: (Math.random() - 0.5) * 0.4,
+          size: Math.random() * 4 + 1.5,
+          opacity: Math.random() * 0.8 + 0.4,
           color: colors[Math.floor(Math.random() * colors.length)],
           angle: Math.random() * Math.PI * 2
         });
@@ -125,7 +125,7 @@ const HeroAnimatedBackground = () => {
               ctx.beginPath();
               ctx.moveTo(particle.x, particle.y);
               ctx.lineTo(otherParticle.x, otherParticle.y);
-              ctx.strokeStyle = 'rgba(168, 85, 247, 0.5)';
+              ctx.strokeStyle = 'rgba(0, 212, 255, 0.6)';
               ctx.lineWidth = 0.5;
               ctx.stroke();
               ctx.restore();
