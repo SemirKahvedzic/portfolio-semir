@@ -21,9 +21,9 @@ const AnimatedBackground = () => {
     };
     window.addEventListener('resize', deferredResize);
 
-    // 3D Grid System
-    const gridSize = 10;
-    const spacing = 70;
+    // Clean 3D Grid System
+    const gridSize = 8;
+    const spacing = 85;
     const nodes: Array<{
       x: number;
       y: number;
@@ -34,11 +34,11 @@ const AnimatedBackground = () => {
       vz: number;
     }> = [];
 
-    // Create 3D grid nodes
+    // Create organized 3D grid
     const createGrid = () => {
       for (let x = 0; x < gridSize; x++) {
         for (let y = 0; y < gridSize; y++) {
-          for (let z = 0; z < 6; z++) {
+          for (let z = 0; z < 5; z++) {
             const baseX = (x - gridSize / 2) * spacing + canvas.width / 2;
             const baseY = (y - gridSize / 2) * spacing + canvas.height / 2;
             const baseZ = z * spacing;
@@ -50,7 +50,7 @@ const AnimatedBackground = () => {
               baseX,
               baseY,
               baseZ,
-              vz: 0.25
+              vz: 0.18
             });
           }
         }
@@ -91,18 +91,18 @@ const AnimatedBackground = () => {
             node.z = 450;
           }
 
-          // Mouse interaction
+          // Subtle mouse interaction
           const dx = mouse.x - node.x;
           const dy = mouse.y - node.y;
           const distance = Math.sqrt(dx * dx + dy * dy);
           
-          if (distance < 120) {
-            const force = (120 - distance) / 120;
-            node.x = node.baseX + dx * force * 0.08;
-            node.y = node.baseY + dy * force * 0.08;
+          if (distance < 140) {
+            const force = (140 - distance) / 140;
+            node.x = node.baseX + dx * force * 0.06;
+            node.y = node.baseY + dy * force * 0.06;
           } else {
-            node.x += (node.baseX - node.x) * 0.03;
-            node.y += (node.baseY - node.y) * 0.03;
+            node.x += (node.baseX - node.x) * 0.05;
+            node.y += (node.baseY - node.y) * 0.05;
           }
         });
 
@@ -118,41 +118,46 @@ const AnimatedBackground = () => {
               const dz = node.z - otherNode.z;
               const distance3D = Math.sqrt(dx * dx + dy * dy + dz * dz);
 
-              if (distance3D < spacing * 1.5) {
+              if (distance3D < spacing * 1.4) {
                 const otherPos = project3D(otherNode.x, otherNode.y, otherNode.z);
-                const opacity = Math.max(0, 1 - distance3D / (spacing * 1.5)) * pos.scale * 0.3;
+                const opacity = Math.max(0, 1 - distance3D / (spacing * 1.4)) * pos.scale * 0.25;
                 
                 ctx.save();
                 ctx.globalAlpha = opacity;
                 ctx.beginPath();
                 ctx.moveTo(pos.x, pos.y);
                 ctx.lineTo(otherPos.x, otherPos.y);
-                ctx.strokeStyle = 'rgba(0, 212, 255, 1)';
-                ctx.lineWidth = 0.8 * pos.scale;
+                
+                const gradient = ctx.createLinearGradient(pos.x, pos.y, otherPos.x, otherPos.y);
+                gradient.addColorStop(0, 'rgba(0, 212, 255, 0.7)');
+                gradient.addColorStop(1, 'rgba(64, 224, 208, 0.5)');
+                ctx.strokeStyle = gradient;
+                ctx.lineWidth = 1 * pos.scale;
                 ctx.stroke();
                 ctx.restore();
               }
             }
           });
 
-          // Draw node
-          if (pos.scale > 0.15) {
+          // Draw refined node
+          if (pos.scale > 0.2) {
             ctx.save();
-            ctx.globalAlpha = pos.scale * 0.9;
+            ctx.globalAlpha = pos.scale * 0.85;
             
-            // Glow
+            // Soft glow
             ctx.beginPath();
-            ctx.arc(pos.x, pos.y, 6 * pos.scale, 0, Math.PI * 2);
-            const gradient = ctx.createRadialGradient(pos.x, pos.y, 0, pos.x, pos.y, 6 * pos.scale);
-            gradient.addColorStop(0, 'rgba(0, 255, 255, 0.7)');
+            ctx.arc(pos.x, pos.y, 8 * pos.scale, 0, Math.PI * 2);
+            const gradient = ctx.createRadialGradient(pos.x, pos.y, 0, pos.x, pos.y, 8 * pos.scale);
+            gradient.addColorStop(0, 'rgba(100, 240, 255, 0.5)');
+            gradient.addColorStop(0.5, 'rgba(0, 212, 255, 0.25)');
             gradient.addColorStop(1, 'rgba(0, 212, 255, 0)');
             ctx.fillStyle = gradient;
             ctx.fill();
             
-            // Core
+            // Clean core
             ctx.beginPath();
-            ctx.arc(pos.x, pos.y, 2.5 * pos.scale, 0, Math.PI * 2);
-            ctx.fillStyle = 'rgba(0, 255, 255, 1)';
+            ctx.arc(pos.x, pos.y, 2 * pos.scale, 0, Math.PI * 2);
+            ctx.fillStyle = 'rgba(200, 255, 255, 0.9)';
             ctx.fill();
             
             ctx.restore();
@@ -177,7 +182,7 @@ const AnimatedBackground = () => {
     <canvas
       ref={canvasRef}
       className="fixed inset-0 pointer-events-none z-0"
-      style={{ opacity: 0.5 }}
+      style={{ opacity: 0.4 }}
     />
   );
 };
