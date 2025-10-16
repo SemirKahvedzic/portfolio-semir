@@ -23,150 +23,130 @@ const HeroAnimatedBackground = () => {
       resizeObserver.observe(canvas.parentElement);
     }
 
-    // Clean 3D Grid System
-    const gridSize = 6;
-    const spacing = 100;
-    const nodes: Array<{
-      x: number;
-      y: number;
-      z: number;
-      baseX: number;
-      baseY: number;
-      baseZ: number;
-      vz: number;
+    // Circuit paths
+    const paths: Array<{
+      points: Array<{ x: number; y: number }>;
+      pulses: Array<{ position: number; speed: number; brightness: number }>;
     }> = [];
 
-    // Create organized 3D grid
-    const createGrid = () => {
-      for (let x = 0; x < gridSize; x++) {
-        for (let y = 0; y < gridSize; y++) {
-          for (let z = 0; z < 4; z++) {
-            const baseX = (x - gridSize / 2) * spacing + canvas.width / 2;
-            const baseY = (y - gridSize / 2) * spacing + canvas.height / 2;
-            const baseZ = z * spacing;
-            
-            nodes.push({
-              x: baseX,
-              y: baseY,
-              z: baseZ,
-              baseX,
-              baseY,
-              baseZ,
-              vz: 0.2
-            });
+    // Generate circuit paths
+    const createCircuitPaths = () => {
+      const numPaths = 15;
+      
+      for (let i = 0; i < numPaths; i++) {
+        const points: Array<{ x: number; y: number }> = [];
+        let x = Math.random() * canvas.width;
+        let y = Math.random() * canvas.height;
+        
+        points.push({ x, y });
+        
+        // Create path segments
+        const segments = 4 + Math.floor(Math.random() * 4);
+        for (let j = 0; j < segments; j++) {
+          const direction = Math.random() > 0.5 ? 'horizontal' : 'vertical';
+          const length = 80 + Math.random() * 150;
+          
+          if (direction === 'horizontal') {
+            x += (Math.random() > 0.5 ? 1 : -1) * length;
+          } else {
+            y += (Math.random() > 0.5 ? 1 : -1) * length;
           }
+          
+          points.push({ x, y });
         }
+        
+        paths.push({
+          points,
+          pulses: [
+            { position: 0, speed: 0.003 + Math.random() * 0.004, brightness: 0.8 + Math.random() * 0.2 }
+          ]
+        });
       }
     };
 
-    createGrid();
+    createCircuitPaths();
 
-    let mouse = { x: canvas.width / 2, y: canvas.height / 2 };
-    const handleMouseMove = (e: MouseEvent) => {
-      mouse.x = e.clientX;
-      mouse.y = e.clientY;
-    };
-    window.addEventListener('mousemove', handleMouseMove);
-
-    let time = 0;
     let lastTime = 0;
     const targetFPS = 30;
     const frameInterval = 1000 / targetFPS;
 
-    const project3D = (x: number, y: number, z: number) => {
-      const perspective = 600;
-      const scale = perspective / (perspective + z);
-      return {
-        x: x * scale + (canvas.width / 2) * (1 - scale),
-        y: y * scale + (canvas.height / 2) * (1 - scale),
-        scale: scale
-      };
-    };
-
     const animate = (currentTime: number) => {
       if (currentTime - lastTime >= frameInterval) {
         ctx.clearRect(0, 0, canvas.width, canvas.height);
-        time += 0.01;
 
-        // Update nodes
-        nodes.forEach(node => {
-          node.z -= node.vz;
-          if (node.z < -100) {
-            node.z = 400;
-          }
-
-          // Mouse interaction - subtle
-          const dx = mouse.x - node.x;
-          const dy = mouse.y - node.y;
-          const distance = Math.sqrt(dx * dx + dy * dy);
+        paths.forEach((path) => {
+          // Draw circuit path
+          ctx.save();
+          ctx.strokeStyle = 'rgba(0, 212, 255, 0.3)';
+          ctx.lineWidth = 2;
+          ctx.shadowBlur = 5;
+          ctx.shadowColor = 'rgba(0, 212, 255, 0.5)';
           
-          if (distance < 180) {
-            const force = (180 - distance) / 180;
-            node.x = node.baseX + dx * force * 0.05;
-            node.y = node.baseY + dy * force * 0.05;
-          } else {
-            node.x += (node.baseX - node.x) * 0.08;
-            node.y += (node.baseY - node.y) * 0.08;
-          }
-        });
+          ctx.beginPath();
+          path.points.forEach((point, i) => {
+            if (i === 0) {
+              ctx.moveTo(point.x, point.y);
+            } else {
+              ctx.lineTo(point.x, point.y);
+            }
+          });
+          ctx.stroke();
+          ctx.restore();
 
-        // Draw clean grid connections and nodes
-        nodes.forEach((node, i) => {
-          const pos = project3D(node.x, node.y, node.z);
-          
-          // Connect to nearby nodes
-          nodes.forEach((otherNode, j) => {
-            if (i < j) {
-              const dx = node.x - otherNode.x;
-              const dy = node.y - otherNode.y;
-              const dz = node.z - otherNode.z;
-              const distance3D = Math.sqrt(dx * dx + dy * dy + dz * dz);
-
-              if (distance3D < spacing * 1.45) {
-                const otherPos = project3D(otherNode.x, otherNode.y, otherNode.z);
-                const opacity = Math.max(0, 1 - distance3D / (spacing * 1.45)) * pos.scale * 0.3;
-                
-                ctx.save();
-                ctx.globalAlpha = opacity;
-                ctx.beginPath();
-                ctx.moveTo(pos.x, pos.y);
-                ctx.lineTo(otherPos.x, otherPos.y);
-                
-                // Gradient line
-                const gradient = ctx.createLinearGradient(pos.x, pos.y, otherPos.x, otherPos.y);
-                gradient.addColorStop(0, 'rgba(0, 212, 255, 0.8)');
-                gradient.addColorStop(1, 'rgba(64, 224, 208, 0.6)');
-                ctx.strokeStyle = gradient;
-                ctx.lineWidth = 1.2 * pos.scale;
-                ctx.stroke();
-                ctx.restore();
-              }
+          // Draw connection nodes
+          path.points.forEach((point, i) => {
+            if (i > 0 && i < path.points.length - 1) {
+              ctx.save();
+              ctx.fillStyle = 'rgba(0, 255, 255, 0.6)';
+              ctx.shadowBlur = 8;
+              ctx.shadowColor = 'rgba(0, 255, 255, 0.8)';
+              ctx.beginPath();
+              ctx.arc(point.x, point.y, 3, 0, Math.PI * 2);
+              ctx.fill();
+              ctx.restore();
             }
           });
 
-          // Draw refined node
-          if (pos.scale > 0.25) {
-            ctx.save();
-            ctx.globalAlpha = pos.scale;
+          // Update and draw pulses
+          path.pulses.forEach((pulse) => {
+            pulse.position += pulse.speed;
+            if (pulse.position > 1) pulse.position = 0;
+
+            // Calculate pulse position along path
+            const totalSegments = path.points.length - 1;
+            const currentSegment = Math.floor(pulse.position * totalSegments);
+            const segmentProgress = (pulse.position * totalSegments) % 1;
             
-            // Soft glow
-            ctx.beginPath();
-            ctx.arc(pos.x, pos.y, 10 * pos.scale, 0, Math.PI * 2);
-            const gradient = ctx.createRadialGradient(pos.x, pos.y, 0, pos.x, pos.y, 10 * pos.scale);
-            gradient.addColorStop(0, 'rgba(100, 240, 255, 0.6)');
-            gradient.addColorStop(0.5, 'rgba(0, 212, 255, 0.3)');
-            gradient.addColorStop(1, 'rgba(0, 212, 255, 0)');
-            ctx.fillStyle = gradient;
-            ctx.fill();
-            
-            // Clean core
-            ctx.beginPath();
-            ctx.arc(pos.x, pos.y, 2.5 * pos.scale, 0, Math.PI * 2);
-            ctx.fillStyle = 'rgba(200, 255, 255, 1)';
-            ctx.fill();
-            
-            ctx.restore();
-          }
+            if (currentSegment < totalSegments) {
+              const start = path.points[currentSegment];
+              const end = path.points[currentSegment + 1];
+              
+              const pulseX = start.x + (end.x - start.x) * segmentProgress;
+              const pulseY = start.y + (end.y - start.y) * segmentProgress;
+
+              // Draw pulse glow
+              ctx.save();
+              ctx.globalAlpha = pulse.brightness;
+              
+              const gradient = ctx.createRadialGradient(pulseX, pulseY, 0, pulseX, pulseY, 15);
+              gradient.addColorStop(0, 'rgba(0, 255, 255, 1)');
+              gradient.addColorStop(0.5, 'rgba(0, 212, 255, 0.6)');
+              gradient.addColorStop(1, 'rgba(0, 212, 255, 0)');
+              
+              ctx.fillStyle = gradient;
+              ctx.beginPath();
+              ctx.arc(pulseX, pulseY, 15, 0, Math.PI * 2);
+              ctx.fill();
+              
+              // Pulse core
+              ctx.fillStyle = 'rgba(200, 255, 255, 1)';
+              ctx.beginPath();
+              ctx.arc(pulseX, pulseY, 4, 0, Math.PI * 2);
+              ctx.fill();
+              
+              ctx.restore();
+            }
+          });
         });
         
         lastTime = currentTime;
@@ -179,7 +159,6 @@ const HeroAnimatedBackground = () => {
 
     return () => {
       resizeObserver.disconnect();
-      window.removeEventListener('mousemove', handleMouseMove);
     };
   }, []);
 
