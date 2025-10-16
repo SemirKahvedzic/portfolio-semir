@@ -45,16 +45,16 @@ const Navigation = () => {
     }`}>
       <div className="container mx-auto px-6">
         <div className="flex items-center justify-between h-16">
-          {/* Logo */}
+          {/* Logo - Far Left */}
           <Link
             to="/"
-            className="text-xl font-bold bg-gradient-primary bg-clip-text text-transparent hover:scale-105 transition-bounce"
+            className="text-xl font-bold bg-gradient-primary bg-clip-text text-transparent hover:scale-105 transition-bounce flex-shrink-0"
           >
             SK Portfolio
           </Link>
 
-          {/* Desktop Navigation */}
-          <div className="hidden md:flex items-center space-x-1">
+          {/* Desktop Navigation - Centered */}
+          <div className="hidden md:flex items-center space-x-1 absolute left-1/2 -translate-x-1/2">
             {navItems.map((item) => (
               <Button
                 key={item.id}
@@ -65,12 +65,16 @@ const Navigation = () => {
                 {item.label}
               </Button>
             ))}
+          </div>
+
+          {/* CTA - Far Right */}
+          <div className="hidden md:block flex-shrink-0">
             <a 
               href="https://cal.com/semir-kahvedzic-kmfakz" 
               target="_blank" 
               rel="noopener noreferrer"
             >
-              <Button variant="default" className="ml-2">
+              <Button variant="default">
                 Book Meeting
               </Button>
             </a>
