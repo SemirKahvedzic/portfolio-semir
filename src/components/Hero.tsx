@@ -66,11 +66,14 @@ const Hero = () => {
                 <Mail size={16} />
                 <span>semirfsk@gmail.com</span>
               </div>
-              <div className="flex items-center gap-2">
-                <a href="https://linkedin.com/in/semir-kahvedžić-469482238" target="_blank" rel="noopener noreferrer" className="hover:text-primary transition-smooth underline">
-                  LinkedIn
-                </a>
-              </div>
+              <a href="https://linkedin.com/in/semir-kahvedžić-469482238" target="_blank" rel="noopener noreferrer" className="flex items-center gap-2 hover:text-primary transition-smooth">
+                <Linkedin size={16} />
+                <span>LinkedIn</span>
+              </a>
+              <a href="https://www.instagram.com/semirkhv/" target="_blank" rel="noopener noreferrer" className="flex items-center gap-2 hover:text-primary transition-smooth">
+                <Instagram size={16} />
+                <span>Instagram</span>
+              </a>
               <div className="flex items-center gap-2">
                 <MapPin size={16} />
                 <span>Sarajevo, Bosnia</span>
