@@ -1,6 +1,6 @@
 import { Button } from "@/components/ui/button";
 import { Badge } from "@/components/ui/badge";
-import { ArrowDown, Github, Linkedin, Mail, MapPin, Phone } from "lucide-react";
+import { ArrowDown, Github, Linkedin, Mail, MapPin } from "lucide-react";
 import HeroAnimatedBackground from "@/components/HeroAnimatedBackground";
 const Hero = () => {
   const scrollToSection = (sectionId: string) => {
@@ -65,10 +65,6 @@ const Hero = () => {
               <div className="flex items-center gap-2">
                 <Mail size={16} />
                 <span>semirfsk@gmail.com</span>
-              </div>
-              <div className="flex items-center gap-2">
-                <Phone size={16} />
-                <span>061371995</span>
               </div>
               <div className="flex items-center gap-2">
                 <MapPin size={16} />
