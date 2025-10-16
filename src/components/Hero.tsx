@@ -65,10 +65,10 @@ const Hero = () => {
 
             {/* Contact Info */}
             <div className="flex flex-wrap justify-center lg:justify-start gap-4 mb-8 text-sm text-muted-foreground">
-              <div className="flex items-center gap-2">
+              <a href="mailto:semirfsk@gmail.com" className="flex items-center gap-2 hover:text-primary transition-smooth">
                 <Mail size={16} />
                 <span>semirfsk@gmail.com</span>
-              </div>
+              </a>
               <a href="https://linkedin.com/in/semir-kahvedžić-469482238" target="_blank" rel="noopener noreferrer" className="flex items-center gap-2 hover:text-primary transition-smooth">
                 <Linkedin size={16} />
                 <span>LinkedIn</span>
