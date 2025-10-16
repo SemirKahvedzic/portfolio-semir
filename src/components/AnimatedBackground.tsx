@@ -10,7 +10,6 @@ const AnimatedBackground = () => {
     const ctx = canvas.getContext('2d');
     if (!ctx) return;
 
-    // Set canvas size
     const resizeCanvas = () => {
       canvas.width = window.innerWidth;
       canvas.height = window.innerHeight;
@@ -22,103 +21,145 @@ const AnimatedBackground = () => {
     };
     window.addEventListener('resize', deferredResize);
 
-    // Particle system
-    const particles: Array<{
+    // 3D Grid System
+    const gridSize = 10;
+    const spacing = 70;
+    const nodes: Array<{
       x: number;
       y: number;
-      vx: number;
-      vy: number;
-      size: number;
-      opacity: number;
-      color: string;
+      z: number;
+      baseX: number;
+      baseY: number;
+      baseZ: number;
+      vz: number;
     }> = [];
 
-    // Create particles with cyber blue theme
-    const createParticles = () => {
-      const colors = ['rgba(0, 212, 255, 0.5)', 'rgba(0, 255, 255, 0.4)', 'rgba(64, 224, 208, 0.4)'];
-      
-      for (let i = 0; i < 40; i++) {
-        particles.push({
-          x: Math.random() * canvas.width,
-          y: Math.random() * canvas.height,
-          vx: (Math.random() - 0.5) * 0.6,
-          vy: (Math.random() - 0.5) * 0.6,
-          size: Math.random() * 3.5 + 1.5,
-          opacity: Math.random() * 0.6 + 0.3,
-          color: colors[Math.floor(Math.random() * colors.length)]
-        });
+    // Create 3D grid nodes
+    const createGrid = () => {
+      for (let x = 0; x < gridSize; x++) {
+        for (let y = 0; y < gridSize; y++) {
+          for (let z = 0; z < 6; z++) {
+            const baseX = (x - gridSize / 2) * spacing + canvas.width / 2;
+            const baseY = (y - gridSize / 2) * spacing + canvas.height / 2;
+            const baseZ = z * spacing;
+            
+            nodes.push({
+              x: baseX,
+              y: baseY,
+              z: baseZ,
+              baseX,
+              baseY,
+              baseZ,
+              vz: 0.25
+            });
+          }
+        }
       }
     };
 
-    createParticles();
+    createGrid();
 
-    // Mouse interaction
-    let mouse = { x: 0, y: 0 };
+    let mouse = { x: canvas.width / 2, y: canvas.height / 2 };
     const handleMouseMove = (e: MouseEvent) => {
       mouse.x = e.clientX;
       mouse.y = e.clientY;
     };
     window.addEventListener('mousemove', handleMouseMove);
 
-    // Animation loop with frame limiting
     let lastTime = 0;
     const targetFPS = 30;
     const frameInterval = 1000 / targetFPS;
-    
+
+    const project3D = (x: number, y: number, z: number) => {
+      const perspective = 600;
+      const scale = perspective / (perspective + z);
+      return {
+        x: x * scale + (canvas.width / 2) * (1 - scale),
+        y: y * scale + (canvas.height / 2) * (1 - scale),
+        scale: scale
+      };
+    };
+
     const animate = (currentTime: number) => {
       if (currentTime - lastTime >= frameInterval) {
-      ctx.clearRect(0, 0, canvas.width, canvas.height);
+        ctx.clearRect(0, 0, canvas.width, canvas.height);
 
-      particles.forEach((particle, index) => {
-        // Update position
-        particle.x += particle.vx;
-        particle.y += particle.vy;
+        // Update nodes
+        nodes.forEach(node => {
+          node.z -= node.vz;
+          if (node.z < -100) {
+            node.z = 450;
+          }
 
-        // Mouse interaction
-        const dx = mouse.x - particle.x;
-        const dy = mouse.y - particle.y;
-        const distance = Math.sqrt(dx * dx + dy * dy);
-        
-        if (distance < 100) {
-          const force = (100 - distance) / 100;
-          particle.vx += (dx / distance) * force * 0.01;
-          particle.vy += (dy / distance) * force * 0.01;
-        }
-
-        // Boundary check
-        if (particle.x < 0 || particle.x > canvas.width) particle.vx *= -1;
-        if (particle.y < 0 || particle.y > canvas.height) particle.vy *= -1;
-
-        // Keep particles in bounds
-        particle.x = Math.max(0, Math.min(canvas.width, particle.x));
-        particle.y = Math.max(0, Math.min(canvas.height, particle.y));
-
-        // Draw particle
-        ctx.beginPath();
-        ctx.arc(particle.x, particle.y, particle.size, 0, Math.PI * 2);
-        ctx.fillStyle = particle.color;
-        ctx.fill();
-
-        // Draw connections
-        particles.forEach((otherParticle, otherIndex) => {
-          if (index !== otherIndex) {
-            const dx = particle.x - otherParticle.x;
-            const dy = particle.y - otherParticle.y;
-            const distance = Math.sqrt(dx * dx + dy * dy);
-
-            if (distance < 120) {
-              ctx.beginPath();
-              ctx.moveTo(particle.x, particle.y);
-              ctx.lineTo(otherParticle.x, otherParticle.y);
-              ctx.strokeStyle = `rgba(0, 212, 255, ${0.15 * (1 - distance / 120)})`;
-              ctx.lineWidth = 1;
-              ctx.stroke();
-            }
+          // Mouse interaction
+          const dx = mouse.x - node.x;
+          const dy = mouse.y - node.y;
+          const distance = Math.sqrt(dx * dx + dy * dy);
+          
+          if (distance < 120) {
+            const force = (120 - distance) / 120;
+            node.x = node.baseX + dx * force * 0.08;
+            node.y = node.baseY + dy * force * 0.08;
+          } else {
+            node.x += (node.baseX - node.x) * 0.03;
+            node.y += (node.baseY - node.y) * 0.03;
           }
         });
-      });
-      
-      lastTime = currentTime;
+
+        // Draw connections
+        nodes.forEach((node, i) => {
+          const pos = project3D(node.x, node.y, node.z);
+          
+          // Connect to nearby nodes
+          nodes.forEach((otherNode, j) => {
+            if (i < j) {
+              const dx = node.x - otherNode.x;
+              const dy = node.y - otherNode.y;
+              const dz = node.z - otherNode.z;
+              const distance3D = Math.sqrt(dx * dx + dy * dy + dz * dz);
+
+              if (distance3D < spacing * 1.5) {
+                const otherPos = project3D(otherNode.x, otherNode.y, otherNode.z);
+                const opacity = Math.max(0, 1 - distance3D / (spacing * 1.5)) * pos.scale * 0.3;
+                
+                ctx.save();
+                ctx.globalAlpha = opacity;
+                ctx.beginPath();
+                ctx.moveTo(pos.x, pos.y);
+                ctx.lineTo(otherPos.x, otherPos.y);
+                ctx.strokeStyle = 'rgba(0, 212, 255, 1)';
+                ctx.lineWidth = 0.8 * pos.scale;
+                ctx.stroke();
+                ctx.restore();
+              }
+            }
+          });
+
+          // Draw node
+          if (pos.scale > 0.15) {
+            ctx.save();
+            ctx.globalAlpha = pos.scale * 0.9;
+            
+            // Glow
+            ctx.beginPath();
+            ctx.arc(pos.x, pos.y, 6 * pos.scale, 0, Math.PI * 2);
+            const gradient = ctx.createRadialGradient(pos.x, pos.y, 0, pos.x, pos.y, 6 * pos.scale);
+            gradient.addColorStop(0, 'rgba(0, 255, 255, 0.7)');
+            gradient.addColorStop(1, 'rgba(0, 212, 255, 0)');
+            ctx.fillStyle = gradient;
+            ctx.fill();
+            
+            // Core
+            ctx.beginPath();
+            ctx.arc(pos.x, pos.y, 2.5 * pos.scale, 0, Math.PI * 2);
+            ctx.fillStyle = 'rgba(0, 255, 255, 1)';
+            ctx.fill();
+            
+            ctx.restore();
+          }
+        });
+        
+        lastTime = currentTime;
       }
 
       requestAnimationFrame(animate);
@@ -136,7 +177,7 @@ const AnimatedBackground = () => {
     <canvas
       ref={canvasRef}
       className="fixed inset-0 pointer-events-none z-0"
-      style={{ opacity: 0.6 }}
+      style={{ opacity: 0.5 }}
     />
   );
 };
