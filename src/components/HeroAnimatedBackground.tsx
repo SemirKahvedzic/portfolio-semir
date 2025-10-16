@@ -31,8 +31,8 @@ const HeroAnimatedBackground = () => {
 
     // Generate circuit paths - only on sides, not in center
     const createCircuitPaths = () => {
-      const numPaths = 15;
-      const centerExclusionWidth = canvas.width * 0.4; // Exclude 40% of center width
+      const numPaths = 8;
+      const centerExclusionWidth = canvas.width * 0.5; // Exclude 50% of center width
       const leftBoundary = (canvas.width - centerExclusionWidth) / 2;
       const rightBoundary = (canvas.width + centerExclusionWidth) / 2;
       
@@ -48,11 +48,11 @@ const HeroAnimatedBackground = () => {
         
         points.push({ x, y });
         
-        // Create path segments staying on the same side
-        const segments = 4 + Math.floor(Math.random() * 4);
+        // Create smaller path segments
+        const segments = 3 + Math.floor(Math.random() * 3);
         for (let j = 0; j < segments; j++) {
           const direction = Math.random() > 0.5 ? 'horizontal' : 'vertical';
-          const length = 80 + Math.random() * 150;
+          const length = 50 + Math.random() * 80;
           
           if (direction === 'horizontal') {
             const delta = (Math.random() > 0.5 ? 1 : -1) * length;
@@ -78,7 +78,7 @@ const HeroAnimatedBackground = () => {
         paths.push({
           points,
           pulses: [
-            { position: 0, speed: 0.003 + Math.random() * 0.004, brightness: 0.8 + Math.random() * 0.2 }
+            { position: 0, speed: 0.003 + Math.random() * 0.004, brightness: 0.6 + Math.random() * 0.2 }
           ]
         });
       }
@@ -95,11 +95,11 @@ const HeroAnimatedBackground = () => {
         ctx.clearRect(0, 0, canvas.width, canvas.height);
 
         paths.forEach((path) => {
-          // Draw circuit path
+          // Draw circuit path - smaller
           ctx.save();
-          ctx.strokeStyle = 'rgba(0, 212, 255, 0.3)';
-          ctx.lineWidth = 2;
-          ctx.shadowBlur = 5;
+          ctx.strokeStyle = 'rgba(0, 212, 255, 0.25)';
+          ctx.lineWidth = 1.5;
+          ctx.shadowBlur = 3;
           ctx.shadowColor = 'rgba(0, 212, 255, 0.5)';
           
           ctx.beginPath();
@@ -113,15 +113,15 @@ const HeroAnimatedBackground = () => {
           ctx.stroke();
           ctx.restore();
 
-          // Draw connection nodes
+          // Draw smaller connection nodes
           path.points.forEach((point, i) => {
             if (i > 0 && i < path.points.length - 1) {
               ctx.save();
-              ctx.fillStyle = 'rgba(0, 255, 255, 0.6)';
-              ctx.shadowBlur = 8;
-              ctx.shadowColor = 'rgba(0, 255, 255, 0.8)';
+              ctx.fillStyle = 'rgba(0, 255, 255, 0.5)';
+              ctx.shadowBlur = 5;
+              ctx.shadowColor = 'rgba(0, 255, 255, 0.6)';
               ctx.beginPath();
-              ctx.arc(point.x, point.y, 3, 0, Math.PI * 2);
+              ctx.arc(point.x, point.y, 2, 0, Math.PI * 2);
               ctx.fill();
               ctx.restore();
             }
@@ -144,24 +144,24 @@ const HeroAnimatedBackground = () => {
               const pulseX = start.x + (end.x - start.x) * segmentProgress;
               const pulseY = start.y + (end.y - start.y) * segmentProgress;
 
-              // Draw pulse glow
+              // Draw smaller pulse glow
               ctx.save();
-              ctx.globalAlpha = pulse.brightness;
+              ctx.globalAlpha = pulse.brightness * 0.7;
               
-              const gradient = ctx.createRadialGradient(pulseX, pulseY, 0, pulseX, pulseY, 15);
+              const gradient = ctx.createRadialGradient(pulseX, pulseY, 0, pulseX, pulseY, 10);
               gradient.addColorStop(0, 'rgba(0, 255, 255, 1)');
               gradient.addColorStop(0.5, 'rgba(0, 212, 255, 0.6)');
               gradient.addColorStop(1, 'rgba(0, 212, 255, 0)');
               
               ctx.fillStyle = gradient;
               ctx.beginPath();
-              ctx.arc(pulseX, pulseY, 15, 0, Math.PI * 2);
+              ctx.arc(pulseX, pulseY, 10, 0, Math.PI * 2);
               ctx.fill();
               
-              // Pulse core
+              // Smaller pulse core
               ctx.fillStyle = 'rgba(200, 255, 255, 1)';
               ctx.beginPath();
-              ctx.arc(pulseX, pulseY, 4, 0, Math.PI * 2);
+              ctx.arc(pulseX, pulseY, 3, 0, Math.PI * 2);
               ctx.fill();
               
               ctx.restore();
@@ -186,7 +186,7 @@ const HeroAnimatedBackground = () => {
     <canvas
       ref={canvasRef}
       className="absolute inset-0 pointer-events-none"
-      style={{ opacity: 0.7 }}
+      style={{ opacity: 0.5 }}
     />
   );
 };
