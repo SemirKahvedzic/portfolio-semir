@@ -42,7 +42,7 @@ const Hero = () => {
 
           {/* Content */}
           <div className="flex-1 text-center lg:text-left">
-            <Badge className="mb-4 bg-green-500/20 text-green-400 border border-green-400/30 animate-pulse shadow-[0_0_20px_rgba(34,197,94,0.3)] cursor-default">
+            <Badge className="mb-4 bg-green-500/20 text-green-400 border border-green-400/30 animate-pulse shadow-[0_0_20px_rgba(34,197,94,0.3)] cursor-default hover:bg-green-500/20">
               ✨ Available for Opportunities
             </Badge>
             
