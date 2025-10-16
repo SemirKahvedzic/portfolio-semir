@@ -29,28 +29,48 @@ const HeroAnimatedBackground = () => {
       pulses: Array<{ position: number; speed: number; brightness: number }>;
     }> = [];
 
-    // Generate circuit paths
+    // Generate circuit paths - only on sides, not in center
     const createCircuitPaths = () => {
       const numPaths = 15;
+      const centerExclusionWidth = canvas.width * 0.4; // Exclude 40% of center width
+      const leftBoundary = (canvas.width - centerExclusionWidth) / 2;
+      const rightBoundary = (canvas.width + centerExclusionWidth) / 2;
       
       for (let i = 0; i < numPaths; i++) {
         const points: Array<{ x: number; y: number }> = [];
-        let x = Math.random() * canvas.width;
+        
+        // Start on left or right side only
+        const onLeftSide = Math.random() > 0.5;
+        let x = onLeftSide 
+          ? Math.random() * leftBoundary 
+          : rightBoundary + Math.random() * (canvas.width - rightBoundary);
         let y = Math.random() * canvas.height;
         
         points.push({ x, y });
         
-        // Create path segments
+        // Create path segments staying on the same side
         const segments = 4 + Math.floor(Math.random() * 4);
         for (let j = 0; j < segments; j++) {
           const direction = Math.random() > 0.5 ? 'horizontal' : 'vertical';
           const length = 80 + Math.random() * 150;
           
           if (direction === 'horizontal') {
-            x += (Math.random() > 0.5 ? 1 : -1) * length;
+            const delta = (Math.random() > 0.5 ? 1 : -1) * length;
+            const newX = x + delta;
+            
+            // Keep on same side
+            if (onLeftSide && newX < leftBoundary) {
+              x = newX;
+            } else if (!onLeftSide && newX > rightBoundary) {
+              x = newX;
+            }
           } else {
             y += (Math.random() > 0.5 ? 1 : -1) * length;
           }
+          
+          // Keep within bounds
+          x = Math.max(0, Math.min(canvas.width, x));
+          y = Math.max(0, Math.min(canvas.height, y));
           
           points.push({ x, y });
         }

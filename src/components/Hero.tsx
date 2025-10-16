@@ -1,6 +1,7 @@
 import { Button } from "@/components/ui/button";
 import { Badge } from "@/components/ui/badge";
 import { ArrowDown, Github, Linkedin, Mail, MapPin } from "lucide-react";
+import HeroAnimatedBackground from "@/components/HeroAnimatedBackground";
 const Hero = () => {
   const scrollToSection = (sectionId: string) => {
     document.getElementById(sectionId)?.scrollIntoView({
@@ -8,7 +9,9 @@ const Hero = () => {
     });
   };
     return <section id="hero" className="min-h-screen flex items-center justify-center bg-gradient-hero relative overflow-hidden">
-      {/* Removed animated background for better text readability */}
+      {/* Hero-specific animated background - sides only */}
+      <HeroAnimatedBackground />
+      
       {/* Cyber grid overlay */}
       <div className="absolute inset-0 opacity-5">
         <div className="absolute top-20 left-20 w-72 h-72 bg-primary/30 rounded-full blur-3xl animate-pulse"></div>
