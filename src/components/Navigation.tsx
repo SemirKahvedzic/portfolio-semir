@@ -45,11 +45,8 @@ const Navigation = () => {
     }`}>
       <div className="container mx-auto px-6">
         <div className="flex items-center justify-between h-16">
-          {/* Empty space for layout balance */}
-          <div className="flex-shrink-0 w-24"></div>
-
-          {/* Desktop Navigation - Centered */}
-          <div className="hidden md:flex items-center space-x-1 absolute left-1/2 -translate-x-1/2">
+          {/* Desktop Navigation - Left Side */}
+          <div className="hidden md:flex items-center space-x-1">
             {navItems.map((item) => (
               <Button
                 key={item.id}
