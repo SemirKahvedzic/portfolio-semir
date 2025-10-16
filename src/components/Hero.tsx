@@ -8,7 +8,7 @@ const Hero = () => {
       behavior: 'smooth'
     });
   };
-    return <section id="hero" className="min-h-screen flex items-center justify-center bg-gradient-hero relative overflow-hidden">
+    return <section id="hero" className="min-h-screen flex items-center justify-center bg-gradient-hero relative overflow-hidden pb-16 sm:pb-20">
       {/* Hero-specific animated background - sides only */}
       <HeroAnimatedBackground />
       
