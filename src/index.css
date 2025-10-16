@@ -6,81 +6,74 @@
 
 @layer base {
   :root {
-    /* Base colors - Improved contrast */
-    --background: 220 15% 4%;
-    --foreground: 220 15% 98%;
+    /* Cyber Blue - Base colors */
+    --background: 220 50% 5%;
+    --foreground: 200 20% 98%;
 
-    /* Card system - Better contrast */
-    --card: 220 15% 8%;
-    --card-foreground: 220 15% 96%;
+    /* Card system */
+    --card: 220 45% 8%;
+    --card-foreground: 200 15% 96%;
 
     /* Interactive elements */
-    --popover: 220 15% 10%;
-    --popover-foreground: 220 15% 98%;
+    --popover: 220 45% 10%;
+    --popover-foreground: 200 15% 98%;
 
-    /* Brand colors - Professional tech blue/purple */
-    --primary: 240 100% 70%;
-    --primary-foreground: 220 15% 2%;
-    --primary-glow: 250 100% 75%;
+    /* Brand colors - Electric blue with neon glow */
+    --primary: 190 100% 50%;
+    --primary-foreground: 220 50% 5%;
+    --primary-glow: 185 100% 60%;
 
-    /* Secondary palette - Enhanced contrast */
-    --secondary: 220 15% 12%;
-    --secondary-foreground: 220 15% 95%;
+    /* Secondary palette */
+    --secondary: 220 40% 12%;
+    --secondary-foreground: 200 15% 95%;
 
-    /* Muted elements - Significantly improved contrast */
-    --muted: 220 15% 10%;
-    --muted-foreground: 220 10% 75%;
+    /* Muted elements */
+    --muted: 220 40% 15%;
+    --muted-foreground: 200 10% 70%;
 
-    /* Accent colors */
-    --accent: 260 100% 70%;
-    --accent-foreground: 220 15% 2%;
+    /* Accent colors - Cyan */
+    --accent: 180 100% 55%;
+    --accent-foreground: 220 50% 5%;
 
     /* Status colors */
     --destructive: 0 84% 60%;
     --destructive-foreground: 210 40% 98%;
-    --success: 142 76% 30%;
+    --success: 142 76% 36%;
     --success-foreground: 210 40% 98%;
 
     /* UI elements */
-    --border: 220 15% 15%;
-    --input: 220 15% 12%;
-    --ring: 240 100% 65%;
+    --border: 220 40% 20%;
+    --input: 220 40% 12%;
+    --ring: 190 100% 50%;
 
     /* Design tokens */
     --radius: 0.75rem;
 
-    /* Custom gradients */
-    --gradient-primary: linear-gradient(135deg, hsl(240 100% 65%), hsl(250 100% 75%));
-    --gradient-secondary: linear-gradient(135deg, hsl(220 15% 8%), hsl(220 15% 12%));
-    --gradient-hero: linear-gradient(135deg, hsl(220 15% 4%) 0%, hsl(240 100% 8%) 100%);
+    /* Custom gradients - Cyber Blue theme */
+    --gradient-primary: linear-gradient(135deg, hsl(190 100% 50%), hsl(200 100% 60%));
+    --gradient-secondary: linear-gradient(135deg, hsl(220 45% 8%), hsl(220 40% 12%));
+    --gradient-hero: linear-gradient(135deg, hsl(220 50% 5%) 0%, hsl(215 45% 10%) 50%, hsl(210 40% 8%) 100%);
     
-    /* Glass morphism */
-    --glass-bg: hsla(220, 15%, 8%, 0.8);
-    --glass-border: hsla(220, 15%, 20%, 0.3);
+    /* Glass morphism - Cyber blue tint */
+    --glass-bg: hsla(220, 45%, 10%, 0.7);
+    --glass-border: hsla(190, 100%, 50%, 0.2);
     
-    /* Shadows */
-    --shadow-glow: 0 0 40px hsla(240, 100%, 65%, 0.3);
-    --shadow-card: 0 8px 32px hsla(220, 15%, 0%, 0.4);
-    --shadow-elegant: 0 20px 60px hsla(220, 15%, 0%, 0.5);
+    /* Shadows - Electric blue glow */
+    --shadow-glow: 0 0 60px hsla(190, 100%, 50%, 0.4), 0 0 30px hsla(180, 100%, 55%, 0.2);
+    --shadow-card: 0 8px 32px hsla(220, 50%, 0%, 0.6), 0 0 20px hsla(190, 100%, 50%, 0.1);
+    --shadow-elegant: 0 20px 60px hsla(220, 50%, 0%, 0.7), 0 0 40px hsla(190, 100%, 50%, 0.15);
     
     /* Animations */
     --transition-smooth: all 0.3s cubic-bezier(0.4, 0, 0.2, 1);
     --transition-bounce: all 0.4s cubic-bezier(0.68, -0.55, 0.265, 1.55);
 
     --sidebar-background: 0 0% 98%;
-
     --sidebar-foreground: 240 5.3% 26.1%;
-
     --sidebar-primary: 240 5.9% 10%;
-
     --sidebar-primary-foreground: 0 0% 98%;
-
     --sidebar-accent: 240 4.8% 95.9%;
-
     --sidebar-accent-foreground: 240 5.9% 10%;
-
     --sidebar-border: 220 13% 91%;
-
     --sidebar-ring: 217.2 91.2% 59.8%;
   }
 
