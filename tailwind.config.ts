@@ -15,6 +15,7 @@ export default {
     extend: {
       fontFamily: {
         'nav': ['Inter', 'system-ui', 'sans-serif'],
+        'heading': ['Playfair Display', 'serif'],
       },
       colors: {
         border: "hsl(var(--border))",
