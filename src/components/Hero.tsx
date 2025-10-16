@@ -66,10 +66,6 @@ const Hero = () => {
                 <Mail size={16} />
                 <span>semirfsk@gmail.com</span>
               </div>
-              <div className="flex items-center gap-2">
-                <MapPin size={16} />
-                <span>Sarajevo, Bosnia</span>
-              </div>
               <a href="https://linkedin.com/in/semir-kahvedžić-469482238" target="_blank" rel="noopener noreferrer" className="flex items-center gap-2 hover:text-primary transition-smooth">
                 <Linkedin size={16} />
                 <span>LinkedIn</span>
@@ -78,10 +74,14 @@ const Hero = () => {
                 <Instagram size={16} />
                 <span>Instagram</span>
               </a>
+              <div className="flex items-center gap-2">
+                <MapPin size={16} />
+                <span>Sarajevo, Bosnia</span>
+              </div>
             </div>
 
             {/* Action Buttons */}
-            <div className="flex flex-col sm:flex-row gap-4 justify-center lg:justify-start mb-8">
+            <div className="flex flex-col sm:flex-row gap-4 justify-center lg:justify-start">
               <Button variant="hero" size="lg" onClick={() => scrollToSection('contact')}>
                 Get In Touch
               </Button>
@@ -90,19 +90,6 @@ const Hero = () => {
               </Button>
             </div>
 
-            {/* Social Links */}
-            <div className="flex gap-4 justify-center lg:justify-start mt-2.5 mb-2.5">
-              <Button variant="ghost" size="icon" className="hover:text-primary transition-smooth" asChild>
-                <a href="https://linkedin.com/in/semir-kahvedžić-469482238" target="_blank" rel="noopener noreferrer" aria-label="Visit LinkedIn profile">
-                  <Linkedin size={20} />
-                </a>
-              </Button>
-              <Button variant="ghost" size="icon" className="hover:text-primary transition-smooth" asChild>
-                <a href="mailto:semirfsk@gmail.com" aria-label="Send email">
-                  <Mail size={20} />
-                </a>
-              </Button>
-            </div>
           </div>
         </div>
 
