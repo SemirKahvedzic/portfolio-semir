@@ -11,16 +11,16 @@ const Contact = () => {
       href: "mailto:semirfsk@gmail.com"
     },
     {
-      icon: <MapPin className="w-5 h-5" />,
-      label: "Location",
-      value: "Aerodromska 23, 71000 Sarajevo",
-      href: null
-    },
-    {
       icon: <Linkedin className="w-5 h-5" />,
       label: "LinkedIn",
       value: "LinkedIn",
       href: "https://linkedin.com/in/semir-kahvedžić-469482238"
+    },
+    {
+      icon: <MapPin className="w-5 h-5" />,
+      label: "Location",
+      value: "Aerodromska 23, 71000 Sarajevo",
+      href: null
     }
   ];
 
