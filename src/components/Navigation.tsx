@@ -50,7 +50,7 @@ const Navigation = () => {
             to="/"
             className="text-xl font-bold bg-gradient-primary bg-clip-text text-transparent hover:scale-105 transition-bounce"
           >
-            Semir Kahvedzic
+            SK Portfolio
           </Link>
 
           {/* Desktop Navigation */}
