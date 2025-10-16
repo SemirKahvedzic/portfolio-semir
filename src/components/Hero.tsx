@@ -47,7 +47,7 @@ const Hero = () => {
             </Badge>
             
             <h1 className="text-4xl lg:text-6xl font-heading font-bold mb-6">
-              <span className="text-foreground drop-shadow-[0_0_20px_rgba(0,212,255,0.6)]">
+              <span className="text-foreground drop-shadow-[0_0_10px_rgba(0,212,255,0.3)]">
                 Semir Kahvedzic
               </span>
             </h1>
