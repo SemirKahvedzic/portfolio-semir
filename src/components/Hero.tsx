@@ -47,7 +47,7 @@ const Hero = () => {
             </Badge>
             
             <h1 className="text-4xl lg:text-6xl font-heading font-bold mb-6">
-              <span className="text-foreground">
+              <span className="bg-gradient-to-r from-cyan-400 via-blue-400 to-primary bg-clip-text text-transparent">
                 Semir Kahvedzic
               </span>
             </h1>
