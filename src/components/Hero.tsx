@@ -1,6 +1,6 @@
 import { Button } from "@/components/ui/button";
 import { Badge } from "@/components/ui/badge";
-import { ArrowDown, Github, Linkedin, Mail, MapPin } from "lucide-react";
+import { ArrowDown, Github, Linkedin, Mail, MapPin, Instagram } from "lucide-react";
 import HeroAnimatedBackground from "@/components/HeroAnimatedBackground";
 const Hero = () => {
   const scrollToSection = (sectionId: string) => {
@@ -70,6 +70,14 @@ const Hero = () => {
                 <MapPin size={16} />
                 <span>Sarajevo, Bosnia</span>
               </div>
+              <a href="https://linkedin.com/in/semir-kahvedžić-469482238" target="_blank" rel="noopener noreferrer" className="flex items-center gap-2 hover:text-primary transition-smooth">
+                <Linkedin size={16} />
+                <span>LinkedIn</span>
+              </a>
+              <a href="https://www.instagram.com/semirkhv/" target="_blank" rel="noopener noreferrer" className="flex items-center gap-2 hover:text-primary transition-smooth">
+                <Instagram size={16} />
+                <span>Instagram</span>
+              </a>
             </div>
 
             {/* Action Buttons */}
