@@ -38,7 +38,7 @@ const Skills = () => {
     {
       title: "Platforms & CRM",
       icon: <Database className="w-6 h-6" />,
-      skills: ["HubSpot", "Zendesk", "Contentful", "CRM tools", "MetaMask"]
+      skills: ["HubSpot", "Zendesk", "Contentful", "Strapi", "CRM tools", "MetaMask"]
     },
     {
       title: "Specialized Testing",
