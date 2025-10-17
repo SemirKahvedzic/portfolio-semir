@@ -38,12 +38,12 @@ const Skills = () => {
     {
       title: "Platforms & CRM",
       icon: <Database className="w-6 h-6" />,
-      skills: ["BrowserStack", "HubSpot", "Zendesk", "Contentful", "CRM tools", "MetaMask"]
+      skills: ["HubSpot", "Zendesk", "Contentful", "CRM tools", "MetaMask"]
     },
     {
       title: "Specialized Testing",
       icon: <Gauge className="w-6 h-6" />,
-      skills: ["3D Models", "Unreal Engine", "Digital Twins", "WebApps", "Mobile Apps", "k6 Load Testing"]
+      skills: ["BrowserStack", "3D Models", "Unreal Engine", "Digital Twins", "WebApps", "Mobile Apps", "k6 Load Testing"]
     }
   ];
 
