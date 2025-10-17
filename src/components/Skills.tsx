@@ -28,7 +28,7 @@ const Skills = () => {
     {
       title: "Development Tools",
       icon: <Code className="w-6 h-6" />,
-      skills: ["Azure DevOps", "Visual Studio Code", "Postman API", "Swagger API", "Python", "Playwright", "PyTest"]
+      skills: ["Azure DevOps", "Visual Studio Code", "Postman API", "Swagger API", "Python", "Playwright", "PyTest", "Webflow", "WordPress", "Figma", "Lovable"]
     },
     {
       title: "Analytics & SEO",
