@@ -458,8 +458,7 @@
 }
 
 #silktide-modal footer a {
-  margin-left: auto;
-  padding: 14px 0px;
+  display: none !important;
 }
 
 /* Cookie Icon */
