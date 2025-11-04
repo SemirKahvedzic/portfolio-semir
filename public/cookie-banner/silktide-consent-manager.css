@@ -211,13 +211,7 @@
 }
 
 #silktide-banner a.silktide-logo {
-  display: flex;
-  align-items: center;
-  justify-content: center;
-  fill: var(--primaryColor); /* passed down to svg > path */
-  margin-left: auto;
-  width: 48px;
-  height: 48px;
+  display: none !important;
 }
 
 
