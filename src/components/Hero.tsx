@@ -50,11 +50,10 @@ const Hero = () => {
               <span className="text-foreground drop-shadow-[0_0_10px_rgba(0,212,255,0.3)] hover:drop-shadow-[0_0_25px_rgba(0,212,255,0.7)] hover:text-primary transition-all duration-300 cursor-pointer">
                 Semir Kahvedzic
               </span>
+              <span className="block text-xl lg:text-2xl text-muted-foreground mt-2 font-normal">
+                Software Quality Assurance Engineer
+              </span>
             </h1>
-            
-            <h2 className="text-xl lg:text-2xl text-muted-foreground mb-6">
-              Software Quality Assurance Engineer
-            </h2>
             
             <p className="text-lg text-muted-foreground mb-8 max-w-2xl leading-relaxed">
               Specialized in ensuring software reliability and performance through comprehensive testing methodologies. 
