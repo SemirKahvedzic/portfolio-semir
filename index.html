@@ -40,6 +40,96 @@
     <link rel="modulepreload" href="/src/App.tsx">
     <link rel="modulepreload" href="/src/pages/Index.tsx">
     <noscript><link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=Poppins:wght@700;800;900&display=swap" rel="stylesheet"></noscript>
+    
+    <!-- Cookie Consent Manager -->
+    <link rel="stylesheet" id="silktide-consent-manager-css" href="/cookie-banner/silktide-consent-manager.css">
+    <script src="/cookie-banner/silktide-consent-manager.js"></script>
+    <script>
+      window.addEventListener('DOMContentLoaded', function() {
+        silktideCookieBannerManager.updateCookieBannerConfig({
+          background: {
+            showBackground: true
+          },
+          cookieIcon: {
+            position: "bottomLeft"
+          },
+          cookieTypes: [
+            {
+              id: "necessary",
+              name: "Necessary",
+              description: "<p>These cookies are necessary for the website to function properly and cannot be switched off. They help with things like logging in and setting your privacy preferences.</p>",
+              required: true,
+              onAccept: function() {
+                console.log('Necessary cookies accepted');
+              }
+            },
+            {
+              id: "analytics",
+              name: "Analytics",
+              description: "<p>These cookies help us improve the site by tracking which pages are most popular and how visitors move around the site.</p>",
+              defaultValue: true,
+              onAccept: function() {
+                gtag('consent', 'update', {
+                  analytics_storage: 'granted',
+                });
+                dataLayer.push({
+                  'event': 'consent_accepted_analytics',
+                });
+              },
+              onReject: function() {
+                gtag('consent', 'update', {
+                  analytics_storage: 'denied',
+                });
+              }
+            },
+            {
+              id: "advertising",
+              name: "Advertising",
+              description: "<p>These cookies provide extra features and personalization to improve your experience. They may be set by us or by partners whose services we use.</p>",
+              onAccept: function() {
+                gtag('consent', 'update', {
+                  ad_storage: 'granted',
+                  ad_user_data: 'granted',
+                  ad_personalization: 'granted',
+                });
+                dataLayer.push({
+                  'event': 'consent_accepted_advertising',
+                });
+              },
+              onReject: function() {
+                gtag('consent', 'update', {
+                  ad_storage: 'denied',
+                  ad_user_data: 'denied',
+                  ad_personalization: 'denied',
+                });
+              }
+            }
+          ],
+          text: {
+            banner: {
+              description: "<p>We use cookies on our site to enhance your user experience, provide personalized content, and analyze our traffic. <a href=\"https://portfoliosemir.com/cookie-policy\" target=\"_blank\">Cookie Policy.</a></p>",
+              acceptAllButtonText: "Accept all",
+              acceptAllButtonAccessibleLabel: "Accept all cookies",
+              rejectAllButtonText: "Reject all",
+              rejectAllButtonAccessibleLabel: "Reject all cookies",
+              manageButtonText: "Manage cookies",
+              manageButtonAccessibleLabel: "Manage cookies"
+            },
+            modal: {
+              title: "Cookie Settings",
+              description: "<p>We use cookies to enhance your browsing experience and analyze our traffic. Please choose your cookie preferences below.</p>",
+              acceptAllButtonText: "Accept all",
+              acceptAllButtonAccessibleLabel: "Accept all cookies",
+              rejectAllButtonText: "Reject all",
+              rejectAllButtonAccessibleLabel: "Reject all cookies",
+              saveButtonText: "Save settings",
+              saveButtonAccessibleLabel: "Save cookie settings",
+              closeButtonAccessibleLabel: "Close modal"
+            }
+          }
+        });
+      });
+    </script>
     <title>Semir Kahvedzic - Quality Assurance Engineer</title>
     <meta name="description" content="QA Engineer specializing in security testing, penetration testing, and software quality assurance. Expert in Azure DevOps and OWASP ZAP.">
     <meta name="author" content="Semir Kahvedzic" />
