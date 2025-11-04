@@ -410,6 +410,8 @@ class SilktideCookieBanner {
     }>${rejectNonEssentialButtonText}</button>`;
     
     // Credit link removed
+    const creditLink = '';
+    
     
     
 
