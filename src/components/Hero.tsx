@@ -40,42 +40,6 @@ const Hero = ({ christmasEnabled }: HeroProps) => {
                   loading="eager" 
                   fetchPriority="high" 
                 />
-                
-                {/* Snow accumulation effect */}
-                {christmasEnabled && (
-                  <>
-                    {/* Top snow cap */}
-                    <div className="absolute top-0 left-1/2 -translate-x-1/2 w-3/4 h-16 pointer-events-none animate-snow-accumulate">
-                      <svg viewBox="0 0 200 50" className="w-full h-full drop-shadow-[0_2px_8px_rgba(255,255,255,0.8)]">
-                        <path d="M 0,25 Q 20,15 40,20 T 80,18 T 120,22 T 160,18 T 200,25 L 200,50 Q 180,45 160,48 T 120,50 T 80,48 T 40,50 T 0,48 Z" 
-                          fill="white" opacity="0.95"/>
-                        <path d="M 0,28 Q 25,20 50,25 T 100,23 T 150,26 T 200,28 L 200,50 Q 175,47 150,50 T 100,50 T 50,48 T 0,50 Z" 
-                          fill="white" opacity="0.85"/>
-                      </svg>
-                    </div>
-                    
-                    {/* Left side snow */}
-                    <div className="absolute top-12 left-0 w-12 h-24 pointer-events-none animate-snow-accumulate-delayed">
-                      <svg viewBox="0 0 40 80" className="w-full h-full drop-shadow-[0_2px_8px_rgba(255,255,255,0.6)]">
-                        <path d="M 0,0 Q 15,10 20,25 T 15,50 T 10,80 L 0,80 Z" 
-                          fill="white" opacity="0.9"/>
-                      </svg>
-                    </div>
-                    
-                    {/* Right side snow */}
-                    <div className="absolute top-12 right-0 w-12 h-24 pointer-events-none animate-snow-accumulate-delayed">
-                      <svg viewBox="0 0 40 80" className="w-full h-full drop-shadow-[0_2px_8px_rgba(255,255,255,0.6)]">
-                        <path d="M 40,0 Q 25,10 20,25 T 25,50 T 30,80 L 40,80 Z" 
-                          fill="white" opacity="0.9"/>
-                      </svg>
-                    </div>
-                    
-                    {/* Small snow chunks */}
-                    <div className="absolute top-8 left-1/4 w-4 h-4 rounded-full bg-white/90 drop-shadow-[0_2px_4px_rgba(255,255,255,0.8)] animate-snow-accumulate" style={{ animationDelay: '0.5s' }}></div>
-                    <div className="absolute top-6 right-1/4 w-3 h-3 rounded-full bg-white/85 drop-shadow-[0_2px_4px_rgba(255,255,255,0.8)] animate-snow-accumulate" style={{ animationDelay: '1s' }}></div>
-                    <div className="absolute top-12 left-1/3 w-3 h-3 rounded-full bg-white/80 drop-shadow-[0_2px_4px_rgba(255,255,255,0.8)] animate-snow-accumulate" style={{ animationDelay: '1.5s' }}></div>
-                  </>
-                )}
               </div>
             </div>
           </div>
