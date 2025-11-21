@@ -156,6 +156,28 @@
   }
 }
 
+@keyframes ice-shimmer {
+  0%, 100% {
+    opacity: 0.6;
+    filter: brightness(1);
+  }
+  50% {
+    opacity: 0.9;
+    filter: brightness(1.5);
+  }
+}
+
+@keyframes ice-glint {
+  0%, 90%, 100% {
+    opacity: 0;
+    transform: scale(0);
+  }
+  95% {
+    opacity: 1;
+    transform: scale(1);
+  }
+}
+
 .animate-snowfall {
   animation: snowfall linear infinite;
 }
@@ -166,4 +188,12 @@
 
 .animate-snow-accumulate-delayed {
   animation: snow-accumulate 2.5s ease-out forwards, snow-settle 4s ease-in-out infinite 2.5s;
+}
+
+.animate-ice-shimmer {
+  animation: ice-shimmer 3s ease-in-out infinite;
+}
+
+.animate-ice-glint {
+  animation: ice-glint 4s ease-in-out infinite;
 }
