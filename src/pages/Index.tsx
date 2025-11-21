@@ -9,6 +9,7 @@ const Experience = lazy(() => import("@/components/Experience"));
 const Contact = lazy(() => import("@/components/Contact"));
 const AnimatedBackground = lazy(() => import("@/components/AnimatedBackground"));
 const FloatingElements = lazy(() => import("@/components/FloatingElements"));
+const SnowEffect = lazy(() => import("@/components/SnowEffect"));
 
 const Index = () => {
   return (
@@ -16,6 +17,7 @@ const Index = () => {
       <Suspense fallback={null}>
         <AnimatedBackground />
         <FloatingElements />
+        <SnowEffect />
       </Suspense>
       <div className="relative z-10">
         <Navigation />
