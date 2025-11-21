@@ -1,9 +1,15 @@
 import { useState, useEffect } from "react";
 import { Button } from "@/components/ui/button";
-import { Menu, X } from "lucide-react";
+import { Switch } from "@/components/ui/switch";
+import { Menu, X, Snowflake } from "lucide-react";
 import { Link } from "react-router-dom";
 
-const Navigation = () => {
+interface NavigationProps {
+  christmasEnabled: boolean;
+  onToggleChristmas: (enabled: boolean) => void;
+}
+
+const Navigation = ({ christmasEnabled, onToggleChristmas }: NavigationProps) => {
   const [isScrolled, setIsScrolled] = useState(false);
   const [isMobileMenuOpen, setIsMobileMenuOpen] = useState(false);
 
@@ -59,8 +65,16 @@ const Navigation = () => {
             ))}
           </div>
 
-          {/* CTA - Far Right */}
-          <div className="hidden md:block flex-shrink-0">
+          {/* Christmas Toggle & CTA - Far Right */}
+          <div className="hidden md:flex items-center gap-4 flex-shrink-0">
+            <div className="flex items-center gap-2">
+              <Snowflake size={16} className={christmasEnabled ? "text-primary" : "text-muted-foreground"} />
+              <Switch 
+                checked={christmasEnabled} 
+                onCheckedChange={onToggleChristmas}
+                aria-label="Toggle Christmas effects"
+              />
+            </div>
             <a 
               href="https://cal.com/semir-kahvedzic-kmfakz" 
               target="_blank" 
@@ -87,6 +101,17 @@ const Navigation = () => {
         {isMobileMenuOpen && (
           <div className="md:hidden bg-glass backdrop-blur-glass border-t border-glass">
             <div className="px-2 pt-2 pb-3 space-y-1">
+              <div className="flex items-center justify-between px-4 py-3">
+                <div className="flex items-center gap-2">
+                  <Snowflake size={16} className={christmasEnabled ? "text-primary" : "text-muted-foreground"} />
+                  <span className="text-sm text-foreground">Christmas Effects</span>
+                </div>
+                <Switch 
+                  checked={christmasEnabled} 
+                  onCheckedChange={onToggleChristmas}
+                  aria-label="Toggle Christmas effects"
+                />
+              </div>
               {navItems.map((item) => (
                 <Button
                   key={item.id}

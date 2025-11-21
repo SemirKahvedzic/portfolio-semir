@@ -1,4 +1,4 @@
-import { Suspense, lazy } from "react";
+import { Suspense, lazy, useState } from "react";
 import Navigation from "@/components/Navigation";
 import Hero from "@/components/Hero";
 import Footer from "@/components/Footer";
@@ -13,17 +13,27 @@ const SnowEffect = lazy(() => import("@/components/SnowEffect"));
 const ChristmasTree = lazy(() => import("@/components/ChristmasTree"));
 
 const Index = () => {
+  const [christmasEnabled, setChristmasEnabled] = useState(() => {
+    const saved = localStorage.getItem('christmasEnabled');
+    return saved !== null ? saved === 'true' : true;
+  });
+
+  const toggleChristmas = (enabled: boolean) => {
+    setChristmasEnabled(enabled);
+    localStorage.setItem('christmasEnabled', String(enabled));
+  };
+
   return (
     <div className="min-h-screen bg-background relative">
       <Suspense fallback={null}>
         <AnimatedBackground />
         <FloatingElements />
-        <SnowEffect />
-        <ChristmasTree />
+        {christmasEnabled && <SnowEffect />}
+        {christmasEnabled && <ChristmasTree />}
       </Suspense>
       <div className="relative z-10">
-        <Navigation />
-        <Hero />
+        <Navigation christmasEnabled={christmasEnabled} onToggleChristmas={toggleChristmas} />
+        <Hero christmasEnabled={christmasEnabled} />
         <Suspense fallback={<div className="h-screen" />}>
           <Skills />
           <Experience />
