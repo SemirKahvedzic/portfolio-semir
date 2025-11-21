@@ -24,7 +24,20 @@ const Hero = () => {
           {/* Profile Image */}
           <div className="flex-shrink-0 mt-16 sm:mt-8 lg:mt-0">
             <div className="relative">
-              <div className="w-64 h-64 lg:w-80 lg:h-80 rounded-full overflow-hidden shadow-elegant border-4 border-glass">
+              {/* Frosted glow effect */}
+              <div className="absolute inset-0 rounded-full bg-gradient-to-br from-blue-400/20 via-cyan-300/20 to-white/20 blur-2xl animate-pulse"></div>
+              
+              {/* Snow sparkles */}
+              <div className="absolute -top-2 -left-2 w-3 h-3 bg-white rounded-full animate-ping opacity-75"></div>
+              <div className="absolute top-10 -right-3 w-2 h-2 bg-cyan-300 rounded-full animate-ping opacity-75 delay-100"></div>
+              <div className="absolute -bottom-3 left-10 w-2 h-2 bg-blue-200 rounded-full animate-ping opacity-75 delay-200"></div>
+              <div className="absolute bottom-20 -left-4 w-3 h-3 bg-white rounded-full animate-ping opacity-75 delay-300"></div>
+              <div className="absolute top-1/3 -right-2 w-2 h-2 bg-cyan-200 rounded-full animate-ping opacity-75 delay-500"></div>
+              
+              <div className="w-64 h-64 lg:w-80 lg:h-80 rounded-full overflow-hidden shadow-[0_0_50px_rgba(59,130,246,0.5),0_0_100px_rgba(147,197,253,0.3)] border-4 border-white/30 backdrop-blur-sm relative">
+                {/* Frosted overlay */}
+                <div className="absolute inset-0 bg-gradient-to-br from-white/10 via-transparent to-cyan-400/10 pointer-events-none"></div>
+                
                 <img 
                   src="/profile-hero-optimized.webp" 
                   alt="Semir Kahvedzic - QA Engineer" 
@@ -36,7 +49,6 @@ const Hero = () => {
                   fetchPriority="high" 
                 />
               </div>
-              
             </div>
           </div>
 
