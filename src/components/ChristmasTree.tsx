@@ -1,9 +1,16 @@
 import { useState } from "react";
 import { Gift, Sparkles } from "lucide-react";
 
+interface FloatingGift {
+  id: number;
+  x: number;
+  color: string;
+}
+
 const ChristmasTree = () => {
   const [activeOrnaments, setActiveOrnaments] = useState<Set<number>>(new Set());
   const [unwrappedPresents, setUnwrappedPresents] = useState<Set<number>>(new Set());
+  const [floatingGifts, setFloatingGifts] = useState<FloatingGift[]>([]);
 
   const handleOrnamentClick = (id: number) => {
     setActiveOrnaments(prev => new Set(prev).add(id));
@@ -16,10 +23,26 @@ const ChristmasTree = () => {
     }, 600);
   };
 
-  const handlePresentClick = (id: number) => {
+  const handlePresentClick = (id: number, color: string, xOffset: number) => {
     if (unwrappedPresents.has(id)) return;
     
     setUnwrappedPresents(prev => new Set(prev).add(id));
+    
+    // Create floating gifts
+    const giftId = Date.now();
+    const numGifts = 3;
+    const newGifts: FloatingGift[] = [];
+    
+    for (let i = 0; i < numGifts; i++) {
+      newGifts.push({
+        id: giftId + i,
+        x: xOffset + (Math.random() - 0.5) * 40,
+        color: color
+      });
+    }
+    
+    setFloatingGifts(prev => [...prev, ...newGifts]);
+    
     setTimeout(() => {
       setUnwrappedPresents(prev => {
         const next = new Set(prev);
@@ -27,6 +50,11 @@ const ChristmasTree = () => {
         return next;
       });
     }, 2000);
+    
+    // Remove floating gifts after animation
+    setTimeout(() => {
+      setFloatingGifts(prev => prev.filter(gift => !newGifts.find(g => g.id === gift.id)));
+    }, 4000);
   };
 
   const getOrnamentClass = (id: number, baseColor: string) => {
@@ -49,6 +77,20 @@ const ChristmasTree = () => {
 
   return (
     <div className="fixed bottom-0 right-8 z-40 pointer-events-none hidden lg:block">
+      {/* Floating Gifts */}
+      {floatingGifts.map(gift => (
+        <div
+          key={gift.id}
+          className="absolute bottom-0 pointer-events-none animate-[fade-in_0.3s_ease-out,fade-out_1s_ease-out_3s]"
+          style={{
+            left: `${gift.x}px`,
+            animation: 'float-up 4s ease-out forwards, fade-out 1s ease-out 3s forwards'
+          }}
+        >
+          <Gift className={`w-6 h-6 ${gift.color} opacity-80`} />
+        </div>
+      ))}
+      
       <div className="relative">
         {/* Minimalist Star */}
         <svg 
@@ -135,7 +177,7 @@ const ChristmasTree = () => {
             {/* Present 1 - Red */}
             <div 
               className="relative pointer-events-auto cursor-pointer group"
-              onClick={() => handlePresentClick(10)}
+              onClick={() => handlePresentClick(10, 'text-red-500', 0)}
             >
               <div className={`relative transition-all duration-500 ${
                 unwrappedPresents.has(10) 
@@ -163,7 +205,7 @@ const ChristmasTree = () => {
             {/* Present 2 - Blue */}
             <div 
               className="relative pointer-events-auto cursor-pointer group"
-              onClick={() => handlePresentClick(11)}
+              onClick={() => handlePresentClick(11, 'text-blue-500', 40)}
             >
               <div className={`relative transition-all duration-500 ${
                 unwrappedPresents.has(11) 
@@ -191,7 +233,7 @@ const ChristmasTree = () => {
             {/* Present 3 - Gold */}
             <div 
               className="relative pointer-events-auto cursor-pointer group"
-              onClick={() => handlePresentClick(12)}
+              onClick={() => handlePresentClick(12, 'text-amber-500', 80)}
             >
               <div className={`relative transition-all duration-500 ${
                 unwrappedPresents.has(12) 
