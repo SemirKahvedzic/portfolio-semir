@@ -35,9 +35,9 @@ const Index = () => {
         <Navigation christmasEnabled={christmasEnabled} onToggleChristmas={toggleChristmas} />
         <Hero christmasEnabled={christmasEnabled} />
         <Suspense fallback={<div className="h-screen" />}>
-          <Skills />
-          <Experience />
-          <Contact />
+          <Skills christmasEnabled={christmasEnabled} />
+          <Experience christmasEnabled={christmasEnabled} />
+          <Contact christmasEnabled={christmasEnabled} />
         </Suspense>
         <Footer />
       </div>

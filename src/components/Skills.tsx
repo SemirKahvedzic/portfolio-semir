@@ -13,7 +13,7 @@ import {
   BarChart3
 } from "lucide-react";
 
-const Skills = () => {
+const Skills = ({ christmasEnabled }: { christmasEnabled: boolean }) => {
   const skillCategories = [
     {
       title: "Testing & QA",
@@ -50,9 +50,14 @@ const Skills = () => {
   const languages = ["Bosnian", "Serbian", "Croatian", "Montenegrian", "English"];
 
   return (
-    <section id="skills" className="py-20 bg-background">
+    <section id="skills" className={`py-20 ${christmasEnabled ? 'bg-gradient-to-b from-background via-blue-950/10 to-background' : 'bg-background'}`}>
       <div className="container mx-auto px-6">
-        <div className="text-center mb-16">
+        {christmasEnabled && (
+          <div className="absolute inset-0 pointer-events-none">
+            <div className="absolute inset-0 bg-gradient-to-b from-blue-400/5 via-transparent to-cyan-400/5"></div>
+          </div>
+        )}
+        <div className="text-center mb-16 relative">
           <h2 className="text-3xl lg:text-4xl font-bold mb-4 bg-gradient-primary bg-clip-text text-transparent">
             Technical Skills
           </h2>
@@ -61,11 +66,15 @@ const Skills = () => {
           </p>
         </div>
 
-        <div className="grid md:grid-cols-2 lg:grid-cols-3 gap-6 mb-12">
+        <div className="grid md:grid-cols-2 lg:grid-cols-3 gap-6 mb-12 relative">
           {skillCategories.map((category, index) => (
             <Card 
               key={index} 
-              className="bg-glass border-glass backdrop-blur-glass hover:shadow-card transition-smooth group"
+              className={`backdrop-blur-glass hover:shadow-card transition-smooth group ${
+                christmasEnabled 
+                  ? 'bg-blue-950/20 border-blue-400/30 hover:border-blue-400/50 shadow-[0_0_20px_rgba(59,130,246,0.1)]' 
+                  : 'bg-glass border-glass'
+              }`}
             >
               <CardHeader>
                 <CardTitle className="flex items-center gap-3 text-foreground group-hover:text-primary transition-smooth">
@@ -93,7 +102,11 @@ const Skills = () => {
         </div>
 
         {/* Languages Section */}
-        <Card className="bg-glass border-glass backdrop-blur-glass">
+        <Card className={`backdrop-blur-glass ${
+          christmasEnabled 
+            ? 'bg-blue-950/20 border-blue-400/30 shadow-[0_0_20px_rgba(59,130,246,0.1)]' 
+            : 'bg-glass border-glass'
+        }`}>
           <CardHeader>
             <CardTitle className="flex items-center gap-3 text-center justify-center">
               <Globe className="w-6 h-6" />

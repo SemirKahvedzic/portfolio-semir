@@ -2,7 +2,7 @@ import { Button } from "@/components/ui/button";
 import { Card, CardContent, CardHeader, CardTitle } from "@/components/ui/card";
 import { Mail, MapPin, Linkedin, Calendar } from "lucide-react";
 
-const Contact = () => {
+const Contact = ({ christmasEnabled }: { christmasEnabled: boolean }) => {
   const contactInfo = [
     {
       icon: <Mail className="w-5 h-5" />,
@@ -25,9 +25,14 @@ const Contact = () => {
   ];
 
   return (
-    <section id="contact" className="py-20 bg-background">
+    <section id="contact" className={`py-20 relative ${christmasEnabled ? 'bg-gradient-to-b from-blue-950/5 via-blue-950/10 to-background' : 'bg-background'}`}>
       <div className="container mx-auto px-6">
-        <div className="text-center mb-16">
+        {christmasEnabled && (
+          <div className="absolute inset-0 pointer-events-none">
+            <div className="absolute inset-0 bg-gradient-to-b from-transparent via-blue-400/5 to-cyan-400/5"></div>
+          </div>
+        )}
+        <div className="text-center mb-16 relative">
           <h2 className="text-3xl lg:text-4xl font-bold mb-4 bg-gradient-primary bg-clip-text text-transparent">
             Get In Touch
           </h2>
@@ -36,10 +41,14 @@ const Contact = () => {
           </p>
         </div>
 
-        <div className="max-w-4xl mx-auto">
+        <div className="max-w-4xl mx-auto relative">
           <div className="grid md:grid-cols-2 gap-8">
             {/* Contact Information */}
-            <Card className="bg-glass border-glass backdrop-blur-glass">
+            <Card className={`backdrop-blur-glass ${
+              christmasEnabled 
+                ? 'bg-blue-950/20 border-blue-400/30 shadow-[0_0_20px_rgba(59,130,246,0.1)]' 
+                : 'bg-glass border-glass'
+            }`}>
               <CardHeader>
                 <CardTitle className="text-foreground">Contact Information</CardTitle>
               </CardHeader>
@@ -70,7 +79,11 @@ const Contact = () => {
             </Card>
 
             {/* Quick Actions */}
-            <Card className="bg-glass border-glass backdrop-blur-glass">
+            <Card className={`backdrop-blur-glass ${
+              christmasEnabled 
+                ? 'bg-blue-950/20 border-blue-400/30 shadow-[0_0_20px_rgba(59,130,246,0.1)]' 
+                : 'bg-glass border-glass'
+            }`}>
               <CardHeader>
                 <CardTitle className="text-foreground">Let's Connect</CardTitle>
               </CardHeader>
