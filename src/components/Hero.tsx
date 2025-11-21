@@ -24,7 +24,7 @@ const Hero = () => {
           {/* Profile Image */}
           <div className="flex-shrink-0 mt-16 sm:mt-8 lg:mt-0">
             <div className="relative">
-              <div className="w-64 h-64 lg:w-80 lg:h-80 rounded-full overflow-hidden shadow-elegant border-4 border-glass">
+              <div className="w-64 h-64 lg:w-80 lg:h-80 rounded-full overflow-hidden shadow-elegant border-4 border-glass relative">
                 <img 
                   src="/profile-hero-optimized.webp" 
                   alt="Semir Kahvedzic - QA Engineer" 
@@ -35,6 +35,12 @@ const Hero = () => {
                   loading="eager" 
                   fetchPriority="high" 
                 />
+                {/* Snow cap on top of profile image */}
+                <div className="absolute top-0 left-0 right-0 h-16 bg-gradient-to-b from-white via-white/80 to-transparent rounded-t-full pointer-events-none"></div>
+                {/* Snow drips */}
+                <div className="absolute top-12 left-1/4 w-4 h-8 bg-white/90 rounded-b-full blur-[1px]"></div>
+                <div className="absolute top-14 right-1/3 w-3 h-6 bg-white/80 rounded-b-full blur-[1px]"></div>
+                <div className="absolute top-10 left-1/2 w-5 h-10 bg-white/85 rounded-b-full blur-[1px]"></div>
               </div>
               
             </div>
