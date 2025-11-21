@@ -20,7 +20,7 @@ const SnowEffect = () => {
       left: Math.random() * 100, // Random horizontal position (%)
       animationDuration: Math.random() * 10 + 10, // 10-20 seconds
       opacity: Math.random() * 0.6 + 0.4, // 0.4-1.0 opacity
-      size: Math.random() * 8 + 4, // 4-12px size
+      size: Math.random() * 18 + 6, // 6-24px size - bigger variation
       delay: Math.random() * 5, // 0-5 seconds delay
       type: Math.floor(Math.random() * 3), // 3 different snowflake types
     }));
