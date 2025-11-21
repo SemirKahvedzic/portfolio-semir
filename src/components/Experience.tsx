@@ -7,7 +7,7 @@ import ovrlayLogo from "@/assets/ovrlay-logo-new.png";
 import weownLogo from "@/assets/weown-logo-optimized.webp";
 import gimnazijaLogo from "@/assets/gimnazija-logo.png";
 
-const Experience = ({ christmasEnabled }: { christmasEnabled: boolean }) => {
+const Experience = () => {
   const experiences = [
     {
       title: "QA Engineer",
@@ -111,14 +111,9 @@ const Experience = ({ christmasEnabled }: { christmasEnabled: boolean }) => {
   };
 
   return (
-    <section id="experience" className={`py-20 relative ${christmasEnabled ? 'bg-gradient-to-b from-background via-blue-950/10 to-blue-950/5' : 'bg-muted/20'}`}>
+    <section id="experience" className="py-20 bg-muted/20">
       <div className="container mx-auto px-6">
-        {christmasEnabled && (
-          <div className="absolute inset-0 pointer-events-none">
-            <div className="absolute inset-0 bg-gradient-to-b from-cyan-400/5 via-blue-500/5 to-transparent"></div>
-          </div>
-        )}
-        <div className="text-center mb-16 relative">
+        <div className="text-center mb-16">
           <h2 className="text-3xl lg:text-4xl font-bold mb-4 bg-gradient-primary bg-clip-text text-transparent">
             Professional Experience
           </h2>
@@ -142,11 +137,7 @@ const Experience = ({ christmasEnabled }: { christmasEnabled: boolean }) => {
                     : 'left-6 w-4 h-4 bg-primary'
                 }`}></div>
                 
-                <Card className={`lg:ml-16 hover:shadow-lg transition-shadow ${
-                  christmasEnabled 
-                    ? 'bg-blue-950/20 border-blue-400/30 backdrop-blur-glass shadow-[0_0_20px_rgba(59,130,246,0.1)]' 
-                    : 'bg-card border-border'
-                }`}>
+                <Card className="lg:ml-16 bg-card border-border hover:shadow-lg transition-shadow">
                   <CardHeader>
                     <div className="flex items-start gap-4">
                       <div className="flex-shrink-0">
