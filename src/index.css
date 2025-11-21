@@ -136,6 +136,34 @@
   }
 }
 
+@keyframes snow-accumulate {
+  0% {
+    opacity: 0;
+    transform: translateY(-5px) scale(0.9);
+  }
+  100% {
+    opacity: 1;
+    transform: translateY(0) scale(1);
+  }
+}
+
+@keyframes snow-settle {
+  0%, 100% {
+    transform: translateY(0);
+  }
+  50% {
+    transform: translateY(2px);
+  }
+}
+
 .animate-snowfall {
   animation: snowfall linear infinite;
+}
+
+.animate-snow-accumulate {
+  animation: snow-accumulate 2s ease-out forwards, snow-settle 4s ease-in-out infinite 2s;
+}
+
+.animate-snow-accumulate-delayed {
+  animation: snow-accumulate 2.5s ease-out forwards, snow-settle 4s ease-in-out infinite 2.5s;
 }
