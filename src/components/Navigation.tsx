@@ -104,12 +104,12 @@ const Navigation = ({ christmasEnabled, onToggleChristmas }: NavigationProps) =>
               <div className="flex items-center justify-between px-4 py-3">
                 <div className="flex items-center gap-2">
                   <Snowflake size={16} className={christmasEnabled ? "text-primary" : "text-muted-foreground"} />
-                  <span className="text-sm text-foreground">Christmas Effects</span>
+                  <span className="text-sm text-foreground">Winter Effects</span>
                 </div>
                 <Switch 
                   checked={christmasEnabled} 
                   onCheckedChange={onToggleChristmas}
-                  aria-label="Toggle Christmas effects"
+                  aria-label="Toggle winter effects"
                 />
               </div>
               {navItems.map((item) => (
