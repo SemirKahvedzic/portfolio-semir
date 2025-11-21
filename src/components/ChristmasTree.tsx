@@ -3,10 +3,6 @@ const ChristmasTree = () => {
     <div className="fixed bottom-0 right-8 z-40 pointer-events-none hidden lg:block">
       {/* Tree */}
       <div className="relative">
-        {/* Snow on tree */}
-        <div className="absolute top-0 left-1/2 -translate-x-1/2 w-16 h-3 bg-white/90 rounded-full blur-[1px]"></div>
-        <div className="absolute top-12 left-1/2 -translate-x-1/2 w-20 h-3 bg-white/80 rounded-full blur-[1px]"></div>
-        <div className="absolute top-24 left-1/2 -translate-x-1/2 w-24 h-3 bg-white/85 rounded-full blur-[1px]"></div>
         {/* Star on top */}
         <div className="absolute -top-6 left-1/2 -translate-x-1/2 text-yellow-400 text-2xl animate-pulse">
           ⭐
