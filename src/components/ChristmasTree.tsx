@@ -1,7 +1,9 @@
 import { useState } from "react";
+import { Gift, Sparkles } from "lucide-react";
 
 const ChristmasTree = () => {
   const [activeOrnaments, setActiveOrnaments] = useState<Set<number>>(new Set());
+  const [unwrappedPresents, setUnwrappedPresents] = useState<Set<number>>(new Set());
 
   const handleOrnamentClick = (id: number) => {
     setActiveOrnaments(prev => new Set(prev).add(id));
@@ -12,6 +14,19 @@ const ChristmasTree = () => {
         return next;
       });
     }, 600);
+  };
+
+  const handlePresentClick = (id: number) => {
+    if (unwrappedPresents.has(id)) return;
+    
+    setUnwrappedPresents(prev => new Set(prev).add(id));
+    setTimeout(() => {
+      setUnwrappedPresents(prev => {
+        const next = new Set(prev);
+        next.delete(id);
+        return next;
+      });
+    }, 2000);
   };
 
   const getOrnamentClass = (id: number, baseColor: string) => {
@@ -115,8 +130,92 @@ const ChristmasTree = () => {
           {/* Minimalist trunk */}
           <div className="w-6 h-10 bg-gradient-to-b from-amber-900 to-amber-950 rounded-sm shadow-md"></div>
           
-          {/* Subtle base */}
-          <div className="w-10 h-1.5 bg-gradient-to-b from-amber-950 to-stone-900 rounded-full mt-0.5"></div>
+          {/* Interactive Presents */}
+          <div className="flex gap-3 mt-2 items-end">
+            {/* Present 1 - Red */}
+            <div 
+              className="relative pointer-events-auto cursor-pointer group"
+              onClick={() => handlePresentClick(10)}
+            >
+              <div className={`relative transition-all duration-500 ${
+                unwrappedPresents.has(10) 
+                  ? 'scale-110 opacity-0' 
+                  : 'scale-100 opacity-100 group-hover:scale-105'
+              }`}>
+                <div className="w-8 h-8 bg-gradient-to-br from-red-500 to-red-700 rounded-sm shadow-lg relative overflow-hidden">
+                  {/* Ribbon horizontal */}
+                  <div className="absolute top-1/2 left-0 right-0 h-1 bg-gradient-to-r from-yellow-300 via-yellow-400 to-yellow-300 transform -translate-y-1/2"></div>
+                  {/* Ribbon vertical */}
+                  <div className="absolute top-0 bottom-0 left-1/2 w-1 bg-gradient-to-b from-yellow-300 via-yellow-400 to-yellow-300 transform -translate-x-1/2"></div>
+                  {/* Bow */}
+                  <Gift className="absolute -top-1 left-1/2 -translate-x-1/2 w-4 h-4 text-yellow-400" />
+                </div>
+              </div>
+              {/* Unwrapping effect */}
+              {unwrappedPresents.has(10) && (
+                <div className="absolute inset-0 flex items-center justify-center">
+                  <Sparkles className="w-8 h-8 text-yellow-400 animate-[spin_1s_ease-in-out]" />
+                  <div className="absolute inset-0 bg-yellow-400/20 rounded-full animate-[ping_1s_ease-out]"></div>
+                </div>
+              )}
+            </div>
+
+            {/* Present 2 - Blue */}
+            <div 
+              className="relative pointer-events-auto cursor-pointer group"
+              onClick={() => handlePresentClick(11)}
+            >
+              <div className={`relative transition-all duration-500 ${
+                unwrappedPresents.has(11) 
+                  ? 'scale-110 opacity-0' 
+                  : 'scale-100 opacity-100 group-hover:scale-105'
+              }`}>
+                <div className="w-7 h-7 bg-gradient-to-br from-blue-500 to-blue-700 rounded-sm shadow-lg relative overflow-hidden">
+                  {/* Ribbon horizontal */}
+                  <div className="absolute top-1/2 left-0 right-0 h-0.5 bg-gradient-to-r from-green-300 via-green-400 to-green-300 transform -translate-y-1/2"></div>
+                  {/* Ribbon vertical */}
+                  <div className="absolute top-0 bottom-0 left-1/2 w-0.5 bg-gradient-to-b from-green-300 via-green-400 to-green-300 transform -translate-x-1/2"></div>
+                  {/* Bow */}
+                  <Gift className="absolute -top-1 left-1/2 -translate-x-1/2 w-3.5 h-3.5 text-green-400" />
+                </div>
+              </div>
+              {/* Unwrapping effect */}
+              {unwrappedPresents.has(11) && (
+                <div className="absolute inset-0 flex items-center justify-center">
+                  <Sparkles className="w-7 h-7 text-green-400 animate-[spin_1s_ease-in-out]" />
+                  <div className="absolute inset-0 bg-green-400/20 rounded-full animate-[ping_1s_ease-out]"></div>
+                </div>
+              )}
+            </div>
+
+            {/* Present 3 - Gold */}
+            <div 
+              className="relative pointer-events-auto cursor-pointer group"
+              onClick={() => handlePresentClick(12)}
+            >
+              <div className={`relative transition-all duration-500 ${
+                unwrappedPresents.has(12) 
+                  ? 'scale-110 opacity-0' 
+                  : 'scale-100 opacity-100 group-hover:scale-105'
+              }`}>
+                <div className="w-6 h-6 bg-gradient-to-br from-amber-400 to-amber-600 rounded-sm shadow-lg relative overflow-hidden">
+                  {/* Ribbon horizontal */}
+                  <div className="absolute top-1/2 left-0 right-0 h-0.5 bg-gradient-to-r from-red-400 via-red-500 to-red-400 transform -translate-y-1/2"></div>
+                  {/* Ribbon vertical */}
+                  <div className="absolute top-0 bottom-0 left-1/2 w-0.5 bg-gradient-to-b from-red-400 via-red-500 to-red-400 transform -translate-x-1/2"></div>
+                  {/* Bow */}
+                  <Gift className="absolute -top-0.5 left-1/2 -translate-x-1/2 w-3 h-3 text-red-500" />
+                </div>
+              </div>
+              {/* Unwrapping effect */}
+              {unwrappedPresents.has(12) && (
+                <div className="absolute inset-0 flex items-center justify-center">
+                  <Sparkles className="w-6 h-6 text-red-500 animate-[spin_1s_ease-in-out]" />
+                  <div className="absolute inset-0 bg-red-500/20 rounded-full animate-[ping_1s_ease-out]"></div>
+                </div>
+              )}
+            </div>
+          </div>
         </div>
       </div>
     </div>
