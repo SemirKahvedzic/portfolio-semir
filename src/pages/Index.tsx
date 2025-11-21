@@ -11,7 +11,6 @@ const AnimatedBackground = lazy(() => import("@/components/AnimatedBackground"))
 const FloatingElements = lazy(() => import("@/components/FloatingElements"));
 const SnowEffect = lazy(() => import("@/components/SnowEffect"));
 const ChristmasTree = lazy(() => import("@/components/ChristmasTree"));
-const ChristmasLights = lazy(() => import("@/components/ChristmasLights"));
 
 const Index = () => {
   return (
@@ -21,7 +20,6 @@ const Index = () => {
         <FloatingElements />
         <SnowEffect />
         <ChristmasTree />
-        <ChristmasLights />
       </Suspense>
       <div className="relative z-10">
         <Navigation />
