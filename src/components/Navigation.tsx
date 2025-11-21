@@ -141,9 +141,9 @@ const Navigation = ({ christmasEnabled, onToggleChristmas }: NavigationProps) =>
         )}
       </div>
       
-      {/* Ice effects on bottom of navigation */}
+      {/* Ice effects on bottom of navigation - Hidden on mobile */}
       {christmasEnabled && isScrolled && (
-        <div className="absolute bottom-0 left-0 right-0 h-4 pointer-events-none overflow-hidden">
+        <div className="hidden md:block absolute bottom-0 left-0 right-0 h-4 pointer-events-none overflow-hidden">
           <svg viewBox="0 0 1200 20" className="w-full h-full" preserveAspectRatio="none">
             {/* Icicles with shimmer */}
             <path d="M 0,0 L 15,15 L 30,0 M 50,0 L 60,12 L 70,0 M 100,0 L 115,18 L 130,0 M 160,0 L 170,10 L 180,0 M 210,0 L 225,16 L 240,0 M 270,0 L 280,8 L 290,0 M 320,0 L 335,14 L 350,0 M 380,0 L 390,11 L 400,0 M 430,0 L 445,17 L 460,0 M 490,0 L 500,9 L 510,0 M 540,0 L 555,15 L 570,0 M 600,0 L 610,13 L 620,0 M 650,0 L 665,19 L 680,0 M 710,0 L 720,10 L 730,0 M 760,0 L 775,16 L 790,0 M 820,0 L 830,8 L 840,0 M 870,0 L 885,14 L 900,0 M 930,0 L 940,12 L 950,0 M 980,0 L 995,18 L 1010,0 M 1040,0 L 1050,11 L 1060,0 M 1090,0 L 1105,15 L 1120,0 M 1150,0 L 1160,9 L 1170,0" 
