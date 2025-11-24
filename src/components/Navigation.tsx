@@ -24,15 +24,23 @@ const Navigation = ({ christmasEnabled, onToggleChristmas }: NavigationProps) =>
           
           // Detect active section
           const sections = ['hero', 'skills', 'experience', 'certifications', 'contact'];
-          const scrollPosition = window.scrollY + 100; // Offset for better detection
+          const scrollPosition = window.scrollY + window.innerHeight / 2; // Center of viewport
           
-          for (const sectionId of sections) {
-            const section = document.getElementById(sectionId);
-            if (section) {
-              const { offsetTop, offsetHeight } = section;
-              if (scrollPosition >= offsetTop && scrollPosition < offsetTop + offsetHeight) {
-                setActiveSection(sectionId);
-                break;
+          // Check if we're near the bottom of the page
+          const isNearBottom = window.scrollY + window.innerHeight >= document.documentElement.scrollHeight - 50;
+          
+          if (isNearBottom) {
+            setActiveSection('contact');
+          } else {
+            for (let i = sections.length - 1; i >= 0; i--) {
+              const sectionId = sections[i];
+              const section = document.getElementById(sectionId);
+              if (section) {
+                const { offsetTop } = section;
+                if (scrollPosition >= offsetTop) {
+                  setActiveSection(sectionId);
+                  break;
+                }
               }
             }
           }
