@@ -12,6 +12,7 @@ interface NavigationProps {
 const Navigation = ({ christmasEnabled, onToggleChristmas }: NavigationProps) => {
   const [isScrolled, setIsScrolled] = useState(false);
   const [isMobileMenuOpen, setIsMobileMenuOpen] = useState(false);
+  const [activeSection, setActiveSection] = useState("hero");
 
   useEffect(() => {
     let ticking = false;
@@ -20,6 +21,22 @@ const Navigation = ({ christmasEnabled, onToggleChristmas }: NavigationProps) =>
       if (!ticking) {
         requestAnimationFrame(() => {
           setIsScrolled(window.scrollY > 50);
+          
+          // Detect active section
+          const sections = ['hero', 'skills', 'experience', 'certifications', 'contact'];
+          const scrollPosition = window.scrollY + 100; // Offset for better detection
+          
+          for (const sectionId of sections) {
+            const section = document.getElementById(sectionId);
+            if (section) {
+              const { offsetTop, offsetHeight } = section;
+              if (scrollPosition >= offsetTop && scrollPosition < offsetTop + offsetHeight) {
+                setActiveSection(sectionId);
+                break;
+              }
+            }
+          }
+          
           ticking = false;
         });
         ticking = true;
@@ -27,10 +44,12 @@ const Navigation = ({ christmasEnabled, onToggleChristmas }: NavigationProps) =>
     };
 
     window.addEventListener('scroll', handleScroll, { passive: true });
+    handleScroll(); // Initial check
     return () => window.removeEventListener('scroll', handleScroll);
   }, []);
 
   const scrollToSection = (sectionId: string) => {
+    setActiveSection(sectionId);
     document.getElementById(sectionId)?.scrollIntoView({ behavior: 'smooth' });
     setIsMobileMenuOpen(false);
   };
@@ -71,7 +90,11 @@ const Navigation = ({ christmasEnabled, onToggleChristmas }: NavigationProps) =>
                 key={item.id}
                 variant="ghost"
                 onClick={() => scrollToSection(item.id)}
-                className="text-foreground hover:text-primary hover:bg-transparent hover:drop-shadow-[0_0_15px_rgba(0,212,255,0.5)] transition-all duration-300"
+                className={`hover:bg-transparent hover:drop-shadow-[0_0_15px_rgba(0,212,255,0.5)] transition-all duration-300 ${
+                  activeSection === item.id 
+                    ? 'text-primary drop-shadow-[0_0_15px_rgba(0,212,255,0.5)]' 
+                    : 'text-foreground hover:text-primary'
+                }`}
               >
                 {item.label}
               </Button>
@@ -130,7 +153,11 @@ const Navigation = ({ christmasEnabled, onToggleChristmas }: NavigationProps) =>
                   key={item.id}
                   variant="ghost"
                   onClick={() => scrollToSection(item.id)}
-                  className="w-full text-left justify-start text-foreground hover:text-primary hover:bg-transparent hover:drop-shadow-[0_0_15px_rgba(0,212,255,0.5)] transition-all duration-300"
+                  className={`w-full text-left justify-start hover:bg-transparent hover:drop-shadow-[0_0_15px_rgba(0,212,255,0.5)] transition-all duration-300 ${
+                    activeSection === item.id 
+                      ? 'text-primary drop-shadow-[0_0_15px_rgba(0,212,255,0.5)]' 
+                      : 'text-foreground hover:text-primary'
+                  }`}
                 >
                   {item.label}
                 </Button>
