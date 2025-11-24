@@ -137,7 +137,7 @@ const Experience = () => {
                     : 'left-6 w-4 h-4 bg-primary'
                 }`}></div>
                 
-                <Card className="lg:ml-16 bg-card border-border hover:shadow-lg transition-shadow">
+                <Card className="lg:ml-16 bg-card border-border">
                   <CardHeader>
                     <div className="flex items-start gap-4">
                       <div className="flex-shrink-0">
@@ -186,7 +186,7 @@ const Experience = () => {
                         <Badge 
                           key={techIndex} 
                           variant="secondary"
-                          className="bg-secondary/50 hover:bg-primary hover:text-primary-foreground transition-colors"
+                          className="bg-secondary/50"
                         >
                           {tech}
                         </Badge>
@@ -206,14 +206,14 @@ const Experience = () => {
           </h3>
           <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-6">
             {certificates.map((cert, index) => (
-              <Card key={index} className="bg-card border-border hover:shadow-lg transition-shadow">
+              <Card key={index} className="bg-card border-border">
                 <CardHeader>
                   <div className="flex items-start justify-between">
                     <Award className="w-8 h-8 text-primary flex-shrink-0" />
                     <Button
                       variant="ghost"
                       size="icon"
-                      className="h-8 w-8 text-muted-foreground hover:text-black dark:hover:text-white"
+                      className="h-8 w-8 text-muted-foreground"
                       asChild
                     >
                       <a href={cert.file} target="_blank" rel="noopener noreferrer" aria-label={`View ${cert.title} certificate`}>
@@ -244,7 +244,7 @@ const Experience = () => {
                       <Badge 
                         key={skillIndex} 
                         variant="secondary"
-                        className="text-xs bg-secondary/50 hover:bg-primary hover:text-primary-foreground transition-colors"
+                        className="text-xs bg-secondary/50"
                       >
                         {skill}
                       </Badge>
