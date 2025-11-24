@@ -104,7 +104,7 @@ const Navigation = ({ christmasEnabled, onToggleChristmas }: NavigationProps) =>
             variant="ghost"
             size="icon"
             onClick={() => setIsMobileMenuOpen(!isMobileMenuOpen)}
-            className="md:hidden text-foreground ml-auto hover:bg-primary/20 hover:text-primary border border-border/50"
+            className="md:hidden text-foreground ml-auto hover:bg-primary/20 hover:text-primary border border-primary/50 hover:border-primary"
           >
             {isMobileMenuOpen ? <X size={28} /> : <Menu size={28} />}
           </Button>
