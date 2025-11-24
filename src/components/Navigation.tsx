@@ -100,7 +100,7 @@ const Navigation = ({ christmasEnabled, onToggleChristmas }: NavigationProps) =>
                 onClick={() => scrollToSection(item.id)}
                 className={`hover:bg-transparent hover:drop-shadow-[0_0_15px_rgba(0,212,255,0.5)] transition-all duration-300 ${
                   activeSection === item.id 
-                    ? 'text-primary drop-shadow-[0_0_15px_rgba(0,212,255,0.5)]' 
+                    ? 'text-primary hover:text-primary drop-shadow-[0_0_15px_rgba(0,212,255,0.5)]' 
                     : 'text-foreground hover:text-primary'
                 }`}
               >
@@ -163,7 +163,7 @@ const Navigation = ({ christmasEnabled, onToggleChristmas }: NavigationProps) =>
                   onClick={() => scrollToSection(item.id)}
                   className={`w-full text-left justify-start hover:bg-transparent hover:drop-shadow-[0_0_15px_rgba(0,212,255,0.5)] transition-all duration-300 ${
                     activeSection === item.id 
-                      ? 'text-primary drop-shadow-[0_0_15px_rgba(0,212,255,0.5)]' 
+                      ? 'text-primary hover:text-primary drop-shadow-[0_0_15px_rgba(0,212,255,0.5)]' 
                       : 'text-foreground hover:text-primary'
                   }`}
                 >
