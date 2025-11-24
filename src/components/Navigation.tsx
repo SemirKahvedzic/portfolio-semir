@@ -141,10 +141,10 @@ const Navigation = ({ christmasEnabled, onToggleChristmas }: NavigationProps) =>
           </Button>
         </div>
 
-        {/* Mobile Navigation */}
+        {/* Mobile Navigation - Fullscreen */}
         {isMobileMenuOpen && (
-          <div className="md:hidden bg-glass backdrop-blur-xl border-t border-glass">
-            <div className="px-2 pt-2 pb-3 space-y-1">
+          <div className="md:hidden fixed inset-0 top-16 bg-background/95 backdrop-blur-xl z-40">
+            <div className="h-full overflow-y-auto px-6 pt-6 pb-6 space-y-4">
               <div className="flex items-center justify-between px-4 py-3">
                 <div className="flex items-center gap-2">
                   <Snowflake size={16} className={christmasEnabled ? "text-primary" : "text-muted-foreground"} />
