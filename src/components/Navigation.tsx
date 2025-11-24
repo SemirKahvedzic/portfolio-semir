@@ -44,9 +44,9 @@ const Navigation = ({ christmasEnabled, onToggleChristmas }: NavigationProps) =>
   ];
 
   return (
-    <nav className={`fixed top-0 left-0 right-0 z-50 transition-all duration-300 font-nav ${
+    <nav className={`fixed top-0 left-0 right-0 z-50 font-nav md:transition-all md:duration-300 ${
       isScrolled 
-        ? `bg-glass backdrop-blur-glass shadow-card ${!christmasEnabled ? 'border-b border-glass' : ''}` 
+        ? `md:bg-glass md:backdrop-blur-glass md:shadow-card ${!christmasEnabled ? 'md:border-b md:border-glass' : ''}` 
         : 'bg-transparent'
     }`}>
       <div className="container mx-auto px-6">
