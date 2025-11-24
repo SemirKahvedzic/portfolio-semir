@@ -51,6 +51,19 @@ const Navigation = ({ christmasEnabled, onToggleChristmas }: NavigationProps) =>
     }`}>
       <div className="container mx-auto px-6">
         <div className="flex items-center justify-between h-16">
+          {/* Profile Image - Shows when scrolled */}
+          <div className={`hidden md:flex items-center mr-4 transition-all duration-500 ${
+            isScrolled ? 'opacity-100 scale-100' : 'opacity-0 scale-0'
+          }`}>
+            <div className="w-10 h-10 rounded-full overflow-hidden border-2 border-primary/50 shadow-lg">
+              <img 
+                src="/profile-hero-optimized.webp" 
+                alt="Semir Kahvedzic" 
+                className="w-full h-full object-cover"
+              />
+            </div>
+          </div>
+
           {/* Desktop Navigation - Left Side */}
           <div className="hidden md:flex items-center space-x-1">
             {navItems.map((item) => (

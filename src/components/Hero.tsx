@@ -2,12 +2,23 @@ import { Button } from "@/components/ui/button";
 import { Badge } from "@/components/ui/badge";
 import { ArrowDown, Github, Linkedin, Mail, MapPin } from "lucide-react";
 import HeroAnimatedBackground from "@/components/HeroAnimatedBackground";
+import { useState, useEffect } from "react";
 
 interface HeroProps {
   christmasEnabled: boolean;
 }
 
 const Hero = ({ christmasEnabled }: HeroProps) => {
+  const [isScrolled, setIsScrolled] = useState(false);
+
+  useEffect(() => {
+    const handleScroll = () => {
+      setIsScrolled(window.scrollY > 50);
+    };
+
+    window.addEventListener('scroll', handleScroll, { passive: true });
+    return () => window.removeEventListener('scroll', handleScroll);
+  }, []);
   const scrollToSection = (sectionId: string) => {
     document.getElementById(sectionId)?.scrollIntoView({
       behavior: 'smooth'
@@ -27,7 +38,9 @@ const Hero = ({ christmasEnabled }: HeroProps) => {
       <div className="container mx-auto px-6 z-10">
         <div className="flex flex-col lg:flex-row items-center gap-12">
           {/* Profile Image */}
-          <div className="flex-shrink-0 mt-16 sm:mt-8 lg:mt-0">
+          <div className={`flex-shrink-0 mt-16 sm:mt-8 lg:mt-0 transition-all duration-500 ${
+            isScrolled ? 'opacity-30 scale-95' : 'opacity-100 scale-100'
+          }`}>
             <div className="relative">
               <div className="w-64 h-64 lg:w-80 lg:h-80 rounded-full overflow-hidden shadow-elegant border-4 border-border relative">
                 <img 
