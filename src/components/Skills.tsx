@@ -65,11 +65,11 @@ const Skills = () => {
           {skillCategories.map((category, index) => (
             <Card 
               key={index} 
-              className="bg-glass border-glass backdrop-blur-glass hover:shadow-card transition-smooth group"
+              className="bg-glass border-glass backdrop-blur-glass"
             >
               <CardHeader>
-                <CardTitle className="flex items-center gap-3 text-foreground group-hover:text-primary transition-smooth">
-                  <div className="p-2 bg-primary/10 rounded-lg group-hover:bg-primary/20 transition-smooth">
+                <CardTitle className="flex items-center gap-3 text-foreground">
+                  <div className="p-2 bg-primary/10 rounded-lg">
                     {category.icon}
                   </div>
                   {category.title}
@@ -81,7 +81,7 @@ const Skills = () => {
                     <Badge 
                       key={skillIndex} 
                       variant="secondary" 
-                      className="bg-secondary/50 hover:bg-primary hover:text-primary-foreground transition-smooth cursor-default"
+                      className="bg-secondary/50 cursor-default"
                     >
                       {skill}
                     </Badge>
@@ -106,7 +106,7 @@ const Skills = () => {
                 <Badge 
                   key={index} 
                   variant="outline" 
-                  className="border-primary text-primary hover:bg-primary hover:text-primary-foreground transition-smooth"
+                  className="border-primary text-primary"
                 >
                   {language}
                 </Badge>
