@@ -75,7 +75,7 @@ const Navigation = ({ christmasEnabled, onToggleChristmas }: NavigationProps) =>
       isScrolled 
         ? `md:bg-glass md:backdrop-blur-glass md:shadow-card ${!christmasEnabled ? 'md:border-b md:border-glass' : ''}` 
         : 'bg-transparent'
-    }`}>
+    } ${isMobileMenuOpen ? 'bg-glass backdrop-blur-xl shadow-card md:bg-transparent md:backdrop-blur-0 md:shadow-none' : ''}`}>
       <div className="container mx-auto px-6">
         <div className="flex items-center justify-between h-16">
           {/* Profile Image - Desktop only, shows when scrolled */}
