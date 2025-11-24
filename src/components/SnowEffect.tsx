@@ -48,7 +48,7 @@ const SnowEffect = () => {
   };
 
   return (
-    <div className="fixed inset-0 pointer-events-none z-[1] overflow-hidden">
+    <div className="fixed inset-0 pointer-events-none z-50 overflow-hidden">
       {snowflakes.map((flake) => (
         <div
           key={flake.id}
