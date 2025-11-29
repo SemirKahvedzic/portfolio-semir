@@ -3,20 +3,20 @@ import { Badge } from "@/components/ui/badge";
 import { ArrowDown, Github, Linkedin, Mail, MapPin } from "lucide-react";
 import HeroAnimatedBackground from "@/components/HeroAnimatedBackground";
 import { useState, useEffect } from "react";
-
 interface HeroProps {
   christmasEnabled: boolean;
 }
-
-const Hero = ({ christmasEnabled }: HeroProps) => {
+const Hero = ({
+  christmasEnabled
+}: HeroProps) => {
   const [isScrolled, setIsScrolled] = useState(false);
-
   useEffect(() => {
     const handleScroll = () => {
       setIsScrolled(window.scrollY > 50);
     };
-
-    window.addEventListener('scroll', handleScroll, { passive: true });
+    window.addEventListener('scroll', handleScroll, {
+      passive: true
+    });
     return () => window.removeEventListener('scroll', handleScroll);
   }, []);
   const scrollToSection = (sectionId: string) => {
@@ -24,7 +24,7 @@ const Hero = ({ christmasEnabled }: HeroProps) => {
       behavior: 'smooth'
     });
   };
-    return <section id="hero" className="min-h-screen flex items-center justify-center bg-gradient-hero relative overflow-hidden pb-16 sm:pb-20">
+  return <section id="hero" className="min-h-screen flex items-center justify-center bg-gradient-hero relative overflow-hidden pb-16 sm:pb-20">
       {/* Hero-specific animated background - sides only */}
       <HeroAnimatedBackground />
       
@@ -38,21 +38,10 @@ const Hero = ({ christmasEnabled }: HeroProps) => {
       <div className="container mx-auto px-6 z-10">
         <div className="flex flex-col lg:flex-row items-center gap-12">
           {/* Profile Image */}
-          <div className={`flex-shrink-0 mt-16 sm:mt-8 lg:mt-0 transition-all duration-500 ${
-            isScrolled ? 'opacity-30 scale-95' : 'opacity-100 scale-100'
-          }`}>
+          <div className={`flex-shrink-0 mt-16 sm:mt-8 lg:mt-0 transition-all duration-500 ${isScrolled ? 'opacity-30 scale-95' : 'opacity-100 scale-100'}`}>
             <div className="relative">
               <div className="w-64 h-64 lg:w-80 lg:h-80 rounded-full overflow-hidden shadow-elegant border-4 border-border relative">
-                <img 
-                  src="/profile-hero-optimized.webp" 
-                  alt="Semir Kahvedzic - QA Engineer" 
-                  className="w-full h-full object-cover" 
-                  width="320" 
-                  height="320" 
-                  title="Semir Kahvedzic - Quality Assurance Engineer Profile Photo" 
-                  loading="eager" 
-                  fetchPriority="high" 
-                />
+                <img src="/profile-hero-optimized.webp" alt="Semir Kahvedzic - QA Engineer" className="w-full h-full object-cover" width="320" height="320" title="Semir Kahvedzic - Quality Assurance Engineer Profile Photo" loading="eager" fetchPriority="high" />
               </div>
             </div>
           </div>
@@ -64,9 +53,7 @@ const Hero = ({ christmasEnabled }: HeroProps) => {
             </Badge>
             
             <h1 className="text-4xl lg:text-6xl font-heading font-bold mb-6">
-              <span className="text-foreground drop-shadow-[0_0_10px_rgba(0,212,255,0.3)] hover:drop-shadow-[0_0_25px_rgba(0,212,255,0.7)] hover:text-primary transition-all duration-300 cursor-pointer">
-                Semir Kahvedzic
-              </span>
+              <span className="text-foreground drop-shadow-[0_0_10px_rgba(0,212,255,0.3)] hover:drop-shadow-[0_0_25px_rgba(0,212,255,0.7)] hover:text-primary transition-all duration-300 cursor-pointer">Semir Kahvedžić</span>
               <span className="block text-xl lg:text-2xl text-muted-foreground mt-2 font-normal">
                 Software Quality Assurance Engineer
               </span>
