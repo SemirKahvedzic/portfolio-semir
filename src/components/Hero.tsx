@@ -48,9 +48,11 @@ const Hero = ({
 
           {/* Content */}
           <div className="flex-1 text-center lg:text-left">
+{/* Badge hidden - uncomment to show availability status
             <Badge className="mb-4 bg-green-500/20 text-green-400 border border-green-400/30 animate-pulse shadow-[0_0_20px_rgba(34,197,94,0.3)] cursor-default hover:bg-green-500/20">
               ✨ Available for Opportunities
             </Badge>
+            */}
             
             <h1 className="text-4xl lg:text-6xl font-heading font-bold mb-6">
               <span className="text-foreground drop-shadow-[0_0_10px_rgba(0,212,255,0.3)] hover:drop-shadow-[0_0_25px_rgba(0,212,255,0.7)] hover:text-primary transition-all duration-300 cursor-pointer">Semir Kahvedžić</span>
