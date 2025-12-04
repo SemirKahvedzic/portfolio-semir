@@ -155,7 +155,7 @@ const Experience = () => {
                         <CardTitle className="text-xl text-foreground flex items-center gap-2">
                           {exp.title}
                           {exp.current && (
-                            <Badge variant="default" className="bg-success text-success-foreground hover:bg-success">
+                            <Badge variant="default" className="bg-success text-success-foreground hover:bg-success animate-pulse shadow-[0_0_15px_hsl(var(--success)/0.6)]">
                               Current
                             </Badge>
                           )}
