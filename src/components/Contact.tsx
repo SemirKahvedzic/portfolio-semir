@@ -13,7 +13,7 @@ const Contact = () => {
     {
       icon: <Linkedin className="w-5 h-5" />,
       label: "LinkedIn",
-      value: "LinkedIn",
+      value: "Semir Kahvedžić",
       href: "https://linkedin.com/in/semir-kahvedžić-469482238"
     },
     {
