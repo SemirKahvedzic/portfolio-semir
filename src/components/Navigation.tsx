@@ -85,8 +85,11 @@ const Navigation = ({ christmasEnabled, onToggleChristmas }: NavigationProps) =>
             <div className="w-10 h-10 rounded-full overflow-hidden border-2 border-primary/50 shadow-lg">
               <img 
                 src="/profile-hero-optimized.webp" 
-                alt="Semir Kahvedzic" 
+                alt="Semir Kahvedzic - QA Engineer" 
                 className="w-full h-full object-cover"
+                width="40"
+                height="40"
+                loading="lazy"
               />
             </div>
           </div>
