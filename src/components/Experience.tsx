@@ -164,7 +164,7 @@ const Experience = () => {
                             </Badge>
                           )}
                         </CardTitle>
-                        <div className="flex flex-col sm:flex-row sm:items-center gap-2 sm:gap-4 text-muted-foreground mt-2">
+                        <div className="flex flex-wrap items-center gap-2 sm:gap-4 text-muted-foreground mt-2">
                           <div className="flex items-center gap-1">
                             <Building size={16} />
                             <span className="font-medium">{exp.company}</span>
@@ -177,7 +177,7 @@ const Experience = () => {
                             <Calendar size={16} />
                             <span>{exp.period}</span>
                           </div>
-                          <Badge variant="outline" className="text-xs">
+                          <Badge variant="outline" className="text-xs whitespace-nowrap">
                             {exp.employmentType}
                           </Badge>
                         </div>
