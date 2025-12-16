@@ -34,7 +34,7 @@ const Experience = () => {
       company: "WeOWN",
       logo: weownLogo,
       location: "Sarajevo",
-      period: "May 2022 - Jun 2024",
+      period: "May 2022 - Jun 2023",
       current: false,
       description: "Conducted penetration testing and security testing to ensure software quality and cybersecurity. Utilized tools such as Matomo, Azure DevOps, Postman API, and Swagger API for testing and development. Performed load testing using k6 and ensured API testing and security with OWASP ZAP. Supported Agile methodologies and collaborated on blockchain-related projects, including smart contracts.",
       technologies: ["Penetration Testing", "Security Testing", "Azure DevOps", "Postman API", "Swagger API", "k6", "OWASP ZAP", "Blockchain", "Smart Contracts", "Agile"]
