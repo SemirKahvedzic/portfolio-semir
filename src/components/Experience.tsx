@@ -15,6 +15,7 @@ const Experience = () => {
       logo: roaringtonLogo,
       location: "Sarajevo",
       period: "Mar 2025 - Present",
+      employmentType: "Full Time",
       current: true,
       description: "Conducting comprehensive testing including 3D showrooms, Digital Twins, and projects like the Basel Art Museum. Performing security testing using ZAP and SonarQube to identify vulnerabilities and ensure robust application security. Managing content in Contentful and supporting marketing automation in HubSpot.",
       technologies: ["3D Testing", "Digital Twins", "ZAP", "SonarQube", "Contentful", "HubSpot"]
@@ -25,6 +26,7 @@ const Experience = () => {
       logo: ovrlayLogo,
       location: "Sarajevo",
       period: "Dec 2023 - Mar 2025",
+      employmentType: "Full Time",
       current: false,
       description: "Focused on ensuring comprehensive software quality assurance for cutting-edge applications and platforms.",
       technologies: ["QA Testing", "Software Quality", "Testing Methodologies"]
@@ -35,6 +37,7 @@ const Experience = () => {
       logo: weownLogo,
       location: "Sarajevo",
       period: "May 2022 - Dec 2023",
+      employmentType: "Full Time",
       current: false,
       description: "Conducted penetration testing and security testing to ensure software quality and cybersecurity. Utilized tools such as Matomo, Azure DevOps, Postman API, and Swagger API for testing and development. Performed load testing using k6 and ensured API testing and security with OWASP ZAP. Supported Agile methodologies and collaborated on blockchain-related projects, including smart contracts.",
       technologies: ["Penetration Testing", "Security Testing", "Azure DevOps", "Postman API", "Swagger API", "k6", "OWASP ZAP", "Blockchain", "Smart Contracts", "Agile"]
@@ -45,6 +48,7 @@ const Experience = () => {
       logo: roaringtonLogo,
       location: "Sarajevo",
       period: "May 2023 - May 2024",
+      employmentType: "Part Time",
       current: false,
       description: "Provided technical and customer support using platforms like HubSpot, Zendesk, and MetaMask. Managed content editing and supported various technical operations.",
       technologies: ["HubSpot", "Zendesk", "MetaMask", "Technical Support", "Content Management"]
@@ -173,6 +177,9 @@ const Experience = () => {
                             <Calendar size={16} />
                             <span>{exp.period}</span>
                           </div>
+                          <Badge variant="outline" className="text-xs">
+                            {exp.employmentType}
+                          </Badge>
                         </div>
                       </div>
                     </div>
