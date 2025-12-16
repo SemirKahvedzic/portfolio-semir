@@ -71,7 +71,7 @@ const Hero = ({
               </a>
               <a href="https://linkedin.com/in/semir-kahvedžić-469482238" target="_blank" rel="noopener noreferrer" className="flex items-center gap-2 hover:text-primary transition-smooth">
                 <Linkedin size={16} />
-                <span>LinkedIn</span>
+                <span>Semir Kahvedžić</span>
               </a>
               <div className="flex items-center gap-2">
                 <MapPin size={16} />
