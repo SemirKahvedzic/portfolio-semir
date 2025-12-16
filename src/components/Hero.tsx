@@ -48,11 +48,11 @@ const Hero = ({
 
           {/* Content */}
           <div className="flex-1 text-center lg:text-left">
-{/* Badge hidden - uncomment to show availability status
-            <Badge className="mb-4 bg-green-500/20 text-green-400 border border-green-400/30 animate-pulse shadow-[0_0_20px_rgba(34,197,94,0.3)] cursor-default hover:bg-green-500/20">
-              ✨ Available for Opportunities
-            </Badge>
-            */}
+          {/* Badge hidden - uncomment to show availability status
+                      <Badge className="mb-4 bg-green-500/20 text-green-400 border border-green-400/30 animate-pulse shadow-[0_0_20px_rgba(34,197,94,0.3)] cursor-default hover:bg-green-500/20">
+                        ✨ Available for Opportunities
+                      </Badge>
+                      */}
             
             <h1 className="text-4xl lg:text-6xl font-heading font-bold mb-6">
               <span className="text-foreground drop-shadow-[0_0_10px_rgba(0,212,255,0.3)]">Semir Kahvedžić</span>
@@ -61,10 +61,7 @@ const Hero = ({
               </span>
             </h1>
             
-            <p className="text-lg text-muted-foreground mb-8 max-w-2xl leading-relaxed">
-              Specialized in penetration testing, security assessment, and test automation using Playwright, Python, and OWASP ZAP. 
-              3+ years of experience ensuring software reliability for web, mobile, and 3D applications with expertise in Azure DevOps and comprehensive QA methodologies.
-            </p>
+            <p className="text-lg text-muted-foreground mb-8 max-w-2xl leading-relaxed">Specialized in penetration testing, security assessment, and test automation using Playwright, Python, and OWASP ZAP. 4+ years of experience ensuring software reliability for web, mobile, and 3D applications with expertise in Azure DevOps and comprehensive QA methodologies.</p>
 
             {/* Contact Info */}
             <div className="flex flex-wrap justify-center lg:justify-start gap-4 mb-8 text-sm text-muted-foreground">
