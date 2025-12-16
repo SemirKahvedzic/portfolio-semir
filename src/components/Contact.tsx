@@ -29,10 +29,10 @@ const Contact = () => {
       <div className="container mx-auto px-6">
         <div className="text-center mb-16">
           <h2 className="text-3xl lg:text-4xl font-bold mb-4 bg-gradient-primary bg-clip-text text-transparent">
-            Get In Touch
+            Hire a QA Engineer in Sarajevo
           </h2>
           <p className="text-muted-foreground max-w-2xl mx-auto">
-            Ready to collaborate on your next project? Let's discuss how my QA expertise can help ensure your software's quality and security.
+            Looking for a skilled QA Engineer for penetration testing, security assessment, or test automation? Let's discuss how I can help ensure your software's quality with OWASP ZAP, Playwright, and comprehensive testing methodologies.
           </p>
         </div>
 

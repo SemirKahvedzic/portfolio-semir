@@ -54,10 +54,10 @@ const Skills = () => {
       <div className="container mx-auto px-6">
         <div className="text-center mb-16">
           <h2 className="text-3xl lg:text-4xl font-bold mb-4 bg-gradient-primary bg-clip-text text-transparent">
-            Technical Skills
+            Technical Skills & QA Expertise
           </h2>
           <p className="text-muted-foreground max-w-2xl mx-auto">
-            Comprehensive expertise in software quality assurance, security testing, and modern development tools
+            Comprehensive expertise in software quality assurance, penetration testing, security assessment, and test automation with Playwright, Python, OWASP ZAP, and Azure DevOps
           </p>
         </div>
 

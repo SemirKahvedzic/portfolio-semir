@@ -62,8 +62,8 @@ const Hero = ({
             </h1>
             
             <p className="text-lg text-muted-foreground mb-8 max-w-2xl leading-relaxed">
-              Specialized in ensuring software reliability and performance through comprehensive testing methodologies. 
-              Expert in security testing, automation, and collaborating with development teams to deliver high-quality products.
+              Specialized in penetration testing, security assessment, and test automation using Playwright, Python, and OWASP ZAP. 
+              3+ years of experience ensuring software reliability for web, mobile, and 3D applications with expertise in Azure DevOps and comprehensive QA methodologies.
             </p>
 
             {/* Contact Info */}
