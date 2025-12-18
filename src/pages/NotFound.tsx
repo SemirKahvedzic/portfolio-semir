@@ -1,6 +1,6 @@
 import { useLocation, Link } from "react-router-dom";
 import { useEffect } from "react";
-import { Home, ArrowLeft } from "lucide-react";
+import { Home } from "lucide-react";
 import { Button } from "@/components/ui/button";
 
 const NotFound = () => {
@@ -34,19 +34,13 @@ const NotFound = () => {
           </p>
         </div>
 
-        {/* Buttons */}
-        <div className="flex flex-col sm:flex-row gap-4 justify-center mt-10">
+        {/* Button */}
+        <div className="flex justify-center mt-10">
           <Button asChild variant="default" size="lg" className="gap-2">
             <Link to="/">
               <Home size={18} />
               Back to Home
             </Link>
-          </Button>
-          <Button asChild variant="outline" size="lg" className="gap-2" onClick={() => window.history.back()}>
-            <button type="button" onClick={() => window.history.back()}>
-              <ArrowLeft size={18} />
-              Go Back
-            </button>
           </Button>
         </div>
 
