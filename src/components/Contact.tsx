@@ -25,43 +25,43 @@ const Contact = () => {
   ];
 
   return (
-    <section id="contact" className="py-20 bg-background">
+    <section id="contact" className="section-padding bg-background">
       <div className="container mx-auto px-6">
-        <div className="text-center mb-16">
-          <h2 className="text-3xl lg:text-4xl font-bold mb-4 bg-gradient-primary bg-clip-text text-transparent">
-            Hire a QA Engineer in Sarajevo
+        <div className="text-center mb-12">
+          <h2 className="text-3xl lg:text-4xl font-heading font-bold mb-4 text-foreground">
+            Get In Touch
           </h2>
           <p className="text-muted-foreground max-w-2xl mx-auto">
-            Looking for a skilled QA Engineer for penetration testing, security assessment, or test automation? Let's discuss how I can help ensure your software's quality with OWASP ZAP, Playwright, and comprehensive testing methodologies.
+            Looking for a skilled QA Engineer for penetration testing, security assessment, or test automation? Let's discuss how I can help ensure your software's quality.
           </p>
         </div>
 
         <div className="max-w-4xl mx-auto">
           <div className="grid md:grid-cols-2 gap-8">
             {/* Contact Information */}
-            <Card className="bg-glass border-glass backdrop-blur-glass">
+            <Card className="card-professional bg-card">
               <CardHeader>
                 <CardTitle className="text-foreground">Contact Information</CardTitle>
               </CardHeader>
-              <CardContent className="space-y-6">
+              <CardContent className="space-y-5">
                 {contactInfo.map((info, index) => (
                   <div key={index} className="flex items-center gap-4">
-                    <div className="p-3 bg-primary/10 rounded-lg text-primary">
+                    <div className="p-2.5 bg-primary/10 rounded-lg text-primary">
                       {info.icon}
                     </div>
-                    <div className="flex-1">
-                      <p className="text-sm text-muted-foreground">{info.label}</p>
+                    <div className="flex-1 min-w-0">
+                      <p className="text-xs text-muted-foreground uppercase tracking-wider">{info.label}</p>
                       {info.href ? (
                         <a 
                           href={info.href}
                           target={info.href.startsWith('http') ? '_blank' : undefined}
                           rel={info.href.startsWith('http') ? 'noopener noreferrer' : undefined}
-                          className="text-foreground hover:text-primary transition-smooth break-all"
+                          className="text-foreground hover:text-primary transition-colors text-sm font-medium truncate block"
                         >
                           {info.value}
                         </a>
                       ) : (
-                        <p className="text-foreground">{info.value}</p>
+                        <p className="text-foreground text-sm font-medium">{info.value}</p>
                       )}
                     </div>
                   </div>
@@ -70,43 +70,31 @@ const Contact = () => {
             </Card>
 
             {/* Quick Actions */}
-            <Card className="bg-glass border-glass backdrop-blur-glass">
+            <Card className="card-professional bg-card">
               <CardHeader>
                 <CardTitle className="text-foreground">Let's Connect</CardTitle>
               </CardHeader>
               <CardContent className="space-y-4">
-                <p className="text-muted-foreground mb-6">
-                  As a Quality Assurance professional with expertise in security testing, automation, and comprehensive software testing methodologies, I'm always interested in discussing new opportunities and challenges.
+                <p className="text-sm text-muted-foreground leading-relaxed">
+                  As a Quality Assurance professional with expertise in security testing and automation, I'm always interested in discussing new opportunities and challenges.
                 </p>
                 
-                <div className="space-y-3">
-                  <Button 
-                    variant="outline" 
-                    className="w-full"
-                    asChild
-                  >
-                    <a href="mailto:semirfsk@gmail.com?subject=Portfolio%20Inquiry&body=Hello%20Semir,%0A%0AI%20found%20your%20portfolio%20and%20would%20like%20to%20discuss...">
+                <div className="space-y-3 pt-2">
+                  <Button variant="default" className="w-full" asChild>
+                    <a href="mailto:semirfsk@gmail.com?subject=Portfolio%20Inquiry">
                       <Mail className="w-4 h-4" />
                       Send Email
                     </a>
                   </Button>
                   
-                  <Button 
-                    variant="outline" 
-                    className="w-full"
-                    asChild
-                  >
+                  <Button variant="outline" className="w-full" asChild>
                     <a href="https://cal.com/semir-kahvedzic-kmfakz" target="_blank" rel="noopener noreferrer">
                       <Calendar className="w-4 h-4" />
-                      Book Meeting
+                      Book a Call
                     </a>
                   </Button>
                   
-                  <Button 
-                    variant="outline" 
-                    className="w-full"
-                    asChild
-                  >
+                  <Button variant="outline" className="w-full" asChild>
                     <a href="https://linkedin.com/in/semir-kahvedžić-469482238" target="_blank" rel="noopener noreferrer">
                       <Linkedin className="w-4 h-4" />
                       Connect on LinkedIn
@@ -114,30 +102,14 @@ const Contact = () => {
                   </Button>
                 </div>
 
-                <div className="pt-4 border-t border-glass">
+                <div className="pt-4 border-t border-border">
                   <p className="text-xs text-muted-foreground text-center">
-                    Available for full-time positions and consulting opportunities
+                    Available for full-time positions and consulting
                   </p>
                 </div>
               </CardContent>
             </Card>
           </div>
-
-          {/* Professional Summary */}
-          <Card className="mt-8 bg-gradient-secondary border-glass backdrop-blur-glass">
-            <CardContent className="pt-6">
-              <div className="text-center">
-                <h3 className="text-xl font-semibold mb-4 text-foreground">
-                  Ready to Ensure Your Software Quality
-                </h3>
-                <p className="text-muted-foreground max-w-3xl mx-auto leading-relaxed">
-                  With extensive experience in penetration testing, security assessment, and comprehensive QA methodologies, 
-                  I specialize in identifying vulnerabilities and ensuring robust software performance. My expertise spans from 
-                  traditional web applications to cutting-edge 3D environments and blockchain technologies.
-                </p>
-              </div>
-            </CardContent>
-          </Card>
         </div>
       </div>
     </section>

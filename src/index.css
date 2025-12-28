@@ -2,68 +2,71 @@
 @tailwind components;
 @tailwind utilities;
 
-/* Professional Portfolio Design System */
+/* Professional Corporate Design System */
 
 @layer base {
   :root {
-    /* Cyber Blue - Base colors */
-    --background: 220 50% 5%;
-    --foreground: 200 20% 98%;
+    /* Professional Navy & Slate palette */
+    --background: 222 47% 11%;
+    --foreground: 210 40% 98%;
 
     /* Card system */
-    --card: 220 45% 8%;
-    --card-foreground: 200 15% 96%;
+    --card: 222 47% 14%;
+    --card-foreground: 210 40% 96%;
 
     /* Interactive elements */
-    --popover: 220 45% 10%;
-    --popover-foreground: 200 15% 98%;
+    --popover: 222 47% 12%;
+    --popover-foreground: 210 40% 98%;
 
-    /* Brand colors - Electric blue with neon glow */
-    --primary: 190 100% 50%;
-    --primary-foreground: 220 50% 5%;
-    --primary-glow: 185 100% 60%;
+    /* Brand colors - Professional Blue */
+    --primary: 217 91% 60%;
+    --primary-foreground: 222 47% 11%;
+    --primary-glow: 217 91% 70%;
 
-    /* Secondary palette */
-    --secondary: 220 40% 12%;
-    --secondary-foreground: 200 15% 95%;
+    /* Secondary palette - Slate */
+    --secondary: 217 33% 17%;
+    --secondary-foreground: 210 40% 96%;
 
     /* Muted elements */
-    --muted: 220 40% 15%;
-    --muted-foreground: 200 10% 70%;
+    --muted: 217 33% 20%;
+    --muted-foreground: 215 20% 65%;
 
-    /* Accent colors - Cyan */
-    --accent: 180 100% 55%;
-    --accent-foreground: 220 50% 5%;
+    /* Accent colors - Warm Gold */
+    --accent: 45 93% 47%;
+    --accent-foreground: 222 47% 11%;
 
     /* Status colors */
     --destructive: 0 84% 60%;
     --destructive-foreground: 210 40% 98%;
-    --success: 142 76% 36%;
+    --success: 160 84% 39%;
     --success-foreground: 210 40% 98%;
 
     /* UI elements */
-    --border: 220 40% 20%;
-    --input: 220 40% 12%;
-    --ring: 190 100% 50%;
+    --border: 217 33% 24%;
+    --input: 217 33% 17%;
+    --ring: 217 91% 60%;
 
     /* Design tokens */
-    --radius: 0.75rem;
+    --radius: 0.5rem;
 
-    /* Custom gradients - Cyber Blue theme */
-    --gradient-primary: linear-gradient(135deg, hsl(190 100% 50%), hsl(200 100% 60%));
-    --gradient-secondary: linear-gradient(135deg, hsl(220 45% 8%), hsl(220 40% 12%));
-    --gradient-hero: linear-gradient(135deg, hsl(220 50% 5%) 0%, hsl(215 45% 10%) 50%, hsl(210 40% 8%) 100%);
+    /* Corporate gradients */
+    --gradient-primary: linear-gradient(135deg, hsl(217 91% 60%), hsl(217 91% 50%));
+    --gradient-secondary: linear-gradient(180deg, hsl(222 47% 14%), hsl(222 47% 11%));
+    --gradient-hero: linear-gradient(180deg, hsl(222 47% 11%) 0%, hsl(222 47% 14%) 50%, hsl(222 47% 11%) 100%);
+    --gradient-subtle: linear-gradient(135deg, hsl(217 33% 17%), hsl(222 47% 14%));
     
-    /* Glass morphism - Cyber blue tint */
-    --glass-bg: hsla(220, 45%, 10%, 0.7);
-    --glass-border: hsla(190, 100%, 50%, 0.2);
+    /* Glass morphism - subtle */
+    --glass-bg: hsla(222, 47%, 14%, 0.8);
+    --glass-border: hsla(217, 33%, 30%, 0.3);
     
-    /* Shadows - Electric blue glow */
-    --shadow-glow: 0 0 60px hsla(190, 100%, 50%, 0.4), 0 0 30px hsla(180, 100%, 55%, 0.2);
-    --shadow-card: 0 8px 32px hsla(220, 50%, 0%, 0.6), 0 0 20px hsla(190, 100%, 50%, 0.1);
-    --shadow-elegant: 0 20px 60px hsla(220, 50%, 0%, 0.7), 0 0 40px hsla(190, 100%, 50%, 0.15);
+    /* Professional shadows */
+    --shadow-sm: 0 1px 2px hsla(222, 47%, 5%, 0.3);
+    --shadow-md: 0 4px 12px hsla(222, 47%, 5%, 0.4);
+    --shadow-lg: 0 8px 24px hsla(222, 47%, 5%, 0.5);
+    --shadow-card: 0 4px 16px hsla(222, 47%, 5%, 0.4);
+    --shadow-elegant: 0 12px 40px hsla(222, 47%, 5%, 0.5);
     
-    /* Animations */
+    /* Transitions */
     --transition-smooth: all 0.3s cubic-bezier(0.4, 0, 0.2, 1);
     --transition-bounce: all 0.4s cubic-bezier(0.68, -0.55, 0.265, 1.55);
 
@@ -77,24 +80,24 @@
     --sidebar-ring: 217.2 91.2% 59.8%;
   }
 
-  /* Light mode (for reference, but dark is default) */
+  /* Light mode */
   .light {
-    --background: 220 15% 98%;
-    --foreground: 220 15% 8%;
-    --card: 220 15% 96%;
-    --card-foreground: 220 15% 12%;
-    --primary: 240 100% 55%;
-    --primary-foreground: 220 15% 96%;
-    --secondary: 220 15% 92%;
-    --secondary-foreground: 220 15% 16%;
-    --muted: 220 15% 90%;
-    --muted-foreground: 220 10% 40%;
-    --accent: 260 100% 60%;
-    --accent-foreground: 220 15% 96%;
-    --border: 220 15% 85%;
-    --input: 220 15% 88%;
-    --glass-bg: hsla(220, 15%, 96%, 0.8);
-    --glass-border: hsla(220, 15%, 80%, 0.3);
+    --background: 210 40% 98%;
+    --foreground: 222 47% 11%;
+    --card: 0 0% 100%;
+    --card-foreground: 222 47% 11%;
+    --primary: 217 91% 50%;
+    --primary-foreground: 0 0% 100%;
+    --secondary: 217 20% 96%;
+    --secondary-foreground: 222 47% 11%;
+    --muted: 217 20% 93%;
+    --muted-foreground: 217 15% 45%;
+    --accent: 45 93% 47%;
+    --accent-foreground: 222 47% 11%;
+    --border: 217 20% 88%;
+    --input: 217 20% 92%;
+    --glass-bg: hsla(0, 0%, 100%, 0.8);
+    --glass-border: hsla(217, 20%, 85%, 0.3);
   }
 }
 
@@ -104,111 +107,58 @@
   }
 
   body {
-    @apply bg-background text-foreground;
+    @apply bg-background text-foreground antialiased;
+    font-feature-settings: "rlig" 1, "calt" 1;
   }
 }
 
-/* Christmas Snow Effect */
-@keyframes snowfall {
-  0% {
-    transform: translateY(-10vh) translateX(0);
+/* Professional utility classes */
+@layer utilities {
+  .text-balance {
+    text-wrap: balance;
   }
-  100% {
-    transform: translateY(110vh) translateX(20px);
+  
+  .hover-lift {
+    @apply transition-all duration-300;
   }
-}
-
-@keyframes sway {
-  0%, 100% {
-    transform: translateX(0);
+  
+  .hover-lift:hover {
+    transform: translateY(-2px);
+    box-shadow: var(--shadow-lg);
   }
-  50% {
-    transform: translateX(10px);
+  
+  .section-padding {
+    @apply py-20 lg:py-28;
   }
-}
-
-@keyframes rotate {
-  0% {
-    transform: rotate(0deg);
-  }
-  100% {
-    transform: rotate(360deg);
+  
+  .container-narrow {
+    @apply max-w-4xl mx-auto;
   }
 }
 
-@keyframes snow-accumulate {
-  0% {
-    opacity: 0;
-    transform: translateY(-5px) scale(0.9);
-  }
-  100% {
-    opacity: 1;
-    transform: translateY(0) scale(1);
-  }
+/* Subtle background pattern */
+.bg-pattern {
+  background-image: 
+    radial-gradient(circle at 25% 25%, hsla(217, 91%, 60%, 0.03) 0%, transparent 50%),
+    radial-gradient(circle at 75% 75%, hsla(45, 93%, 47%, 0.02) 0%, transparent 50%);
 }
 
-@keyframes snow-settle {
-  0%, 100% {
-    transform: translateY(0);
-  }
-  50% {
-    transform: translateY(2px);
-  }
+/* Professional card hover effect */
+.card-professional {
+  @apply transition-all duration-300 border border-border/50;
 }
 
-@keyframes ice-shimmer {
-  0%, 100% {
-    opacity: 0.6;
-    filter: brightness(1);
-  }
-  50% {
-    opacity: 0.9;
-    filter: brightness(1.5);
-  }
+.card-professional:hover {
+  @apply border-primary/30;
+  box-shadow: 0 8px 32px hsla(217, 91%, 60%, 0.1);
 }
 
-@keyframes ice-glint {
-  0%, 90%, 100% {
-    opacity: 0;
-    transform: scale(0);
-  }
-  95% {
-    opacity: 1;
-    transform: scale(1);
-  }
+/* Gradient text */
+.gradient-text {
+  @apply bg-clip-text text-transparent bg-gradient-to-r from-primary to-accent;
 }
 
-@keyframes float-up {
-  0% {
-    transform: translateY(0) scale(1) rotate(0deg);
-    opacity: 1;
-  }
-  100% {
-    transform: translateY(-500px) scale(0.5) rotate(20deg);
-    opacity: 0;
-  }
-}
-
-.animate-snowfall {
-  animation: snowfall linear infinite;
-}
-
-.animate-snow-accumulate {
-  animation: snow-accumulate 2s ease-out forwards, snow-settle 4s ease-in-out infinite 2s;
-}
-
-.animate-snow-accumulate-delayed {
-  animation: snow-accumulate 2.5s ease-out forwards, snow-settle 4s ease-in-out infinite 2.5s;
-}
-
-.animate-ice-shimmer {
-  animation: ice-shimmer 3s ease-in-out infinite;
-}
-
-.animate-ice-glint {
-  animation: ice-glint 4s ease-in-out infinite;
-}
-
-.animate-float-up {
-  animation: float-up 4s ease-out forwards;
+/* Divider line */
+.divider {
+  @apply h-px bg-gradient-to-r from-transparent via-border to-transparent;
 }

@@ -7,9 +7,6 @@ import {
   Code, 
   Database, 
   Globe, 
-  Smartphone,
-  Zap,
-  Search,
   BarChart3
 } from "lucide-react";
 
@@ -17,32 +14,32 @@ const Skills = () => {
   const skillCategories = [
     {
       title: "Testing & QA",
-      icon: <Bug className="w-6 h-6" />,
+      icon: <Bug className="w-5 h-5" />,
       skills: ["Manual Testing", "Penetration Testing", "Security Testing", "Performance Testing", "Load Testing", "3D Testing"]
     },
     {
       title: "Security & Cybersecurity",
-      icon: <Shield className="w-6 h-6" />,
+      icon: <Shield className="w-5 h-5" />,
       skills: ["OWASP ZAP", "SonarQube", "Cybersecurity", "Security Vulnerabilities", "Application Security"]
     },
     {
       title: "Development Tools",
-      icon: <Code className="w-6 h-6" />,
+      icon: <Code className="w-5 h-5" />,
       skills: ["Azure DevOps", "Visual Studio Code", "Postman API", "Swagger API", "Python", "Playwright", "PyTest", "Webflow", "WordPress", "Figma", "Lovable"]
     },
     {
       title: "Analytics & SEO",
-      icon: <BarChart3 className="w-6 h-6" />,
+      icon: <BarChart3 className="w-5 h-5" />,
       skills: ["Google Analytics", "Google Search Console", "Google Tag Manager", "SEO", "Analytics", "Matomo"]
     },
     {
       title: "Platforms & CRM",
-      icon: <Database className="w-6 h-6" />,
+      icon: <Database className="w-5 h-5" />,
       skills: ["HubSpot", "Zendesk", "Contentful", "Strapi", "SendGrid", "CRM tools", "MetaMask"]
     },
     {
       title: "Specialized Testing",
-      icon: <Gauge className="w-6 h-6" />,
+      icon: <Gauge className="w-5 h-5" />,
       skills: ["BrowserStack", "3D Models", "Unreal Engine", "Digital Twins", "WebApps", "Mobile Apps", "k6 Load Testing"]
     }
   ];
@@ -50,14 +47,14 @@ const Skills = () => {
   const languages = ["Bosnian", "Serbian", "Croatian", "Montenegrian", "English"];
 
   return (
-    <section id="skills" className="py-20 bg-background">
+    <section id="skills" className="section-padding bg-background">
       <div className="container mx-auto px-6">
-        <div className="text-center mb-16">
-          <h2 className="text-3xl lg:text-4xl font-bold mb-4 bg-gradient-primary bg-clip-text text-transparent">
-            Technical Skills & QA Expertise
+        <div className="text-center mb-12">
+          <h2 className="text-3xl lg:text-4xl font-heading font-bold mb-4 text-foreground">
+            Technical Skills
           </h2>
           <p className="text-muted-foreground max-w-2xl mx-auto">
-            Comprehensive expertise in software quality assurance, penetration testing, security assessment, and test automation with Playwright, Python, OWASP ZAP, and Azure DevOps
+            Comprehensive expertise in software quality assurance, penetration testing, security assessment, and test automation
           </p>
         </div>
 
@@ -65,11 +62,11 @@ const Skills = () => {
           {skillCategories.map((category, index) => (
             <Card 
               key={index} 
-              className="bg-glass border-glass backdrop-blur-glass"
+              className="card-professional bg-card"
             >
-              <CardHeader>
-                <CardTitle className="flex items-center gap-3 text-foreground">
-                  <div className="p-2 bg-primary/10 rounded-lg">
+              <CardHeader className="pb-3">
+                <CardTitle className="flex items-center gap-3 text-foreground text-lg">
+                  <div className="p-2 bg-primary/10 rounded-lg text-primary">
                     {category.icon}
                   </div>
                   {category.title}
@@ -81,7 +78,7 @@ const Skills = () => {
                     <Badge 
                       key={skillIndex} 
                       variant="secondary" 
-                      className="bg-secondary/50 cursor-default"
+                      className="text-xs font-normal"
                     >
                       {skill}
                     </Badge>
@@ -93,10 +90,10 @@ const Skills = () => {
         </div>
 
         {/* Languages Section */}
-        <Card className="bg-glass border-glass backdrop-blur-glass">
-          <CardHeader>
-            <CardTitle className="flex items-center gap-3 text-center justify-center">
-              <Globe className="w-6 h-6" />
+        <Card className="card-professional bg-card max-w-2xl mx-auto">
+          <CardHeader className="pb-3">
+            <CardTitle className="flex items-center gap-3 text-center justify-center text-foreground">
+              <Globe className="w-5 h-5 text-primary" />
               Languages
             </CardTitle>
           </CardHeader>
@@ -106,7 +103,7 @@ const Skills = () => {
                 <Badge 
                   key={index} 
                   variant="outline" 
-                  className="border-primary text-primary"
+                  className="border-primary/30 text-foreground"
                 >
                   {language}
                 </Badge>

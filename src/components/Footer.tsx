@@ -1,18 +1,18 @@
 const Footer = () => {
   return (
-    <footer className="bg-background border-t border-glass py-8">
+    <footer className="bg-card border-t border-border py-8">
       <div className="container mx-auto px-6">
-        <div className="text-center text-muted-foreground">
-        <p className="text-sm">
-          © 2026{' '}
-          <a 
-            href="https://portfoliosemir.com/" 
-            className="hover:text-primary transition-colors"
-          >
-            SemirKahvedžić
-          </a>
-          . All rights reserved.
-        </p>
+        <div className="text-center">
+          <p className="text-sm text-muted-foreground">
+            © {new Date().getFullYear()}{' '}
+            <a 
+              href="https://portfoliosemir.com/" 
+              className="hover:text-primary transition-colors font-medium"
+            >
+              Semir Kahvedžić
+            </a>
+            . All rights reserved.
+          </p>
         </div>
       </div>
     </footer>
