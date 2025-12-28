@@ -1,9 +1,9 @@
 const Footer = () => {
   return (
-    <footer className="bg-card border-t border-border py-8">
-      <div className="container mx-auto px-6">
+    <footer className="bg-card border-t border-border py-6 sm:py-8">
+      <div className="container mx-auto px-4 sm:px-6">
         <div className="text-center">
-          <p className="text-sm text-muted-foreground">
+          <p className="text-xs sm:text-sm text-muted-foreground">
             © {new Date().getFullYear()}{' '}
             <a 
               href="https://portfoliosemir.com/" 

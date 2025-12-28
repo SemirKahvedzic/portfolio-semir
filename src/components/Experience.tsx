@@ -18,7 +18,7 @@ const Experience = () => {
       period: "Mar 2025 - Present",
       employmentType: "Full Time",
       current: true,
-      description: "Conducting comprehensive testing including 3D showrooms, Digital Twins, and projects like the Basel Art Museum. Performing security testing using ZAP and SonarQube to identify vulnerabilities and ensure robust application security.",
+      description: "Conducting comprehensive testing including 3D showrooms, Digital Twins, and projects like the Basel Art Museum. Performing security testing using ZAP and SonarQube.",
       technologies: ["3D Testing", "Digital Twins", "ZAP", "SonarQube", "Contentful", "HubSpot"]
     },
     {
@@ -40,8 +40,8 @@ const Experience = () => {
       period: "May 2022 - Dec 2023",
       employmentType: "Full Time",
       current: false,
-      description: "Conducted penetration testing and security testing to ensure software quality and cybersecurity. Utilized tools such as Matomo, Azure DevOps, Postman API, and Swagger API for testing and development.",
-      technologies: ["Penetration Testing", "Security Testing", "Azure DevOps", "Postman API", "OWASP ZAP", "Blockchain", "Agile"]
+      description: "Conducted penetration testing and security testing. Utilized Matomo, Azure DevOps, Postman API, and Swagger API for testing.",
+      technologies: ["Penetration Testing", "Security Testing", "Azure DevOps", "OWASP ZAP", "Blockchain"]
     },
     {
       title: "Technical Support / Content Editor",
@@ -51,7 +51,7 @@ const Experience = () => {
       period: "May 2023 - May 2024",
       employmentType: "Part Time",
       current: false,
-      description: "Provided technical and customer support using platforms like HubSpot, Zendesk, and MetaMask. Managed content editing and supported various technical operations.",
+      description: "Provided technical and customer support using HubSpot, Zendesk, and MetaMask. Managed content editing.",
       technologies: ["HubSpot", "Zendesk", "MetaMask", "Technical Support"]
     }
   ];
@@ -74,34 +74,34 @@ const Experience = () => {
       skills: ["Security Fundamentals", "Risk Assessment", "Security Policies"]
     },
     {
-      title: "Search Engine Optimization and Content Marketing",
+      title: "SEO and Content Marketing",
       issuer: "IBM",
       date: "Aug 2025",
-      description: "Digital marketing course covering SEO strategies and content marketing best practices.",
+      description: "Digital marketing course covering SEO strategies and content marketing.",
       file: "https://www.coursera.org/account/accomplishments/verify/165V6VXTRHL2",
       skills: ["SEO", "Content Marketing", "Digital Marketing"]
     },
     {
-      title: "Playwright Python and Pytest for Web Automation",
+      title: "Playwright Python and Pytest",
       issuer: "Packt",
       date: "Apr 2025",
-      description: "Comprehensive course on web automation testing using Playwright, Python, and Pytest.",
+      description: "Web automation testing using Playwright, Python, and Pytest.",
       file: "https://www.coursera.org/account/accomplishments/verify/C4XTJV2P8YYY",
       skills: ["Playwright", "Python", "Pytest", "Test Automation"]
     },
     {
-      title: "Google Cybersecurity Professional Certificate",
+      title: "Google Cybersecurity Certificate",
       issuer: "Google",
       date: "Feb 2024",
-      description: "8 courses covering cybersecurity foundations, risk management, networks, Linux, SQL, and Python automation.",
+      description: "8 courses covering cybersecurity foundations, Linux, SQL, and Python.",
       file: "https://www.coursera.org/account/accomplishments/specialization/EY4EJY3GAA5R",
-      skills: ["Python", "Linux", "SQL", "SIEM", "IDS"]
+      skills: ["Python", "Linux", "SQL", "SIEM"]
     },
     {
       title: "Quality Assurance Certification",
       issuer: "freeCodeCamp",
       date: "2022",
-      description: "Comprehensive quality assurance certification covering testing methodologies and automation.",
+      description: "Comprehensive QA certification covering testing methodologies.",
       file: "https://www.freecodecamp.org/certification/kahvedzic-semir/quality-assurance-v7",
       skills: ["Quality Assurance", "Test Automation", "Software Testing"]
     }
@@ -116,132 +116,120 @@ const Experience = () => {
   };
 
   return (
-    <section id="experience" className="section-padding bg-muted/30">
-      <div className="container mx-auto px-6">
+    <section id="experience" className="py-16 sm:py-20 lg:py-28 bg-muted/30">
+      <div className="container mx-auto px-4 sm:px-6">
         <ScrollReveal>
-          <div className="text-center mb-12">
-            <h2 className="text-3xl lg:text-4xl font-heading font-bold mb-4 text-foreground">
+          <div className="text-center mb-10 sm:mb-12">
+            <h2 className="text-2xl sm:text-3xl lg:text-4xl font-heading font-bold mb-3 sm:mb-4 text-foreground">
               Professional Experience
             </h2>
-            <p className="text-muted-foreground max-w-2xl mx-auto">
+            <p className="text-sm sm:text-base text-muted-foreground max-w-2xl mx-auto px-2">
               4+ years of experience in software quality assurance, penetration testing, and security assessment
             </p>
           </div>
         </ScrollReveal>
 
-        {/* Experience Timeline */}
-        <div className="relative max-w-4xl mx-auto">
-          {/* Timeline line */}
-          <div className="absolute left-0 lg:left-1/2 lg:-translate-x-px top-0 bottom-0 w-0.5 bg-border hidden lg:block" />
-          
-          <div className="space-y-8">
-            {experiences.map((exp, index) => (
-              <ScrollReveal 
-                key={index} 
-                delay={index * 150}
-                direction={index % 2 === 0 ? 'left' : 'right'}
-              >
-                <div className={`relative lg:w-1/2 ${index % 2 === 0 ? 'lg:pr-12' : 'lg:pl-12 lg:ml-auto'}`}>
-                  {/* Timeline dot */}
-                  <div className={`absolute top-8 w-3 h-3 rounded-full hidden lg:block ${exp.current ? 'bg-primary' : 'bg-border'} ${index % 2 === 0 ? '-right-1.5' : '-left-1.5'}`} />
-                  
-                  <Card className="card-professional bg-card">
-                    <CardHeader className="pb-3">
-                      <div className="flex items-start gap-4">
-                        <div className="flex-shrink-0">
-                          <img 
-                            src={exp.logo} 
-                            alt={`${exp.company} logo`} 
-                            className="w-12 h-12 rounded-lg object-contain bg-background p-1.5"
-                            width="48"
-                            height="48"
-                            loading="lazy"
-                          />
-                        </div>
-                        <div className="flex-1 min-w-0">
-                          <CardTitle className="text-lg text-foreground flex items-center gap-2 flex-wrap">
-                            {exp.title}
-                            {exp.current && (
-                              <Badge className="bg-success/10 text-success border-success/30 text-xs">
-                                Current
-                              </Badge>
-                            )}
-                          </CardTitle>
-                          <div className="flex flex-wrap items-center gap-x-3 gap-y-1 text-sm text-muted-foreground mt-1.5">
-                            <div className="flex items-center gap-1">
-                              <Building size={14} />
-                              <span className="font-medium">{exp.company}</span>
-                            </div>
-                            <div className="flex items-center gap-1">
-                              <MapPin size={14} />
-                              <span>{exp.location}</span>
-                            </div>
-                          </div>
-                          <div className="flex items-center gap-2 mt-1 text-xs text-muted-foreground">
-                            <Calendar size={12} />
-                            <span>{exp.period}</span>
-                            <Badge variant="outline" className="text-xs px-1.5 py-0">
-                              {exp.employmentType}
-                            </Badge>
-                          </div>
-                        </div>
-                      </div>
-                    </CardHeader>
-                    <CardContent className="pt-0">
-                      <p className="text-sm text-muted-foreground mb-3 leading-relaxed">
-                        {exp.description}
-                      </p>
-                      <div className="flex flex-wrap gap-1.5">
-                        {exp.technologies.map((tech, techIndex) => (
-                          <Badge key={techIndex} variant="secondary" className="text-xs">
-                            {tech}
+        {/* Experience Cards - Simple stack on all screens */}
+        <div className="max-w-3xl mx-auto space-y-4 sm:space-y-6">
+          {experiences.map((exp, index) => (
+            <ScrollReveal key={index} delay={index * 100}>
+              <Card className="card-professional bg-card">
+                <CardHeader className="pb-2 sm:pb-3">
+                  <div className="flex items-start gap-3 sm:gap-4">
+                    <div className="flex-shrink-0">
+                      <img 
+                        src={exp.logo} 
+                        alt={`${exp.company} logo`} 
+                        className="w-10 h-10 sm:w-12 sm:h-12 rounded-lg object-contain bg-background p-1 sm:p-1.5"
+                        width="48"
+                        height="48"
+                        loading="lazy"
+                      />
+                    </div>
+                    <div className="flex-1 min-w-0">
+                      <CardTitle className="text-base sm:text-lg text-foreground flex items-start sm:items-center gap-2 flex-wrap">
+                        <span className="leading-tight">{exp.title}</span>
+                        {exp.current && (
+                          <Badge className="bg-success/10 text-success border-success/30 text-xs shrink-0">
+                            Current
                           </Badge>
-                        ))}
+                        )}
+                      </CardTitle>
+                      <div className="flex flex-wrap items-center gap-x-2 sm:gap-x-3 gap-y-0.5 text-xs sm:text-sm text-muted-foreground mt-1">
+                        <div className="flex items-center gap-1">
+                          <Building size={12} className="sm:w-3.5 sm:h-3.5" />
+                          <span className="font-medium">{exp.company}</span>
+                        </div>
+                        <div className="flex items-center gap-1">
+                          <MapPin size={12} className="sm:w-3.5 sm:h-3.5" />
+                          <span>{exp.location}</span>
+                        </div>
                       </div>
-                    </CardContent>
-                  </Card>
-                </div>
-              </ScrollReveal>
-            ))}
-          </div>
+                      <div className="flex flex-wrap items-center gap-1.5 sm:gap-2 mt-1 text-xs text-muted-foreground">
+                        <div className="flex items-center gap-1">
+                          <Calendar size={11} className="sm:w-3 sm:h-3" />
+                          <span>{exp.period}</span>
+                        </div>
+                        <Badge variant="outline" className="text-[10px] sm:text-xs px-1.5 py-0 h-4 sm:h-5">
+                          {exp.employmentType}
+                        </Badge>
+                      </div>
+                    </div>
+                  </div>
+                </CardHeader>
+                <CardContent className="pt-0">
+                  <p className="text-xs sm:text-sm text-muted-foreground mb-2 sm:mb-3 leading-relaxed">
+                    {exp.description}
+                  </p>
+                  <div className="flex flex-wrap gap-1 sm:gap-1.5">
+                    {exp.technologies.map((tech, techIndex) => (
+                      <Badge key={techIndex} variant="secondary" className="text-[10px] sm:text-xs">
+                        {tech}
+                      </Badge>
+                    ))}
+                  </div>
+                </CardContent>
+              </Card>
+            </ScrollReveal>
+          ))}
         </div>
 
         {/* Certificates Section */}
-        <div id="certifications" className="mt-20">
+        <div id="certifications" className="mt-16 sm:mt-20">
           <ScrollReveal>
-            <h3 className="text-2xl font-heading font-bold mb-8 text-center text-foreground">
+            <h3 className="text-xl sm:text-2xl font-heading font-bold mb-6 sm:mb-8 text-center text-foreground">
               Certifications & Training
             </h3>
           </ScrollReveal>
-          <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-6">
+          <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-4 sm:gap-6">
             {certificates.map((cert, index) => (
-              <ScrollReveal key={index} delay={index * 100}>
+              <ScrollReveal key={index} delay={index * 80}>
                 <Card className="card-professional bg-card h-full">
-                  <CardHeader className="pb-3">
-                    <div className="flex items-start justify-between mb-2">
-                      <Award className="w-6 h-6 text-accent" />
-                      <Button variant="ghost" size="icon" className="h-8 w-8 text-muted-foreground hover:text-primary" asChild>
+                  <CardHeader className="pb-2 sm:pb-3">
+                    <div className="flex items-start justify-between mb-1.5 sm:mb-2">
+                      <Award className="w-5 h-5 sm:w-6 sm:h-6 text-accent" />
+                      <Button variant="ghost" size="icon" className="h-7 w-7 sm:h-8 sm:w-8 text-muted-foreground hover:text-primary" asChild>
                         <a href={cert.file} target="_blank" rel="noopener noreferrer" aria-label={`View ${cert.title} certificate`}>
-                          <ExternalLink size={16} />
+                          <ExternalLink size={14} className="sm:w-4 sm:h-4" />
                         </a>
                       </Button>
                     </div>
-                    <CardTitle className="text-base text-foreground leading-tight">
+                    <CardTitle className="text-sm sm:text-base text-foreground leading-tight">
                       {cert.title}
                     </CardTitle>
-                    <div className="flex items-center gap-2 text-xs text-muted-foreground mt-1">
+                    <div className="flex items-center gap-2 text-[10px] sm:text-xs text-muted-foreground mt-1">
                       <span className="font-medium">{cert.issuer}</span>
                       <span>•</span>
                       <span>{cert.date}</span>
                     </div>
                   </CardHeader>
                   <CardContent className="pt-0">
-                    <p className="text-sm text-muted-foreground mb-3 leading-relaxed">
+                    <p className="text-xs sm:text-sm text-muted-foreground mb-2 sm:mb-3 leading-relaxed">
                       {cert.description}
                     </p>
                     <div className="flex flex-wrap gap-1">
                       {cert.skills.map((skill, skillIndex) => (
-                        <Badge key={skillIndex} variant="secondary" className="text-xs">
+                        <Badge key={skillIndex} variant="secondary" className="text-[10px] sm:text-xs">
                           {skill}
                         </Badge>
                       ))}
@@ -254,25 +242,25 @@ const Experience = () => {
         </div>
 
         {/* Education Section */}
-        <div className="mt-16">
+        <div className="mt-12 sm:mt-16">
           <ScrollReveal>
-            <h3 className="text-2xl font-heading font-bold mb-6 text-center text-foreground">
+            <h3 className="text-xl sm:text-2xl font-heading font-bold mb-4 sm:mb-6 text-center text-foreground">
               Education
             </h3>
-            <Card className="card-professional bg-card max-w-lg mx-auto">
-              <CardHeader>
-                <CardTitle className="text-foreground">{education.title}</CardTitle>
-                <div className="flex flex-wrap items-center gap-3 text-sm text-muted-foreground mt-2">
+            <Card className="card-professional bg-card max-w-md mx-auto">
+              <CardHeader className="py-4 sm:py-6">
+                <CardTitle className="text-base sm:text-lg text-foreground">{education.title}</CardTitle>
+                <div className="flex flex-wrap items-center gap-2 sm:gap-3 text-xs sm:text-sm text-muted-foreground mt-1.5 sm:mt-2">
                   <div className="flex items-center gap-1">
-                    <Building size={14} />
+                    <Building size={12} className="sm:w-3.5 sm:h-3.5" />
                     <span className="font-medium">{education.institution}</span>
                   </div>
                   <div className="flex items-center gap-1">
-                    <MapPin size={14} />
+                    <MapPin size={12} className="sm:w-3.5 sm:h-3.5" />
                     <span>{education.location}</span>
                   </div>
                   <div className="flex items-center gap-1">
-                    <Calendar size={14} />
+                    <Calendar size={12} className="sm:w-3.5 sm:h-3.5" />
                     <span>{education.period}</span>
                   </div>
                 </div>

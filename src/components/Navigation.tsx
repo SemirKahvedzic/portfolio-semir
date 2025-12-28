@@ -46,6 +46,15 @@ const Navigation = () => {
     return () => window.removeEventListener('scroll', handleScroll);
   }, []);
 
+  // Close mobile menu when scrolling
+  useEffect(() => {
+    if (isMobileMenuOpen) {
+      const handleScroll = () => setIsMobileMenuOpen(false);
+      window.addEventListener('scroll', handleScroll, { passive: true });
+      return () => window.removeEventListener('scroll', handleScroll);
+    }
+  }, [isMobileMenuOpen]);
+
   const scrollToSection = (sectionId: string) => {
     setActiveSection(sectionId);
     document.getElementById(sectionId)?.scrollIntoView({ behavior: 'smooth' });
@@ -62,12 +71,12 @@ const Navigation = () => {
 
   return (
     <nav className={`fixed top-0 left-0 right-0 z-50 transition-all duration-300 ${
-      isScrolled 
+      isScrolled || isMobileMenuOpen
         ? 'bg-background/95 backdrop-blur-md border-b border-border shadow-sm' 
         : 'bg-transparent'
     }`}>
-      <div className="container mx-auto px-6">
-        <div className="flex items-center justify-between h-16">
+      <div className="container mx-auto px-4 sm:px-6">
+        <div className="flex items-center justify-between h-14 sm:h-16">
           {/* Logo / Name */}
           <button 
             onClick={() => scrollToSection('hero')}
@@ -95,7 +104,7 @@ const Navigation = () => {
             ))}
           </div>
 
-          {/* CTA Button */}
+          {/* CTA Button - Desktop */}
           <div className="hidden md:block">
             <a 
               href="https://cal.com/semir-kahvedzic-kmfakz" 
@@ -113,22 +122,23 @@ const Navigation = () => {
             variant="ghost"
             size="icon"
             onClick={() => setIsMobileMenuOpen(!isMobileMenuOpen)}
-            className="md:hidden text-foreground"
+            className="md:hidden text-foreground h-10 w-10"
+            aria-label={isMobileMenuOpen ? "Close menu" : "Open menu"}
           >
-            {isMobileMenuOpen ? <X size={24} /> : <Menu size={24} />}
+            {isMobileMenuOpen ? <X size={22} /> : <Menu size={22} />}
           </Button>
         </div>
 
         {/* Mobile Navigation */}
         {isMobileMenuOpen && (
-          <div className="md:hidden bg-background border-t border-border py-4">
-            <div className="flex flex-col gap-2">
+          <div className="md:hidden bg-background/95 backdrop-blur-md border-t border-border py-3 -mx-4 px-4 sm:-mx-6 sm:px-6">
+            <div className="flex flex-col gap-1">
               {navItems.map((item) => (
                 <Button
                   key={item.id}
                   variant="ghost"
                   onClick={() => scrollToSection(item.id)}
-                  className={`w-full justify-start text-left ${
+                  className={`w-full justify-start text-left h-11 ${
                     activeSection === item.id 
                       ? 'text-primary bg-primary/10' 
                       : 'text-muted-foreground hover:text-foreground'
@@ -137,14 +147,14 @@ const Navigation = () => {
                   {item.label}
                 </Button>
               ))}
-              <div className="pt-4 border-t border-border mt-2">
+              <div className="pt-3 border-t border-border mt-2">
                 <a 
                   href="https://cal.com/semir-kahvedzic-kmfakz" 
                   target="_blank" 
                   rel="noopener noreferrer"
                   className="block"
                 >
-                  <Button className="w-full" onClick={() => setIsMobileMenuOpen(false)}>
+                  <Button className="w-full h-11" onClick={() => setIsMobileMenuOpen(false)}>
                     Book a Call
                   </Button>
                 </a>
