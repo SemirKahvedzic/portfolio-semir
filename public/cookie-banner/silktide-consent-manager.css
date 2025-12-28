@@ -10,16 +10,16 @@
 -------------------------------- */
 /* Wrapper (Global) */
 #silktide-wrapper {
-              --focus: 0 0 0 2px #ffffff, 0 0 0 4px #000000, 0 0 0 6px #ffffff;
-              --boxShadow: -5px 5px 10px 0px #00000012, 0px 0px 50px 0px #0000001a;
-              --fontFamily: Helvetica Neue, Segoe UI, Arial, sans-serif;
-              --primaryColor: #83C7EC;
-              --backgroundColor: #070219;
-              --textColor: #e5f6fa;
-              --backdropBackgroundColor: #00000033;
-              --backdropBackgroundBlur: 0px;
-              --cookieIconColor: #070219;
-              --cookieIconBackgroundColor: #83C7EC;
+              --focus: 0 0 0 2px #1e293b, 0 0 0 4px #3b82f6, 0 0 0 6px #1e293b;
+              --boxShadow: 0 8px 32px rgba(0, 0, 0, 0.4);
+              --fontFamily: Inter, Helvetica Neue, Segoe UI, Arial, sans-serif;
+              --primaryColor: #3b82f6;
+              --backgroundColor: #1e293b;
+              --textColor: #f1f5f9;
+              --backdropBackgroundColor: rgba(15, 23, 42, 0.8);
+              --backdropBackgroundBlur: 8px;
+              --cookieIconColor: #1e293b;
+              --cookieIconBackgroundColor: #3b82f6;
               position: fixed;
   bottom: 0;
   right: 0;
@@ -88,22 +88,25 @@
   text-decoration: none;
   text-align: center;
   display: inline-block;
-  font-size: 16px;
-  line-height: 24px;
+  font-size: 14px;
+  line-height: 20px;
   cursor: pointer;
-  border-radius: 5px;
+  border-radius: 6px;
+  font-weight: 500;
+  transition: all 0.2s ease;
 }
 
 #silktide-wrapper .st-button--primary {
 }
 
 #silktide-wrapper .st-button--primary:hover {
-  background-color: var(--backgroundColor);
-  color: var(--primaryColor);
+  background-color: #2563eb;
+  border-color: #2563eb;
+  color: #ffffff;
 }
 
 #silktide-wrapper .st-button--secondary {
-  background-color: var(--backgroundColor);
+  background-color: transparent;
   color: var(--primaryColor);
 }
 
@@ -120,14 +123,14 @@
   color: var(--textColor);
   background-color: var(--backgroundColor);
   box-sizing: border-box;
-  padding: 32px;
-  border-radius: 5px;
+  padding: 24px;
+  border-radius: 8px;
   pointer-events: auto;
-  border: 0px;
+  border: 1px solid rgba(59, 130, 246, 0.2);
   position: fixed;
   bottom: 16px;
   right: 16px;
-  width: 600px;
+  width: 480px;
   overflow: auto;
   max-width: calc(100% - 32px);
   max-height: calc(100vh - 32px);
@@ -135,7 +138,7 @@
   opacity: 0;
   animation: silktide-slideInDown 350ms ease-out forwards;
   animation-delay: 0.3s;
-  box-shadow: -5px 5px 10px 0px #00000012, 0px 0px 50px 0px #0000001a;
+  box-shadow: 0 8px 32px rgba(0, 0, 0, 0.4);
 }
 
 #silktide-banner:focus {
@@ -170,11 +173,11 @@
   display: flex;
   gap: 5px;
   border: none;
-  padding: 15px 0px;
+  padding: 12px 0px;
   background-color: transparent;
   color: var(--primaryColor);
   cursor: pointer;
-  font-size: 16px;
+  font-size: 14px;
 }
 
 #silktide-banner .preferences span {
@@ -194,9 +197,10 @@
 }
 
 #silktide-banner p {
-  font-size: 16px;
-  line-height: 24px;
-  margin: 0px 0px 15px;
+  font-size: 14px;
+  line-height: 22px;
+  margin: 0px 0px 12px;
+  color: #94a3b8;
 }
 
 #silktide-banner a {
@@ -217,9 +221,9 @@
 
 #silktide-banner .actions {
   display: flex;
-  gap: 16px;
+  gap: 12px;
   flex-direction: column;
-  margin-top: 24px;
+  margin-top: 20px;
 }
 
 @media (min-width: 600px) {
@@ -231,7 +235,7 @@
 
 #silktide-banner .actions-row {
   display: flex;
-  gap: 16px;
+  gap: 12px;
   flex-direction: row;
   align-items: center;
   justify-content: space-between;
@@ -245,20 +249,20 @@
   display: none;
   pointer-events: auto;
   overflow: auto;
-  width: 800px;
+  width: 640px;
   max-width: 100%;
   max-height: 100%;
-  border: 0px;
+  border: 1px solid rgba(59, 130, 246, 0.2);
   transform: translate(0px, -20px);
   opacity: 0;
   animation: silktide-slideInUp-center 350ms ease-out forwards;
-  box-shadow: -5px 5px 10px 0px #00000012, 0px 0px 50px 0px #0000001a;
+  box-shadow: 0 8px 32px rgba(0, 0, 0, 0.4);
   font-family: var(--fontFamily);
   color: var(--textColor);
   flex-direction: column;
-  padding: 30px;
+  padding: 24px;
   background-color: var(--backgroundColor);
-  border-radius: 5px;
+  border-radius: 8px;
   box-sizing: border-box;
 }
 
@@ -269,26 +273,32 @@
   display: flex;
   justify-content: space-between;
   align-items: center;
-  margin-bottom: 20px;
+  margin-bottom: 16px;
   gap: 16px;
 }
 
 #silktide-modal h1 {
   font-family: var(--fontFamily);
   color: var(--textColor);
-  font-size: 24px;
-  font-weight: 500;
+  font-size: 20px;
+  font-weight: 600;
   margin: 0px;
 }
 
 #silktide-modal .modal-close {
   display: inline-flex;
   border: none;
-  padding: 13px;
+  padding: 10px;
   border: 0px;
   cursor: pointer;
-  background: var(--backgroundColor);
+  background: transparent;
   color: var(--primaryColor);
+  border-radius: 6px;
+  transition: background-color 0.2s ease;
+}
+
+#silktide-modal .modal-close:hover {
+  background: rgba(59, 130, 246, 0.1);
 }
 
 #silktide-modal .modal-close svg {
@@ -301,24 +311,24 @@
 
 #silktide-modal section {
   flex: 1;
-  margin-top: 32px;
+  margin-top: 24px;
 }
 
 #silktide-modal section::-webkit-scrollbar {
-  display: block; /* Force scrollbars to show */
-  width: 5px; /* Width of the scrollbar */
+  display: block;
+  width: 5px;
 }
 
 #silktide-modal section::-webkit-scrollbar-thumb {
-  background-color: var(--textColor); /* Color of the scrollbar thumb */
-  border-radius: 10px; /* Rounded corners for the thumb */
+  background-color: #475569;
+  border-radius: 10px;
 }
 
 #silktide-modal p {
-  font-size: 16px;
-  line-height: 24px;
-  color: var(--textColor);
-  margin: 0px 0px 15px;
+  font-size: 14px;
+  line-height: 22px;
+  color: #94a3b8;
+  margin: 0px 0px 12px;
 }
 
 #silktide-modal p:last-of-type {
@@ -328,7 +338,7 @@
 #silktide-modal fieldset {
   padding: 0px;
   border: none;
-  margin: 0px 0px 32px;
+  margin: 0px 0px 24px;
 }
 
 #silktide-modal fieldset:last-of-type {
@@ -337,17 +347,17 @@
 
 #silktide-modal legend {
   padding: 0px;
-  margin: 0px 0px 10px;
-  font-weight: 700;
+  margin: 0px 0px 8px;
+  font-weight: 600;
   color: var(--textColor);
-  font-size: 16px;
+  font-size: 15px;
 }
 
 #silktide-modal .cookie-type-content {
   display: flex;
   justify-content: space-between;
   align-items: flex-start;
-  gap: 24px;  
+  gap: 20px;  
 }
 
 /* --------------------------------
@@ -357,15 +367,15 @@
   flex-shrink: 0;
   position: relative;
   display: inline-block;
-  height: 34px;
-  width: 74px;
+  height: 28px;
+  width: 52px;
   cursor: pointer;
 }
 
 #silktide-modal .switch:focus-within {
   outline: none;
   box-shadow: var(--focus);
-  border-radius: 25px;
+  border-radius: 14px;
 }
 
 #silktide-modal .switch input {
@@ -377,10 +387,11 @@
 #silktide-modal .switch__pill {
   position: relative;
   display: block;
-  height: 34px;
-  width: 74px;
-  background: var(--textColor);
-  border-radius: 25px;
+  height: 28px;
+  width: 52px;
+  background: #475569;
+  border-radius: 14px;
+  transition: background-color 0.2s ease;
 }
 
 #silktide-modal .switch__dot {
@@ -388,8 +399,8 @@
   top: 2px;
   left: 2px;
   display: block;
-  height: 30px;
-  width: 30px;
+  height: 24px;
+  width: 24px;
   background: var(--backgroundColor);
   border-radius: 50%;
   transition: left 150ms ease-out;
@@ -398,12 +409,12 @@
 #silktide-modal .switch__off,
 #silktide-modal .switch__on {
   text-transform: uppercase;
-  font-size: 15px;
-  font-weight: 500;
+  font-size: 10px;
+  font-weight: 600;
   color: var(--backgroundColor);
   position: absolute;
   top: 7px;
-  right: 8px;
+  right: 6px;
   transition: right 150ms ease-out, opacity 150ms ease-out;
 }
 
@@ -421,16 +432,16 @@
 }
 
 #silktide-modal .switch input:checked ~ .switch__dot {
-  left: calc(100% - 32px);
+  left: calc(100% - 26px);
 }
 
 #silktide-modal .switch input:checked ~ .switch__off {
-  right: calc(100% - 32px);
+  right: calc(100% - 26px);
   opacity: 0;
 }
 
 #silktide-modal .switch input:checked ~ .switch__on {
-  right: calc(100% - 34px);
+  right: calc(100% - 28px);
   opacity: 1;
 }
 
@@ -446,8 +457,8 @@
 #silktide-modal footer {
   display: flex;
   flex-direction: column;
-  gap: 16px;
-  margin-top: 24px;
+  gap: 12px;
+  margin-top: 20px;
 }
 
 @media (min-width: 600px) {
@@ -465,29 +476,35 @@
 #silktide-cookie-icon {
   display: none;
   position: fixed;
-  bottom: 10px;
-  left: 10px;
+  bottom: 16px;
+  left: 16px;
   justify-content: center;
   align-items: center;
-  width: 60px;
-  height: 60px;
+  width: 48px;
+  height: 48px;
   border-radius: 50%;
   padding: 0px;
   border: none;
-  background-color: var(--cookieIconColor);
+  background-color: var(--cookieIconBackgroundColor);
   cursor: pointer;
-  box-shadow: 0px 0px 6px 0px #0000001a;
+  box-shadow: 0 4px 12px rgba(0, 0, 0, 0.3);
   pointer-events: auto;
   animation: silktide-fadeIn 0.3s ease-in-out forwards;
+  transition: transform 0.2s ease, box-shadow 0.2s ease;
+}
+
+#silktide-cookie-icon:hover {
+  transform: scale(1.05);
+  box-shadow: 0 6px 16px rgba(0, 0, 0, 0.4);
 }
 
 #silktide-cookie-icon.bottomRight {
   left: auto;
-  right: 10px;
+  right: 16px;
 }
 
 #silktide-cookie-icon svg {
-  fill: var(--cookieIconBackgroundColor);
+  fill: var(--cookieIconColor);
 }
 
 /* --------------------------------
@@ -502,61 +519,61 @@
   height: 100%;
   background-color: var(--backdropBackgroundColor);
   backdrop-filter: blur(var(--backdropBackgroundBlur));
-  pointer-events: all;
+  -webkit-backdrop-filter: blur(var(--backdropBackgroundBlur));
 }
 
 /* --------------------------------
   Animations
 -------------------------------- */
-@keyframes silktide-fadeIn {
-  from {
-    opacity: 0;
-  }
-  to {
-    opacity: 1;
-  }
-}
-
 @keyframes silktide-slideInDown {
-  from {
+  0% {
+    transform: translate(0, -20px);
     opacity: 0;
-    transform: translateY(-20px);
   }
-  to {
+  100% {
+    transform: translate(0, 0);
     opacity: 1;
-    transform: translateY(0);
   }
 }
 
 @keyframes silktide-slideInDown-center {
-  from {
-    opacity: 0;
+  0% {
     transform: translate(-50%, calc(-50% - 20px));
+    opacity: 0;
   }
-  to {
-    opacity: 1;
+  100% {
     transform: translate(-50%, -50%);
+    opacity: 1;
   }
 }
 
 @keyframes silktide-slideInDown-bottomCenter {
-  from {
-    opacity: 0;
+  0% {
     transform: translate(-50%, -20px);
+    opacity: 0;
   }
-  to {
-    opacity: 1;
+  100% {
     transform: translate(-50%, 0);
+    opacity: 1;
   }
 }
 
 @keyframes silktide-slideInUp-center {
-  from {
+  0% {
+    transform: translate(0, 20px);
     opacity: 0;
-    transform: translate(0px, 20px);
   }
-  to {
+  100% {
+    transform: translate(0, 0);
     opacity: 1;
-    transform: translate(0px, 0px);
+  }
+}
+
+@keyframes silktide-fadeIn {
+  0% {
+    opacity: 0;
+  }
+  100% {
+    opacity: 1;
   }
 }

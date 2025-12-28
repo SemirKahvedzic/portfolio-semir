@@ -2,6 +2,7 @@ import { Card, CardContent, CardHeader, CardTitle } from "@/components/ui/card";
 import { Badge } from "@/components/ui/badge";
 import { Building, Calendar, MapPin, Award, ExternalLink } from "lucide-react";
 import { Button } from "@/components/ui/button";
+import ScrollReveal from "@/components/ScrollReveal";
 import roaringtonLogo from "@/assets/roarington-logo-optimized.webp";
 import ovrlayLogo from "@/assets/ovrlay-logo-new.png";
 import weownLogo from "@/assets/weown-logo-optimized.webp";
@@ -117,14 +118,16 @@ const Experience = () => {
   return (
     <section id="experience" className="section-padding bg-muted/30">
       <div className="container mx-auto px-6">
-        <div className="text-center mb-12">
-          <h2 className="text-3xl lg:text-4xl font-heading font-bold mb-4 text-foreground">
-            Professional Experience
-          </h2>
-          <p className="text-muted-foreground max-w-2xl mx-auto">
-            4+ years of experience in software quality assurance, penetration testing, and security assessment
-          </p>
-        </div>
+        <ScrollReveal>
+          <div className="text-center mb-12">
+            <h2 className="text-3xl lg:text-4xl font-heading font-bold mb-4 text-foreground">
+              Professional Experience
+            </h2>
+            <p className="text-muted-foreground max-w-2xl mx-auto">
+              4+ years of experience in software quality assurance, penetration testing, and security assessment
+            </p>
+          </div>
+        </ScrollReveal>
 
         {/* Experience Timeline */}
         <div className="relative max-w-4xl mx-auto">
@@ -133,137 +136,149 @@ const Experience = () => {
           
           <div className="space-y-8">
             {experiences.map((exp, index) => (
-              <div key={index} className={`relative lg:w-1/2 ${index % 2 === 0 ? 'lg:pr-12' : 'lg:pl-12 lg:ml-auto'}`}>
-                {/* Timeline dot */}
-                <div className={`absolute top-8 w-3 h-3 rounded-full hidden lg:block ${exp.current ? 'bg-primary' : 'bg-border'} ${index % 2 === 0 ? '-right-1.5' : '-left-1.5'}`} />
-                
-                <Card className="card-professional bg-card">
-                  <CardHeader className="pb-3">
-                    <div className="flex items-start gap-4">
-                      <div className="flex-shrink-0">
-                        <img 
-                          src={exp.logo} 
-                          alt={`${exp.company} logo`} 
-                          className="w-12 h-12 rounded-lg object-contain bg-background p-1.5"
-                          width="48"
-                          height="48"
-                          loading="lazy"
-                        />
-                      </div>
-                      <div className="flex-1 min-w-0">
-                        <CardTitle className="text-lg text-foreground flex items-center gap-2 flex-wrap">
-                          {exp.title}
-                          {exp.current && (
-                            <Badge className="bg-success/10 text-success border-success/30 text-xs">
-                              Current
+              <ScrollReveal 
+                key={index} 
+                delay={index * 150}
+                direction={index % 2 === 0 ? 'left' : 'right'}
+              >
+                <div className={`relative lg:w-1/2 ${index % 2 === 0 ? 'lg:pr-12' : 'lg:pl-12 lg:ml-auto'}`}>
+                  {/* Timeline dot */}
+                  <div className={`absolute top-8 w-3 h-3 rounded-full hidden lg:block ${exp.current ? 'bg-primary' : 'bg-border'} ${index % 2 === 0 ? '-right-1.5' : '-left-1.5'}`} />
+                  
+                  <Card className="card-professional bg-card">
+                    <CardHeader className="pb-3">
+                      <div className="flex items-start gap-4">
+                        <div className="flex-shrink-0">
+                          <img 
+                            src={exp.logo} 
+                            alt={`${exp.company} logo`} 
+                            className="w-12 h-12 rounded-lg object-contain bg-background p-1.5"
+                            width="48"
+                            height="48"
+                            loading="lazy"
+                          />
+                        </div>
+                        <div className="flex-1 min-w-0">
+                          <CardTitle className="text-lg text-foreground flex items-center gap-2 flex-wrap">
+                            {exp.title}
+                            {exp.current && (
+                              <Badge className="bg-success/10 text-success border-success/30 text-xs">
+                                Current
+                              </Badge>
+                            )}
+                          </CardTitle>
+                          <div className="flex flex-wrap items-center gap-x-3 gap-y-1 text-sm text-muted-foreground mt-1.5">
+                            <div className="flex items-center gap-1">
+                              <Building size={14} />
+                              <span className="font-medium">{exp.company}</span>
+                            </div>
+                            <div className="flex items-center gap-1">
+                              <MapPin size={14} />
+                              <span>{exp.location}</span>
+                            </div>
+                          </div>
+                          <div className="flex items-center gap-2 mt-1 text-xs text-muted-foreground">
+                            <Calendar size={12} />
+                            <span>{exp.period}</span>
+                            <Badge variant="outline" className="text-xs px-1.5 py-0">
+                              {exp.employmentType}
                             </Badge>
-                          )}
-                        </CardTitle>
-                        <div className="flex flex-wrap items-center gap-x-3 gap-y-1 text-sm text-muted-foreground mt-1.5">
-                          <div className="flex items-center gap-1">
-                            <Building size={14} />
-                            <span className="font-medium">{exp.company}</span>
                           </div>
-                          <div className="flex items-center gap-1">
-                            <MapPin size={14} />
-                            <span>{exp.location}</span>
-                          </div>
-                        </div>
-                        <div className="flex items-center gap-2 mt-1 text-xs text-muted-foreground">
-                          <Calendar size={12} />
-                          <span>{exp.period}</span>
-                          <Badge variant="outline" className="text-xs px-1.5 py-0">
-                            {exp.employmentType}
-                          </Badge>
                         </div>
                       </div>
-                    </div>
-                  </CardHeader>
-                  <CardContent className="pt-0">
-                    <p className="text-sm text-muted-foreground mb-3 leading-relaxed">
-                      {exp.description}
-                    </p>
-                    <div className="flex flex-wrap gap-1.5">
-                      {exp.technologies.map((tech, techIndex) => (
-                        <Badge key={techIndex} variant="secondary" className="text-xs">
-                          {tech}
-                        </Badge>
-                      ))}
-                    </div>
-                  </CardContent>
-                </Card>
-              </div>
+                    </CardHeader>
+                    <CardContent className="pt-0">
+                      <p className="text-sm text-muted-foreground mb-3 leading-relaxed">
+                        {exp.description}
+                      </p>
+                      <div className="flex flex-wrap gap-1.5">
+                        {exp.technologies.map((tech, techIndex) => (
+                          <Badge key={techIndex} variant="secondary" className="text-xs">
+                            {tech}
+                          </Badge>
+                        ))}
+                      </div>
+                    </CardContent>
+                  </Card>
+                </div>
+              </ScrollReveal>
             ))}
           </div>
         </div>
 
         {/* Certificates Section */}
         <div id="certifications" className="mt-20">
-          <h3 className="text-2xl font-heading font-bold mb-8 text-center text-foreground">
-            Certifications & Training
-          </h3>
+          <ScrollReveal>
+            <h3 className="text-2xl font-heading font-bold mb-8 text-center text-foreground">
+              Certifications & Training
+            </h3>
+          </ScrollReveal>
           <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-6">
             {certificates.map((cert, index) => (
-              <Card key={index} className="card-professional bg-card">
-                <CardHeader className="pb-3">
-                  <div className="flex items-start justify-between mb-2">
-                    <Award className="w-6 h-6 text-accent" />
-                    <Button variant="ghost" size="icon" className="h-8 w-8 text-muted-foreground hover:text-primary" asChild>
-                      <a href={cert.file} target="_blank" rel="noopener noreferrer" aria-label={`View ${cert.title} certificate`}>
-                        <ExternalLink size={16} />
-                      </a>
-                    </Button>
-                  </div>
-                  <CardTitle className="text-base text-foreground leading-tight">
-                    {cert.title}
-                  </CardTitle>
-                  <div className="flex items-center gap-2 text-xs text-muted-foreground mt-1">
-                    <span className="font-medium">{cert.issuer}</span>
-                    <span>•</span>
-                    <span>{cert.date}</span>
-                  </div>
-                </CardHeader>
-                <CardContent className="pt-0">
-                  <p className="text-sm text-muted-foreground mb-3 leading-relaxed">
-                    {cert.description}
-                  </p>
-                  <div className="flex flex-wrap gap-1">
-                    {cert.skills.map((skill, skillIndex) => (
-                      <Badge key={skillIndex} variant="secondary" className="text-xs">
-                        {skill}
-                      </Badge>
-                    ))}
-                  </div>
-                </CardContent>
-              </Card>
+              <ScrollReveal key={index} delay={index * 100}>
+                <Card className="card-professional bg-card h-full">
+                  <CardHeader className="pb-3">
+                    <div className="flex items-start justify-between mb-2">
+                      <Award className="w-6 h-6 text-accent" />
+                      <Button variant="ghost" size="icon" className="h-8 w-8 text-muted-foreground hover:text-primary" asChild>
+                        <a href={cert.file} target="_blank" rel="noopener noreferrer" aria-label={`View ${cert.title} certificate`}>
+                          <ExternalLink size={16} />
+                        </a>
+                      </Button>
+                    </div>
+                    <CardTitle className="text-base text-foreground leading-tight">
+                      {cert.title}
+                    </CardTitle>
+                    <div className="flex items-center gap-2 text-xs text-muted-foreground mt-1">
+                      <span className="font-medium">{cert.issuer}</span>
+                      <span>•</span>
+                      <span>{cert.date}</span>
+                    </div>
+                  </CardHeader>
+                  <CardContent className="pt-0">
+                    <p className="text-sm text-muted-foreground mb-3 leading-relaxed">
+                      {cert.description}
+                    </p>
+                    <div className="flex flex-wrap gap-1">
+                      {cert.skills.map((skill, skillIndex) => (
+                        <Badge key={skillIndex} variant="secondary" className="text-xs">
+                          {skill}
+                        </Badge>
+                      ))}
+                    </div>
+                  </CardContent>
+                </Card>
+              </ScrollReveal>
             ))}
           </div>
         </div>
 
         {/* Education Section */}
         <div className="mt-16">
-          <h3 className="text-2xl font-heading font-bold mb-6 text-center text-foreground">
-            Education
-          </h3>
-          <Card className="card-professional bg-card max-w-lg mx-auto">
-            <CardHeader>
-              <CardTitle className="text-foreground">{education.title}</CardTitle>
-              <div className="flex flex-wrap items-center gap-3 text-sm text-muted-foreground mt-2">
-                <div className="flex items-center gap-1">
-                  <Building size={14} />
-                  <span className="font-medium">{education.institution}</span>
+          <ScrollReveal>
+            <h3 className="text-2xl font-heading font-bold mb-6 text-center text-foreground">
+              Education
+            </h3>
+            <Card className="card-professional bg-card max-w-lg mx-auto">
+              <CardHeader>
+                <CardTitle className="text-foreground">{education.title}</CardTitle>
+                <div className="flex flex-wrap items-center gap-3 text-sm text-muted-foreground mt-2">
+                  <div className="flex items-center gap-1">
+                    <Building size={14} />
+                    <span className="font-medium">{education.institution}</span>
+                  </div>
+                  <div className="flex items-center gap-1">
+                    <MapPin size={14} />
+                    <span>{education.location}</span>
+                  </div>
+                  <div className="flex items-center gap-1">
+                    <Calendar size={14} />
+                    <span>{education.period}</span>
+                  </div>
                 </div>
-                <div className="flex items-center gap-1">
-                  <MapPin size={14} />
-                  <span>{education.location}</span>
-                </div>
-                <div className="flex items-center gap-1">
-                  <Calendar size={14} />
-                  <span>{education.period}</span>
-                </div>
-              </div>
-            </CardHeader>
-          </Card>
+              </CardHeader>
+            </Card>
+          </ScrollReveal>
         </div>
       </div>
     </section>
