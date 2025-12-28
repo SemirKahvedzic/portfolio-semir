@@ -1,77 +1,73 @@
 import { Button } from "@/components/ui/button";
 import { Badge } from "@/components/ui/badge";
-import { ArrowDown, Github, Linkedin, Mail, MapPin } from "lucide-react";
-import HeroAnimatedBackground from "@/components/HeroAnimatedBackground";
-import { useState, useEffect } from "react";
-interface HeroProps {
-  christmasEnabled: boolean;
-}
-const Hero = ({
-  christmasEnabled
-}: HeroProps) => {
-  const [isScrolled, setIsScrolled] = useState(false);
-  useEffect(() => {
-    const handleScroll = () => {
-      setIsScrolled(window.scrollY > 50);
-    };
-    window.addEventListener('scroll', handleScroll, {
-      passive: true
-    });
-    return () => window.removeEventListener('scroll', handleScroll);
-  }, []);
+import { ArrowDown, Mail, Linkedin, MapPin } from "lucide-react";
+
+const Hero = () => {
   const scrollToSection = (sectionId: string) => {
     document.getElementById(sectionId)?.scrollIntoView({
       behavior: 'smooth'
     });
   };
-  return <section id="hero" className="min-h-screen flex items-center justify-center bg-gradient-hero relative overflow-hidden pb-16 sm:pb-20">
-      {/* Hero-specific animated background - sides only */}
-      <HeroAnimatedBackground />
+
+  return (
+    <section id="hero" className="min-h-screen flex items-center justify-center relative overflow-hidden bg-pattern">
+      {/* Subtle gradient overlay */}
+      <div className="absolute inset-0 bg-gradient-hero" />
       
-      {/* Cyber grid overlay */}
-      <div className="absolute inset-0 opacity-5">
-        <div className="absolute top-20 left-20 w-72 h-72 bg-primary/30 rounded-full blur-3xl animate-pulse"></div>
-        <div className="absolute bottom-20 right-20 w-96 h-96 bg-accent/30 rounded-full blur-3xl animate-pulse delay-1000"></div>
-        <div className="absolute top-1/2 left-1/2 -translate-x-1/2 -translate-y-1/2 w-[600px] h-[600px] bg-primary-glow/20 rounded-full blur-3xl animate-float-ultra-slow"></div>
-      </div>
+      {/* Decorative elements */}
+      <div className="absolute top-1/4 left-10 w-64 h-64 bg-primary/5 rounded-full blur-3xl" />
+      <div className="absolute bottom-1/4 right-10 w-80 h-80 bg-accent/5 rounded-full blur-3xl" />
       
-      <div className="container mx-auto px-6 z-10">
-        <div className="flex flex-col lg:flex-row items-center gap-12">
+      <div className="container mx-auto px-6 z-10 pt-20">
+        <div className="flex flex-col lg:flex-row items-center gap-12 lg:gap-16">
           {/* Profile Image */}
-          <div className={`flex-shrink-0 mt-16 sm:mt-8 lg:mt-0 transition-all duration-500 ${isScrolled ? 'opacity-30 scale-95' : 'opacity-100 scale-100'}`}>
+          <div className="flex-shrink-0 animate-fade-up">
             <div className="relative">
-              <div className="w-64 h-64 lg:w-80 lg:h-80 rounded-full overflow-hidden shadow-elegant border-4 border-border relative">
-                <img src="/profile-hero-optimized.webp" alt="Semir Kahvedzic - QA Engineer" className="w-full h-full object-cover" width="320" height="320" title="Semir Kahvedzic - Quality Assurance Engineer Profile Photo" loading="eager" fetchPriority="high" />
+              <div className="w-56 h-56 lg:w-72 lg:h-72 rounded-2xl overflow-hidden shadow-elegant border border-border/50">
+                <img 
+                  src="/profile-hero-optimized.webp" 
+                  alt="Semir Kahvedzic - QA Engineer" 
+                  className="w-full h-full object-cover"
+                  width="288"
+                  height="288"
+                  loading="eager"
+                  fetchPriority="high"
+                />
               </div>
+              {/* Decorative accent */}
+              <div className="absolute -bottom-3 -right-3 w-24 h-24 bg-gradient-primary rounded-2xl -z-10 opacity-50" />
             </div>
           </div>
 
           {/* Content */}
           <div className="flex-1 text-center lg:text-left">
-          {/* Badge hidden - uncomment to show availability status
-                      <Badge className="mb-4 bg-green-500/20 text-green-400 border border-green-400/30 animate-pulse shadow-[0_0_20px_rgba(34,197,94,0.3)] cursor-default hover:bg-green-500/20">
-                        ✨ Available for Opportunities
-                      </Badge>
-                      */}
+            <div className="animate-fade-up" style={{ animationDelay: '0.1s' }}>
+              <Badge variant="outline" className="mb-4 border-primary/30 text-primary bg-primary/5">
+                Available for Opportunities
+              </Badge>
+            </div>
             
-            <h1 className="text-4xl lg:text-6xl font-heading font-bold mb-6">
-              <span className="text-foreground drop-shadow-[0_0_10px_rgba(0,212,255,0.3)]">Semir Kahvedžić</span>
-              <span className="block text-xl lg:text-2xl text-muted-foreground mt-2 font-normal">
-                Software Quality Assurance Engineer
-              </span>
+            <h1 className="animate-fade-up text-4xl lg:text-5xl xl:text-6xl font-heading font-bold mb-4 text-foreground" style={{ animationDelay: '0.2s' }}>
+              Semir Kahvedžić
             </h1>
             
-            <p className="text-lg text-muted-foreground mb-8 max-w-2xl leading-relaxed">Specialized in penetration testing, security assessment, and test automation using Playwright, Python, and OWASP ZAP. 4+ years of experience ensuring software reliability for web, mobile, and 3D applications with expertise in Azure DevOps and comprehensive QA methodologies.</p>
+            <p className="animate-fade-up text-xl lg:text-2xl text-muted-foreground mb-6 font-medium" style={{ animationDelay: '0.3s' }}>
+              Software Quality Assurance Engineer
+            </p>
+            
+            <p className="animate-fade-up text-base text-muted-foreground mb-8 max-w-xl leading-relaxed" style={{ animationDelay: '0.4s' }}>
+              Specialized in penetration testing, security assessment, and test automation using Playwright, Python, and OWASP ZAP. 4+ years of experience ensuring software reliability for web, mobile, and 3D applications.
+            </p>
 
             {/* Contact Info */}
-            <div className="flex flex-wrap justify-center lg:justify-start gap-4 mb-8 text-sm text-muted-foreground">
-              <a href="mailto:semirfsk@gmail.com" className="flex items-center gap-2 hover:text-primary transition-smooth">
+            <div className="animate-fade-up flex flex-wrap justify-center lg:justify-start gap-4 mb-8 text-sm text-muted-foreground" style={{ animationDelay: '0.5s' }}>
+              <a href="mailto:semirfsk@gmail.com" className="flex items-center gap-2 hover:text-primary transition-colors">
                 <Mail size={16} />
                 <span>semirfsk@gmail.com</span>
               </a>
-              <a href="https://linkedin.com/in/semir-kahvedžić-469482238" target="_blank" rel="noopener noreferrer" className="flex items-center gap-2 hover:text-primary transition-smooth">
+              <a href="https://linkedin.com/in/semir-kahvedžić-469482238" target="_blank" rel="noopener noreferrer" className="flex items-center gap-2 hover:text-primary transition-colors">
                 <Linkedin size={16} />
-                <span>Semir Kahvedžić</span>
+                <span>LinkedIn</span>
               </a>
               <div className="flex items-center gap-2">
                 <MapPin size={16} />
@@ -80,25 +76,32 @@ const Hero = ({
             </div>
 
             {/* Action Buttons */}
-            <div className="flex flex-col sm:flex-row gap-4 justify-center lg:justify-start">
-              <Button variant="hero" size="lg" onClick={() => scrollToSection('contact')}>
+            <div className="animate-fade-up flex flex-col sm:flex-row gap-3 justify-center lg:justify-start" style={{ animationDelay: '0.6s' }}>
+              <Button size="lg" onClick={() => scrollToSection('contact')} className="font-medium">
                 Get In Touch
               </Button>
-              <Button variant="outline" size="lg" onClick={() => scrollToSection('experience')}>
+              <Button variant="outline" size="lg" onClick={() => scrollToSection('experience')} className="font-medium">
                 View Experience
               </Button>
             </div>
-
           </div>
         </div>
 
         {/* Scroll indicator */}
-        <div className="absolute bottom-8 left-1/2 -translate-x-1/2 animate-bounce hidden lg:block">
-          <Button variant="ghost" size="icon" onClick={() => scrollToSection('skills')} className="text-muted-foreground hover:text-primary" aria-label="Scroll to skills section">
+        <div className="absolute bottom-8 left-1/2 -translate-x-1/2 hidden lg:block animate-fade-in" style={{ animationDelay: '1s' }}>
+          <Button 
+            variant="ghost" 
+            size="icon" 
+            onClick={() => scrollToSection('skills')} 
+            className="text-muted-foreground hover:text-primary animate-bounce"
+            aria-label="Scroll to skills section"
+          >
             <ArrowDown size={24} />
           </Button>
         </div>
       </div>
-    </section>;
+    </section>
+  );
 };
+
 export default Hero;
