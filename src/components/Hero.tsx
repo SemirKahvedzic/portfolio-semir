@@ -1,6 +1,6 @@
 import { Button } from "@/components/ui/button";
 import { Badge } from "@/components/ui/badge";
-import { ArrowDown, Mail, Linkedin, MapPin, Sparkles, FileDown } from "lucide-react";
+import { ArrowDown, Mail, Linkedin, MapPin, Sparkles } from "lucide-react";
 import MemphisShapes from "@/components/MemphisShapes";
 
 const Hero = () => {
@@ -84,7 +84,7 @@ const Hero = () => {
             </div>
 
             {/* Action Buttons - Cartoon style */}
-            <div className="animate-fade-up flex flex-col sm:flex-row flex-wrap gap-2 sm:gap-3 justify-center lg:justify-start" style={{ animationDelay: '0.6s' }}>
+            <div className="animate-fade-up flex flex-col sm:flex-row gap-2 sm:gap-3 justify-center lg:justify-start" style={{ animationDelay: '0.6s' }}>
               <Button 
                 size="lg" 
                 onClick={() => scrollToSection('contact')} 
@@ -99,17 +99,6 @@ const Hero = () => {
                 className="font-heading font-bold w-full sm:w-auto text-sm sm:text-base h-11 sm:h-12 rounded-full border-2 border-foreground/20 bg-card shadow-cartoon hover:shadow-lg hover:-translate-y-1 transition-all"
               >
                 👀 View Experience
-              </Button>
-              <Button 
-                variant="outline" 
-                size="lg" 
-                asChild
-                className="font-heading font-bold w-full sm:w-auto text-sm sm:text-base h-11 sm:h-12 rounded-full border-2 border-foreground/20 bg-card shadow-cartoon hover:shadow-lg hover:-translate-y-1 transition-all"
-              >
-                <a href="/resume.pdf" download="Semir_Kahvedzic_Resume.pdf">
-                  <FileDown size={18} className="mr-1" />
-                  📄 Resume
-                </a>
               </Button>
             </div>
           </div>
