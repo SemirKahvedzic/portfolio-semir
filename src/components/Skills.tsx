@@ -77,13 +77,13 @@ const Skills = () => {
 
         <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-4 sm:gap-6 mb-10 sm:mb-12">
           {skillCategories.map((category, index) => (
-            <ScrollReveal key={index} delay={index * 80}>
-              <div className="relative group">
+          <ScrollReveal key={index} delay={index * 80}>
+              <div className="relative">
                 {/* Offset shadow */}
-                <div className={`absolute inset-0 ${category.color} rounded-2xl translate-x-2 translate-y-2 transition-transform group-hover:translate-x-3 group-hover:translate-y-3`} />
+                <div className={`absolute inset-0 ${category.color} rounded-2xl translate-x-2 translate-y-2`} />
                 
                 {/* Card */}
-                <div className="relative bg-card border-2 border-foreground/15 rounded-2xl p-4 sm:p-5 h-full transition-transform group-hover:-translate-x-0.5 group-hover:-translate-y-0.5">
+                <div className="relative bg-card border-2 border-foreground/15 rounded-2xl p-4 sm:p-5 h-full">
                   <div className="flex items-center gap-2 sm:gap-3 mb-3 sm:mb-4">
                     <div className={`p-2 sm:p-2.5 ${category.bgColor} rounded-xl text-foreground`}>
                       {category.icon}
@@ -110,12 +110,12 @@ const Skills = () => {
 
         {/* Languages Section */}
         <ScrollReveal delay={500}>
-          <div className="relative max-w-2xl mx-auto group">
+          <div className="relative max-w-2xl mx-auto">
             {/* Offset shadow */}
-            <div className="absolute inset-0 bg-accent rounded-2xl translate-x-2 translate-y-2 transition-transform group-hover:translate-x-3 group-hover:translate-y-3" />
+            <div className="absolute inset-0 bg-accent rounded-2xl translate-x-2 translate-y-2" />
             
             {/* Card */}
-            <div className="relative bg-card border-2 border-foreground/15 rounded-2xl p-5 sm:p-6 transition-transform group-hover:-translate-x-0.5 group-hover:-translate-y-0.5">
+            <div className="relative bg-card border-2 border-foreground/15 rounded-2xl p-5 sm:p-6">
               <div className="flex items-center gap-2 sm:gap-3 justify-center mb-4">
                 <Globe className="w-5 h-5 text-accent" />
                 <h3 className="font-heading font-bold text-foreground text-base sm:text-lg">
