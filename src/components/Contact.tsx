@@ -48,12 +48,12 @@ const Contact = () => {
           <div className="grid grid-cols-1 md:grid-cols-2 gap-4 sm:gap-6">
             {/* Contact Information */}
             <ScrollReveal delay={100} direction="up">
-              <div className="relative h-full">
+              <div className="relative group h-full">
                 {/* Offset shadow */}
-                <div className="absolute inset-0 bg-primary rounded-2xl translate-x-2 translate-y-2" />
+                <div className="absolute inset-0 bg-primary rounded-2xl translate-x-2 translate-y-2 transition-transform group-hover:translate-x-3 group-hover:translate-y-3" />
                 
                 {/* Card */}
-                <div className="relative bg-card border-2 border-foreground/15 rounded-2xl p-5 sm:p-6 h-full">
+                <div className="relative bg-card border-2 border-foreground/15 rounded-2xl p-5 sm:p-6 h-full transition-transform group-hover:-translate-x-0.5 group-hover:-translate-y-0.5">
                   <h3 className="font-heading font-bold text-foreground text-base sm:text-lg mb-4 flex items-center gap-2">
                     <span className="text-xl">📋</span> Contact Info
                   </h3>
@@ -87,12 +87,12 @@ const Contact = () => {
 
             {/* Quick Actions */}
             <ScrollReveal delay={200} direction="up">
-              <div className="relative h-full">
+              <div className="relative group h-full">
                 {/* Offset shadow */}
-                <div className="absolute inset-0 bg-accent rounded-2xl translate-x-2 translate-y-2" />
+                <div className="absolute inset-0 bg-accent rounded-2xl translate-x-2 translate-y-2 transition-transform group-hover:translate-x-3 group-hover:translate-y-3" />
                 
                 {/* Card */}
-                <div className="relative bg-card border-2 border-foreground/15 rounded-2xl p-5 sm:p-6 h-full">
+                <div className="relative bg-card border-2 border-foreground/15 rounded-2xl p-5 sm:p-6 h-full transition-transform group-hover:-translate-x-0.5 group-hover:-translate-y-0.5">
                   <h3 className="font-heading font-bold text-foreground text-base sm:text-lg mb-4 flex items-center gap-2">
                     <span className="text-xl">🚀</span> Quick Actions
                   </h3>
