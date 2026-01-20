@@ -45,7 +45,7 @@ const Hero = () => {
           {/* Content */}
           <div className="flex-1 text-center lg:text-left">
             <div className="animate-fade-up" style={{ animationDelay: '0.1s' }}>
-              <Badge className="mb-3 sm:mb-4 bg-accent text-accent-foreground border-2 border-foreground/20 text-xs sm:text-sm font-bold px-4 py-1.5 rounded-full shadow-cartoon hover-wiggle">
+              <Badge className="mb-3 sm:mb-4 bg-accent text-accent-foreground border-2 border-foreground/20 text-xs sm:text-sm font-bold px-4 py-1.5 rounded-full shadow-cartoon">
                 <Sparkles className="w-3 h-3 mr-1" />
                 Available for Opportunities
               </Badge>
