@@ -35,7 +35,7 @@ const ChatToggle = () => {
   ];
 
   return (
-    <div className="fixed bottom-6 right-6 z-50 flex flex-col items-end gap-3">
+    <div className="fixed bottom-4 right-4 z-50 flex flex-col items-end gap-3">
       {/* Contact Options */}
       <div
         className={`flex flex-col gap-2 transition-all duration-300 ${
@@ -50,7 +50,7 @@ const ChatToggle = () => {
             href={option.href}
             target={option.name === "Email" ? "_self" : "_blank"}
             rel="noopener noreferrer"
-            className={`flex items-center gap-3 px-4 py-3 rounded-full text-white font-heading font-semibold shadow-cartoon border-2 border-foreground/10 transition-all hover:-translate-y-1 hover:shadow-lg ${option.color}`}
+            className={`flex items-center gap-3 px-4 py-2.5 rounded-full text-white font-heading font-semibold shadow-cartoon border-2 border-foreground/10 transition-all hover:-translate-y-1 hover:shadow-lg ${option.color}`}
             style={{
               animationDelay: `${index * 50}ms`,
             }}
@@ -61,21 +61,24 @@ const ChatToggle = () => {
         ))}
       </div>
 
-      {/* Main Toggle Button */}
+      {/* Main Toggle Button - 48x48 to match cookie icon */}
       <Button
         onClick={() => setIsOpen(!isOpen)}
         size="icon"
-        className={`h-14 w-14 rounded-full shadow-cartoon border-2 border-foreground/10 transition-all hover:shadow-lg hover:-translate-y-1 ${
+        className={`h-12 w-12 rounded-full border-2 border-foreground/10 transition-all hover:scale-105 ${
           isOpen
             ? "bg-muted text-foreground hover:bg-muted/80"
             : "bg-primary text-primary-foreground hover:bg-primary/90"
         }`}
+        style={{
+          boxShadow: "4px 4px 0px hsl(var(--foreground) / 0.2)",
+        }}
         aria-label={isOpen ? "Close chat options" : "Open chat options"}
       >
         {isOpen ? (
-          <X size={24} className="transition-transform" />
+          <X size={20} className="transition-transform" />
         ) : (
-          <MessageCircle size={24} className="transition-transform" />
+          <MessageCircle size={20} className="transition-transform" />
         )}
       </Button>
     </div>
