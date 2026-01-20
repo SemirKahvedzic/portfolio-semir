@@ -15,24 +15,31 @@ const Navigation = () => {
         requestAnimationFrame(() => {
           setIsScrolled(window.scrollY > 50);
           
-          const sections = ['hero', 'skills', 'experience', 'certifications', 'contact'];
-          const scrollPosition = window.scrollY + window.innerHeight / 2;
+          // Main sections only - certifications is a sub-section of experience
+          const sections = ['hero', 'skills', 'experience', 'contact'];
+          const scrollPosition = window.scrollY + 150; // Use a smaller offset for better detection
           const isNearBottom = window.scrollY + window.innerHeight >= document.documentElement.scrollHeight - 50;
           
           if (isNearBottom) {
             setActiveSection('contact');
           } else {
-            for (let i = sections.length - 1; i >= 0; i--) {
-              const sectionId = sections[i];
+            // Check sections from top to bottom, find the last one that's above scroll position
+            let currentSection = 'hero';
+            for (const sectionId of sections) {
               const section = document.getElementById(sectionId);
               if (section) {
                 const { offsetTop } = section;
                 if (scrollPosition >= offsetTop) {
-                  setActiveSection(sectionId);
-                  break;
+                  currentSection = sectionId;
                 }
               }
             }
+            // Check if we're in the certifications sub-section
+            const certSection = document.getElementById('certifications');
+            if (certSection && scrollPosition >= certSection.offsetTop) {
+              currentSection = 'certifications';
+            }
+            setActiveSection(currentSection);
           }
           
           ticking = false;
