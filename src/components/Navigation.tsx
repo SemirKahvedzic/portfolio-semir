@@ -1,6 +1,7 @@
 import { useState, useEffect } from "react";
 import { Button } from "@/components/ui/button";
 import { Menu, X, Sparkles } from "lucide-react";
+import ThemeToggle from "@/components/ThemeToggle";
 
 const Navigation = () => {
   const [isScrolled, setIsScrolled] = useState(false);
@@ -111,8 +112,9 @@ const Navigation = () => {
               ))}
             </div>
 
-            {/* CTA Button - Desktop */}
-            <div className="hidden lg:block">
+            {/* CTA Button & Theme Toggle - Desktop */}
+            <div className="hidden lg:flex items-center gap-2">
+              <ThemeToggle />
               <a 
                 href="https://cal.com/semir-kahvedzic-kmfakz" 
                 target="_blank" 
@@ -125,16 +127,19 @@ const Navigation = () => {
               </a>
             </div>
 
-            {/* Mobile/Tablet Menu Button */}
-            <Button
-              variant="ghost"
-              size="icon"
-              onClick={() => setIsMobileMenuOpen(!isMobileMenuOpen)}
-              className="lg:hidden text-foreground h-11 w-11 rounded-xl border-2 border-foreground/10 bg-card"
-              aria-label={isMobileMenuOpen ? "Close menu" : "Open menu"}
-            >
-              {isMobileMenuOpen ? <X size={24} /> : <Menu size={24} />}
-            </Button>
+            {/* Mobile/Tablet Controls */}
+            <div className="flex items-center gap-2 lg:hidden">
+              <ThemeToggle />
+              <Button
+                variant="ghost"
+                size="icon"
+                onClick={() => setIsMobileMenuOpen(!isMobileMenuOpen)}
+                className="text-foreground h-11 w-11 rounded-xl border-2 border-foreground/10 bg-card"
+                aria-label={isMobileMenuOpen ? "Close menu" : "Open menu"}
+              >
+                {isMobileMenuOpen ? <X size={24} /> : <Menu size={24} />}
+              </Button>
+            </div>
           </div>
         </div>
       </nav>
