@@ -15,30 +15,29 @@ const Navigation = () => {
         requestAnimationFrame(() => {
           setIsScrolled(window.scrollY > 50);
           
-          // Main sections only - certifications is a sub-section of experience
-          const sections = ['hero', 'skills', 'experience', 'contact'];
-          const scrollPosition = window.scrollY + 150; // Use a smaller offset for better detection
+          // All sections in order from top to bottom
+          const sections = ['hero', 'skills', 'experience', 'certifications', 'contact'];
+          const scrollPosition = window.scrollY + 100;
           const isNearBottom = window.scrollY + window.innerHeight >= document.documentElement.scrollHeight - 50;
           
           if (isNearBottom) {
             setActiveSection('contact');
           } else {
-            // Check sections from top to bottom, find the last one that's above scroll position
             let currentSection = 'hero';
+            
             for (const sectionId of sections) {
               const section = document.getElementById(sectionId);
               if (section) {
-                const { offsetTop } = section;
+                // Get the actual position relative to document
+                const rect = section.getBoundingClientRect();
+                const offsetTop = rect.top + window.scrollY;
+                
                 if (scrollPosition >= offsetTop) {
                   currentSection = sectionId;
                 }
               }
             }
-            // Check if we're in the certifications sub-section
-            const certSection = document.getElementById('certifications');
-            if (certSection && scrollPosition >= certSection.offsetTop) {
-              currentSection = 'certifications';
-            }
+            
             setActiveSection(currentSection);
           }
           
