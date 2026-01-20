@@ -1,17 +1,25 @@
+import { Heart } from "lucide-react";
+
 const Footer = () => {
   return (
-    <footer className="bg-card border-t border-border py-6 sm:py-8">
-      <div className="container mx-auto px-4 sm:px-6">
+    <footer className="bg-card border-t-2 border-foreground/10 py-6 sm:py-8 relative overflow-hidden">
+      {/* Fun decorative shapes */}
+      <div className="absolute top-2 left-8 w-4 h-4 bg-primary/20 rounded-full" />
+      <div className="absolute bottom-3 right-12 w-3 h-3 bg-accent/30 rotate-45" />
+      <div className="absolute top-4 right-24 w-2 h-2 bg-secondary/25 rounded-full" />
+      
+      <div className="container mx-auto px-4 sm:px-6 relative z-10">
         <div className="text-center">
-          <p className="text-xs sm:text-sm text-muted-foreground">
-            © {new Date().getFullYear()}{' '}
+          <p className="text-xs sm:text-sm text-muted-foreground flex items-center justify-center gap-1.5 font-medium">
+            Made with <Heart className="w-3.5 h-3.5 text-secondary fill-secondary animate-pulse" /> by{' '}
             <a 
               href="https://portfoliosemir.com/" 
-              className="hover:text-primary transition-colors font-medium"
+              className="text-foreground hover:text-primary transition-colors font-bold"
             >
               Semir Kahvedžić
             </a>
-            . All rights reserved.
+            <span className="mx-1">•</span>
+            © {new Date().getFullYear()}
           </p>
         </div>
       </div>

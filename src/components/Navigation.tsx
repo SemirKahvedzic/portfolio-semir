@@ -1,6 +1,6 @@
 import { useState, useEffect } from "react";
 import { Button } from "@/components/ui/button";
-import { Menu, X } from "lucide-react";
+import { Menu, X, Sparkles } from "lucide-react";
 
 const Navigation = () => {
   const [isScrolled, setIsScrolled] = useState(false);
@@ -62,45 +62,45 @@ const Navigation = () => {
   };
 
   const navItems = [
-    { label: "Home", id: "hero" },
-    { label: "Skills", id: "skills" },
-    { label: "Experience", id: "experience" },
-    { label: "Certifications", id: "certifications" },
-    { label: "Contact", id: "contact" }
+    { label: "🏠 Home", id: "hero" },
+    { label: "⚡ Skills", id: "skills" },
+    { label: "💼 Experience", id: "experience" },
+    { label: "🏆 Certs", id: "certifications" },
+    { label: "📬 Contact", id: "contact" }
   ];
 
   return (
     <nav className={`fixed top-0 left-0 right-0 z-50 transition-all duration-300 ${
       isScrolled || isMobileMenuOpen
-        ? 'bg-background/95 backdrop-blur-md border-b border-border shadow-sm' 
+        ? 'bg-card/95 backdrop-blur-md border-b-2 border-foreground/10 shadow-md' 
         : 'bg-transparent'
     }`}>
       <div className="container mx-auto px-4 sm:px-6">
         <div className="flex items-center justify-between h-14 sm:h-16">
-          {/* Logo / Name */}
+          {/* Logo / Name - Fun style */}
           <button 
             onClick={() => scrollToSection('hero')}
-            className="font-heading font-semibold text-lg text-foreground hover:text-primary transition-colors"
+            className="font-heading font-bold text-xl text-foreground hover:text-primary transition-colors flex items-center gap-2"
           >
-            SK
+            <span className="bg-primary text-primary-foreground w-8 h-8 rounded-lg flex items-center justify-center shadow-cartoon text-sm">
+              SK
+            </span>
           </button>
 
-          {/* Desktop Navigation */}
-          <div className="hidden md:flex items-center gap-1">
+          {/* Desktop Navigation - Pill style */}
+          <div className="hidden md:flex items-center gap-1 bg-card/80 backdrop-blur-sm rounded-full p-1.5 border-2 border-foreground/10 shadow-sm">
             {navItems.map((item) => (
-              <Button
+              <button
                 key={item.id}
-                variant="ghost"
-                size="sm"
                 onClick={() => scrollToSection(item.id)}
-                className={`text-sm font-medium transition-colors ${
+                className={`px-4 py-2 rounded-full text-sm font-heading font-semibold transition-all ${
                   activeSection === item.id 
-                    ? 'text-primary bg-primary/10' 
-                    : 'text-muted-foreground hover:text-foreground hover:bg-muted/50'
+                    ? 'bg-primary text-primary-foreground shadow-sm' 
+                    : 'text-foreground hover:bg-muted'
                 }`}
               >
                 {item.label}
-              </Button>
+              </button>
             ))}
           </div>
 
@@ -111,7 +111,8 @@ const Navigation = () => {
               target="_blank" 
               rel="noopener noreferrer"
             >
-              <Button size="sm" className="font-medium">
+              <Button className="font-heading font-bold rounded-full border-2 border-foreground/20 shadow-cartoon hover:shadow-lg hover:-translate-y-0.5 transition-all">
+                <Sparkles className="w-4 h-4" />
                 Book a Call
               </Button>
             </a>
@@ -122,39 +123,39 @@ const Navigation = () => {
             variant="ghost"
             size="icon"
             onClick={() => setIsMobileMenuOpen(!isMobileMenuOpen)}
-            className="md:hidden text-foreground h-10 w-10"
+            className="md:hidden text-foreground h-10 w-10 rounded-xl border-2 border-foreground/10 bg-card"
             aria-label={isMobileMenuOpen ? "Close menu" : "Open menu"}
           >
             {isMobileMenuOpen ? <X size={22} /> : <Menu size={22} />}
           </Button>
         </div>
 
-        {/* Mobile Navigation */}
+        {/* Mobile Navigation - Fun dropdown */}
         {isMobileMenuOpen && (
-          <div className="md:hidden bg-background/95 backdrop-blur-md border-t border-border py-3 -mx-4 px-4 sm:-mx-6 sm:px-6">
+          <div className="md:hidden bg-card/95 backdrop-blur-md border-2 border-foreground/10 rounded-2xl my-2 p-3 shadow-lg animate-fade-up">
             <div className="flex flex-col gap-1">
               {navItems.map((item) => (
-                <Button
+                <button
                   key={item.id}
-                  variant="ghost"
                   onClick={() => scrollToSection(item.id)}
-                  className={`w-full justify-start text-left h-11 ${
+                  className={`w-full text-left px-4 py-3 rounded-xl font-heading font-semibold transition-all ${
                     activeSection === item.id 
-                      ? 'text-primary bg-primary/10' 
-                      : 'text-muted-foreground hover:text-foreground'
+                      ? 'bg-primary text-primary-foreground' 
+                      : 'text-foreground hover:bg-muted'
                   }`}
                 >
                   {item.label}
-                </Button>
+                </button>
               ))}
-              <div className="pt-3 border-t border-border mt-2">
+              <div className="pt-2 border-t-2 border-foreground/10 mt-2">
                 <a 
                   href="https://cal.com/semir-kahvedzic-kmfakz" 
                   target="_blank" 
                   rel="noopener noreferrer"
                   className="block"
                 >
-                  <Button className="w-full h-11" onClick={() => setIsMobileMenuOpen(false)}>
+                  <Button className="w-full font-heading font-bold rounded-xl" onClick={() => setIsMobileMenuOpen(false)}>
+                    <Sparkles className="w-4 h-4" />
                     Book a Call
                   </Button>
                 </a>
