@@ -131,35 +131,35 @@ const Experience = () => {
   };
 
   return (
-    <section id="experience" className="py-16 sm:py-20 lg:py-28 bg-muted/50 relative overflow-hidden">
+    <section id="experience" className="py-12 sm:py-16 md:py-20 lg:py-28 bg-muted/50 relative overflow-hidden">
       {/* Background pattern */}
       <div className="absolute inset-0 bg-pattern opacity-30" />
       
       <div className="container mx-auto px-4 sm:px-6 relative z-10">
         <ScrollReveal>
-          <div className="text-center mb-10 sm:mb-12">
-            <h2 className="text-2xl sm:text-3xl lg:text-4xl font-heading font-bold mb-3 sm:mb-4 text-foreground">
+          <div className="text-center mb-8 sm:mb-10 md:mb-12">
+            <h2 className="text-xl sm:text-2xl md:text-3xl lg:text-4xl font-heading font-bold mb-2 sm:mb-4 text-foreground">
               💼 My Journey
             </h2>
-            <p className="text-sm sm:text-base text-muted-foreground max-w-2xl mx-auto px-2">
+            <p className="text-xs sm:text-sm md:text-base text-muted-foreground max-w-2xl mx-auto px-2">
               4+ years of breaking software and making it better!
             </p>
           </div>
         </ScrollReveal>
 
         {/* Experience Cards */}
-        <div className="max-w-3xl mx-auto space-y-4 sm:space-y-6">
+        <div className="max-w-3xl mx-auto space-y-3 sm:space-y-4 md:space-y-6">
           {experiences.map((exp, index) => (
             <ScrollReveal key={index} delay={index * 100}>
               <div className="relative group">
                 {/* Offset shadow */}
-                <div className={`absolute inset-0 ${exp.color} rounded-2xl translate-x-2 translate-y-2 transition-transform group-hover:translate-x-3 group-hover:translate-y-3`} />
+                <div className={`absolute inset-0 ${exp.color} rounded-xl sm:rounded-2xl translate-x-1.5 translate-y-1.5 sm:translate-x-2 sm:translate-y-2 transition-transform group-hover:translate-x-2 group-hover:translate-y-2 sm:group-hover:translate-x-3 sm:group-hover:translate-y-3`} />
                 
                 {/* Card */}
-                <div className="relative bg-card border-2 border-foreground/15 rounded-2xl p-4 sm:p-5 transition-transform group-hover:-translate-x-0.5 group-hover:-translate-y-0.5">
-                  <div className="flex items-start gap-3 sm:gap-4 mb-3">
+                <div className="relative bg-card border-2 border-foreground/15 rounded-xl sm:rounded-2xl p-3 sm:p-4 md:p-5 transition-transform group-hover:-translate-x-0.5 group-hover:-translate-y-0.5">
+                  <div className="flex items-start gap-2.5 sm:gap-3 md:gap-4 mb-2 sm:mb-3">
                     <div className="flex-shrink-0">
-                      <div className="w-12 h-12 sm:w-14 sm:h-14 rounded-xl overflow-hidden border-2 border-foreground/10 bg-background p-1.5">
+                      <div className="w-10 h-10 sm:w-12 sm:h-12 md:w-14 md:h-14 rounded-lg sm:rounded-xl overflow-hidden border-2 border-foreground/10 bg-background p-1 sm:p-1.5">
                         <img 
                           src={exp.logo} 
                           alt={`${exp.company} logo`} 
@@ -171,45 +171,45 @@ const Experience = () => {
                       </div>
                     </div>
                     <div className="flex-1 min-w-0">
-                      <div className="flex items-start sm:items-center gap-2 flex-wrap mb-1">
-                        <h3 className="font-heading font-bold text-foreground text-base sm:text-lg leading-tight">
+                      <div className="flex items-start sm:items-center gap-1.5 sm:gap-2 flex-wrap mb-0.5 sm:mb-1">
+                        <h3 className="font-heading font-bold text-foreground text-sm sm:text-base md:text-lg leading-tight">
                           {exp.title}
                         </h3>
                         {exp.current && (
-                          <Badge className="bg-success text-success-foreground border-0 text-xs font-bold rounded-full px-3">
+                          <Badge className="bg-success text-success-foreground border-0 text-[10px] sm:text-xs font-bold rounded-full px-2 sm:px-3">
                             🟢 Current
                           </Badge>
                         )}
                       </div>
-                      <div className="flex flex-wrap items-center gap-x-2 sm:gap-x-3 gap-y-0.5 text-xs sm:text-sm text-muted-foreground">
-                        <div className="flex items-center gap-1">
-                          <Building size={12} />
+                      <div className="flex flex-wrap items-center gap-x-1.5 sm:gap-x-2 md:gap-x-3 gap-y-0.5 text-[10px] sm:text-xs md:text-sm text-muted-foreground">
+                        <div className="flex items-center gap-0.5 sm:gap-1">
+                          <Building size={10} className="sm:w-3 sm:h-3" />
                           <span className="font-semibold">{exp.company}</span>
                         </div>
-                        <div className="flex items-center gap-1">
-                          <MapPin size={12} />
+                        <div className="flex items-center gap-0.5 sm:gap-1">
+                          <MapPin size={10} className="sm:w-3 sm:h-3" />
                           <span>{exp.location}</span>
                         </div>
                       </div>
-                      <div className="flex flex-wrap items-center gap-1.5 sm:gap-2 mt-1 text-xs text-muted-foreground">
-                        <div className="flex items-center gap-1">
-                          <Calendar size={11} />
+                      <div className="flex flex-wrap items-center gap-1 sm:gap-1.5 md:gap-2 mt-0.5 sm:mt-1 text-[10px] sm:text-xs text-muted-foreground">
+                        <div className="flex items-center gap-0.5 sm:gap-1">
+                          <Calendar size={9} className="sm:w-3 sm:h-3" />
                           <span>{exp.period}</span>
                         </div>
-                        <Badge className="bg-muted text-foreground border-0 text-[10px] sm:text-xs font-medium rounded-full px-2">
+                        <Badge className="bg-muted text-foreground border-0 text-[9px] sm:text-[10px] md:text-xs font-medium rounded-full px-1.5 sm:px-2">
                           {exp.employmentType}
                         </Badge>
                       </div>
                     </div>
                   </div>
-                  <p className="text-xs sm:text-sm text-muted-foreground mb-3 leading-relaxed">
+                  <p className="text-[10px] sm:text-xs md:text-sm text-muted-foreground mb-2 sm:mb-3 leading-relaxed">
                     {exp.description}
                   </p>
-                  <div className="flex flex-wrap gap-1.5">
+                  <div className="flex flex-wrap gap-1 sm:gap-1.5">
                     {exp.technologies.map((tech, techIndex) => (
                       <Badge 
                         key={techIndex} 
-                        className={`${exp.color}/20 text-foreground border-0 text-[10px] sm:text-xs font-medium rounded-full px-2.5`}
+                        className={`${exp.color}/20 text-foreground border-0 text-[9px] sm:text-[10px] md:text-xs font-medium rounded-full px-2 sm:px-2.5`}
                       >
                         {tech}
                       </Badge>
@@ -222,50 +222,50 @@ const Experience = () => {
         </div>
 
         {/* Certificates Section */}
-        <div id="certifications" className="mt-16 sm:mt-20">
+        <div id="certifications" className="mt-12 sm:mt-16 md:mt-20">
           <ScrollReveal>
-            <h3 className="text-xl sm:text-2xl font-heading font-bold mb-6 sm:mb-8 text-center text-foreground">
+            <h3 className="text-lg sm:text-xl md:text-2xl font-heading font-bold mb-4 sm:mb-6 md:mb-8 text-center text-foreground">
               🏆 Certifications & Training
             </h3>
           </ScrollReveal>
-          <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-4 sm:gap-5">
+          <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-3 sm:gap-4 md:gap-5">
             {certificates.map((cert, index) => (
               <ScrollReveal key={index} delay={index * 80}>
                 <div className="relative group h-full">
                   {/* Offset shadow */}
-                  <div className={`absolute inset-0 ${cert.color} rounded-2xl translate-x-2 translate-y-2 transition-transform group-hover:translate-x-3 group-hover:translate-y-3`} />
+                  <div className={`absolute inset-0 ${cert.color} rounded-xl sm:rounded-2xl translate-x-1.5 translate-y-1.5 sm:translate-x-2 sm:translate-y-2 transition-transform group-hover:translate-x-2 group-hover:translate-y-2 sm:group-hover:translate-x-3 sm:group-hover:translate-y-3`} />
                   
                   {/* Card */}
-                  <div className="relative bg-card border-2 border-foreground/15 rounded-2xl p-4 sm:p-5 h-full flex flex-col transition-transform group-hover:-translate-x-0.5 group-hover:-translate-y-0.5">
-                    <div className="flex items-start justify-between mb-2">
-                      <span className="text-2xl">{cert.emoji}</span>
+                  <div className="relative bg-card border-2 border-foreground/15 rounded-xl sm:rounded-2xl p-3 sm:p-4 md:p-5 h-full flex flex-col transition-transform group-hover:-translate-x-0.5 group-hover:-translate-y-0.5">
+                    <div className="flex items-start justify-between mb-1.5 sm:mb-2">
+                      <span className="text-xl sm:text-2xl">{cert.emoji}</span>
                       <Button 
                         variant="ghost" 
                         size="icon" 
-                        className="h-8 w-8 rounded-full text-muted-foreground hover:text-primary hover:bg-primary/10" 
+                        className="h-7 w-7 sm:h-8 sm:w-8 rounded-full text-muted-foreground hover:text-primary hover:bg-primary/10" 
                         asChild
                       >
                         <a href={cert.file} target="_blank" rel="noopener noreferrer" aria-label={`View ${cert.title} certificate`}>
-                          <ExternalLink size={16} />
+                          <ExternalLink size={14} className="sm:w-4 sm:h-4" />
                         </a>
                       </Button>
                     </div>
-                    <h4 className="font-heading font-bold text-foreground text-sm sm:text-base mb-1 leading-tight">
+                    <h4 className="font-heading font-bold text-foreground text-xs sm:text-sm md:text-base mb-0.5 sm:mb-1 leading-tight">
                       {cert.title}
                     </h4>
-                    <div className="flex items-center gap-2 text-[10px] sm:text-xs text-muted-foreground mb-2">
+                    <div className="flex items-center gap-1.5 sm:gap-2 text-[9px] sm:text-[10px] md:text-xs text-muted-foreground mb-1.5 sm:mb-2">
                       <span className="font-semibold">{cert.issuer}</span>
                       <span>•</span>
                       <span>{cert.date}</span>
                     </div>
-                    <p className="text-xs text-muted-foreground mb-3 flex-1">
+                    <p className="text-[10px] sm:text-xs text-muted-foreground mb-2 sm:mb-3 flex-1">
                       {cert.description}
                     </p>
                     <div className="flex flex-wrap gap-1">
                       {cert.skills.map((skill, skillIndex) => (
                         <Badge 
                           key={skillIndex} 
-                          className="bg-muted text-foreground border-0 text-[10px] font-medium rounded-full px-2"
+                          className="bg-muted text-foreground border-0 text-[9px] sm:text-[10px] font-medium rounded-full px-1.5 sm:px-2"
                         >
                           {skill}
                         </Badge>
@@ -279,29 +279,29 @@ const Experience = () => {
         </div>
 
         {/* Education Section */}
-        <div className="mt-12 sm:mt-16">
+        <div className="mt-10 sm:mt-12 md:mt-16">
           <ScrollReveal>
-            <h3 className="text-xl sm:text-2xl font-heading font-bold mb-4 sm:mb-6 text-center text-foreground">
+            <h3 className="text-lg sm:text-xl md:text-2xl font-heading font-bold mb-3 sm:mb-4 md:mb-6 text-center text-foreground">
               🎓 Education
             </h3>
             <div className="relative max-w-md mx-auto group">
               {/* Offset shadow */}
-              <div className="absolute inset-0 bg-secondary rounded-2xl translate-x-2 translate-y-2 transition-transform group-hover:translate-x-3 group-hover:translate-y-3" />
+              <div className="absolute inset-0 bg-secondary rounded-xl sm:rounded-2xl translate-x-1.5 translate-y-1.5 sm:translate-x-2 sm:translate-y-2 transition-transform group-hover:translate-x-2 group-hover:translate-y-2 sm:group-hover:translate-x-3 sm:group-hover:translate-y-3" />
               
               {/* Card */}
-              <div className="relative bg-card border-2 border-foreground/15 rounded-2xl p-5 sm:p-6 transition-transform group-hover:-translate-x-0.5 group-hover:-translate-y-0.5">
-                <h4 className="font-heading font-bold text-foreground text-base sm:text-lg mb-2">{education.title}</h4>
-                <div className="flex flex-wrap items-center gap-2 sm:gap-3 text-xs sm:text-sm text-muted-foreground">
-                  <div className="flex items-center gap-1">
-                    <Building size={14} />
+              <div className="relative bg-card border-2 border-foreground/15 rounded-xl sm:rounded-2xl p-4 sm:p-5 md:p-6 transition-transform group-hover:-translate-x-0.5 group-hover:-translate-y-0.5">
+                <h4 className="font-heading font-bold text-foreground text-sm sm:text-base md:text-lg mb-1.5 sm:mb-2">{education.title}</h4>
+                <div className="flex flex-wrap items-center gap-1.5 sm:gap-2 md:gap-3 text-[10px] sm:text-xs md:text-sm text-muted-foreground">
+                  <div className="flex items-center gap-0.5 sm:gap-1">
+                    <Building size={12} className="sm:w-3.5 sm:h-3.5" />
                     <span className="font-semibold">{education.institution}</span>
                   </div>
-                  <div className="flex items-center gap-1">
-                    <MapPin size={14} />
+                  <div className="flex items-center gap-0.5 sm:gap-1">
+                    <MapPin size={12} className="sm:w-3.5 sm:h-3.5" />
                     <span>{education.location}</span>
                   </div>
-                  <div className="flex items-center gap-1">
-                    <Calendar size={14} />
+                  <div className="flex items-center gap-0.5 sm:gap-1">
+                    <Calendar size={12} className="sm:w-3.5 sm:h-3.5" />
                     <span>{education.period}</span>
                   </div>
                 </div>

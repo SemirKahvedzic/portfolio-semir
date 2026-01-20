@@ -76,101 +76,117 @@ const Navigation = () => {
   ];
 
   return (
-    <nav className={`fixed top-0 left-0 right-0 z-50 transition-all duration-300 ${
-      isScrolled || isMobileMenuOpen
-        ? 'bg-card/95 backdrop-blur-md border-b-2 border-foreground/10 shadow-md' 
-        : 'bg-transparent'
-    }`}>
-      <div className="container mx-auto px-4 sm:px-6">
-        <div className="flex items-center justify-between h-14 sm:h-16">
-          {/* Logo / Name - Fun style */}
-          <button 
-            onClick={() => scrollToSection('hero')}
-            className="font-heading font-bold text-xl text-foreground hover:text-primary transition-colors flex items-center gap-2"
-          >
-            <span className="bg-primary text-primary-foreground w-8 h-8 rounded-lg flex items-center justify-center shadow-cartoon text-sm">
-              SK
-            </span>
-          </button>
-
-          {/* Desktop Navigation - Pill style */}
-          <div className="hidden md:flex items-center gap-1 bg-card/80 backdrop-blur-sm rounded-full p-1.5 border-2 border-foreground/10 shadow-sm">
-            {navItems.map((item) => (
-              <button
-                key={item.id}
-                onClick={() => scrollToSection(item.id)}
-                className={`px-4 py-2 rounded-full text-sm font-heading font-semibold transition-all ${
-                  activeSection === item.id 
-                    ? 'bg-primary text-primary-foreground shadow-sm' 
-                    : 'text-foreground hover:bg-muted'
-                }`}
-              >
-                {item.label}
-              </button>
-            ))}
-          </div>
-
-          {/* CTA Button - Desktop */}
-          <div className="hidden md:block">
-            <a 
-              href="https://cal.com/semir-kahvedzic-kmfakz" 
-              target="_blank" 
-              rel="noopener noreferrer"
+    <>
+      <nav className={`fixed top-0 left-0 right-0 z-50 transition-all duration-300 ${
+        isScrolled || isMobileMenuOpen
+          ? 'bg-card/95 backdrop-blur-md border-b-2 border-foreground/10 shadow-md' 
+          : 'bg-transparent'
+      }`}>
+        <div className="container mx-auto px-4 sm:px-6">
+          <div className="flex items-center justify-between h-14 sm:h-16">
+            {/* Logo / Name - Fun style */}
+            <button 
+              onClick={() => scrollToSection('hero')}
+              className="font-heading font-bold text-xl text-foreground hover:text-primary transition-colors flex items-center gap-2"
             >
-              <Button className="font-heading font-bold rounded-full border-2 border-foreground/20 shadow-cartoon hover:shadow-lg hover:-translate-y-0.5 transition-all">
-                <Sparkles className="w-4 h-4" />
-                Book a Call
-              </Button>
-            </a>
-          </div>
+              <span className="bg-primary text-primary-foreground w-8 h-8 rounded-lg flex items-center justify-center shadow-cartoon text-sm">
+                SK
+              </span>
+            </button>
 
-          {/* Mobile Menu Button */}
-          <Button
-            variant="ghost"
-            size="icon"
-            onClick={() => setIsMobileMenuOpen(!isMobileMenuOpen)}
-            className="md:hidden text-foreground h-10 w-10 rounded-xl border-2 border-foreground/10 bg-card"
-            aria-label={isMobileMenuOpen ? "Close menu" : "Open menu"}
-          >
-            {isMobileMenuOpen ? <X size={22} /> : <Menu size={22} />}
-          </Button>
-        </div>
-
-        {/* Mobile Navigation - Fun dropdown */}
-        {isMobileMenuOpen && (
-          <div className="md:hidden bg-card/95 backdrop-blur-md border-2 border-foreground/10 rounded-2xl my-2 p-3 shadow-lg animate-fade-up">
-            <div className="flex flex-col gap-1">
+            {/* Desktop Navigation - Pill style */}
+            <div className="hidden lg:flex items-center gap-1 bg-card/80 backdrop-blur-sm rounded-full p-1.5 border-2 border-foreground/10 shadow-sm">
               {navItems.map((item) => (
                 <button
                   key={item.id}
                   onClick={() => scrollToSection(item.id)}
-                  className={`w-full text-left px-4 py-3 rounded-xl font-heading font-semibold transition-all ${
+                  className={`px-3 xl:px-4 py-2 rounded-full text-sm font-heading font-semibold transition-all ${
                     activeSection === item.id 
-                      ? 'bg-primary text-primary-foreground' 
+                      ? 'bg-primary text-primary-foreground shadow-sm' 
                       : 'text-foreground hover:bg-muted'
                   }`}
                 >
                   {item.label}
                 </button>
               ))}
-              <div className="pt-2 border-t-2 border-foreground/10 mt-2">
+            </div>
+
+            {/* CTA Button - Desktop */}
+            <div className="hidden lg:block">
+              <a 
+                href="https://cal.com/semir-kahvedzic-kmfakz" 
+                target="_blank" 
+                rel="noopener noreferrer"
+              >
+                <Button className="font-heading font-bold rounded-full border-2 border-foreground/20 shadow-cartoon hover:shadow-lg hover:-translate-y-0.5 transition-all">
+                  <Sparkles className="w-4 h-4" />
+                  Book a Call
+                </Button>
+              </a>
+            </div>
+
+            {/* Mobile/Tablet Menu Button */}
+            <Button
+              variant="ghost"
+              size="icon"
+              onClick={() => setIsMobileMenuOpen(!isMobileMenuOpen)}
+              className="lg:hidden text-foreground h-11 w-11 rounded-xl border-2 border-foreground/10 bg-card"
+              aria-label={isMobileMenuOpen ? "Close menu" : "Open menu"}
+            >
+              {isMobileMenuOpen ? <X size={24} /> : <Menu size={24} />}
+            </Button>
+          </div>
+        </div>
+      </nav>
+
+      {/* Fullscreen Mobile Navigation Overlay */}
+      {isMobileMenuOpen && (
+        <div className="fixed inset-0 z-40 lg:hidden">
+          {/* Backdrop with blur */}
+          <div 
+            className="absolute inset-0 bg-background/95 backdrop-blur-lg"
+            onClick={() => setIsMobileMenuOpen(false)}
+          />
+          
+          {/* Menu content */}
+          <div className="relative z-10 flex flex-col items-center justify-center min-h-screen p-6 animate-fade-in">
+            <div className="flex flex-col items-center gap-3 w-full max-w-sm">
+              {navItems.map((item, index) => (
+                <button
+                  key={item.id}
+                  onClick={() => scrollToSection(item.id)}
+                  className={`w-full text-center px-6 py-4 rounded-2xl font-heading font-bold text-lg transition-all animate-fade-up ${
+                    activeSection === item.id 
+                      ? 'bg-primary text-primary-foreground shadow-cartoon' 
+                      : 'text-foreground bg-card border-2 border-foreground/10'
+                  }`}
+                  style={{ animationDelay: `${index * 50}ms` }}
+                >
+                  {item.label}
+                </button>
+              ))}
+              
+              <div className="w-full pt-4 mt-2 border-t-2 border-foreground/10 animate-fade-up" style={{ animationDelay: '250ms' }}>
                 <a 
                   href="https://cal.com/semir-kahvedzic-kmfakz" 
                   target="_blank" 
                   rel="noopener noreferrer"
                   className="block"
                 >
-                  <Button className="w-full font-heading font-bold rounded-xl" onClick={() => setIsMobileMenuOpen(false)}>
-                    <Sparkles className="w-4 h-4" />
+                  <Button 
+                    className="w-full h-14 font-heading font-bold text-lg rounded-2xl shadow-cartoon" 
+                    onClick={() => setIsMobileMenuOpen(false)}
+                  >
+                    <Sparkles className="w-5 h-5" />
                     Book a Call
                   </Button>
                 </a>
               </div>
             </div>
           </div>
-        )}
-      </div>
-    </nav>
+        </div>
+      )}
+    </>
   );
 };
 
