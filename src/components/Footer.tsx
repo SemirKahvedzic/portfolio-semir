@@ -1,4 +1,5 @@
 import { Heart } from "lucide-react";
+import ScrollReveal from "@/components/ScrollReveal";
 
 const Footer = () => {
   return (
@@ -9,19 +10,21 @@ const Footer = () => {
       <div className="absolute top-4 right-24 w-2 h-2 bg-secondary/25 rounded-full" />
       
       <div className="container mx-auto px-4 sm:px-6 relative z-10">
-        <div className="text-center">
-          <p className="text-xs sm:text-sm text-muted-foreground flex items-center justify-center gap-1.5 font-medium">
-            Made with <Heart className="w-3.5 h-3.5 text-secondary fill-secondary animate-pulse" /> by{' '}
-            <a 
-              href="https://portfoliosemir.com/" 
-              className="text-foreground hover:text-primary transition-colors font-bold"
-            >
-              Semir Kahvedžić
-            </a>
-            <span className="mx-1">•</span>
-            © {new Date().getFullYear()}
-          </p>
-        </div>
+        <ScrollReveal direction="fade" duration={500}>
+          <div className="text-center">
+            <p className="text-xs sm:text-sm text-muted-foreground flex items-center justify-center gap-1.5 font-medium">
+              Made with <Heart className="w-3.5 h-3.5 text-secondary fill-secondary animate-pulse" /> by{' '}
+              <a 
+                href="https://portfoliosemir.com/" 
+                className="text-foreground hover:text-primary transition-colors font-bold"
+              >
+                Semir Kahvedžić
+              </a>
+              <span className="mx-1">•</span>
+              © {new Date().getFullYear()}
+            </p>
+          </div>
+        </ScrollReveal>
       </div>
     </footer>
   );
