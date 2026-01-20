@@ -14,7 +14,7 @@ const ChatToggle = () => {
         </svg>
       ),
       color: "bg-[#25D366] hover:bg-[#20BD5A]",
-      href: "https://wa.me/38762420575",
+      href: "https://wa.me/38761371995",
     },
     {
       name: "Viber",
@@ -24,7 +24,7 @@ const ChatToggle = () => {
         </svg>
       ),
       color: "bg-[#7360F2] hover:bg-[#6050E0]",
-      href: "viber://chat?number=%2B38762420575",
+      href: "viber://chat?number=%2B38761371995",
     },
     {
       name: "Email",
