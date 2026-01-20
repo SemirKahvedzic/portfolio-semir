@@ -83,22 +83,67 @@
     --sidebar-ring: 12 90% 60%;
   }
 
-  /* Dark mode - Retro sunset night */
+  /* Dark mode - Warm sunset night with deep coral and purple */
   .dark {
-    --background: 20 40% 12%;
+    --background: 280 25% 10%;
     --foreground: 35 100% 95%;
-    --card: 20 35% 16%;
+    
+    --card: 280 20% 14%;
     --card-foreground: 35 100% 95%;
-    --primary: 12 100% 65%;
-    --primary-foreground: 20 40% 12%;
-    --secondary: 350 85% 70%;
-    --secondary-foreground: 20 40% 12%;
-    --muted: 20 30% 22%;
-    --muted-foreground: 30 40% 65%;
-    --accent: 45 100% 60%;
-    --accent-foreground: 20 40% 12%;
-    --border: 20 25% 28%;
-    --input: 20 30% 18%;
+    
+    --popover: 280 20% 14%;
+    --popover-foreground: 35 100% 95%;
+    
+    /* Deep coral primary */
+    --primary: 8 85% 58%;
+    --primary-foreground: 280 25% 10%;
+    --primary-glow: 8 100% 65%;
+    
+    /* Rich purple secondary */
+    --secondary: 320 70% 55%;
+    --secondary-foreground: 280 25% 10%;
+    
+    --muted: 280 20% 20%;
+    --muted-foreground: 30 30% 65%;
+    
+    /* Warm golden accent */
+    --accent: 38 100% 60%;
+    --accent-foreground: 280 25% 10%;
+    
+    /* Warm purple tertiary */
+    --tertiary: 340 65% 60%;
+    --tertiary-foreground: 280 25% 10%;
+    
+    --destructive: 0 75% 55%;
+    --destructive-foreground: 35 100% 95%;
+    
+    --border: 280 20% 25%;
+    --input: 280 20% 18%;
+    --ring: 8 85% 58%;
+    
+    /* Dark mode gradients */
+    --gradient-primary: linear-gradient(135deg, hsl(8 85% 58%), hsl(320 70% 55%));
+    --gradient-secondary: linear-gradient(180deg, hsl(280 25% 10%), hsl(280 20% 14%));
+    --gradient-hero: linear-gradient(180deg, hsl(280 25% 10%) 0%, hsl(280 20% 12%) 50%, hsl(280 25% 10%) 100%);
+    --gradient-sunset: linear-gradient(135deg, hsl(38 100% 60%), hsl(8 85% 58%), hsl(320 70% 55%));
+    --gradient-fun: linear-gradient(135deg, hsl(38 100% 65%), hsl(8 100% 65%));
+    
+    /* Dark mode shadows */
+    --shadow-sm: 3px 3px 0 hsl(0 0% 0% / 0.3);
+    --shadow-md: 5px 5px 0 hsl(0 0% 0% / 0.35);
+    --shadow-lg: 8px 8px 0 hsl(0 0% 0% / 0.4);
+    --shadow-card: 6px 6px 0 hsl(0 0% 0% / 0.3);
+    --shadow-cartoon: 4px 4px 0 hsl(0 0% 0% / 0.4);
+    --shadow-pop: 6px 6px 0 hsl(8 85% 58% / 0.4);
+    
+    --sidebar-background: 280 20% 14%;
+    --sidebar-foreground: 35 100% 95%;
+    --sidebar-primary: 8 85% 58%;
+    --sidebar-primary-foreground: 280 25% 10%;
+    --sidebar-accent: 38 100% 60%;
+    --sidebar-accent-foreground: 280 25% 10%;
+    --sidebar-border: 280 20% 25%;
+    --sidebar-ring: 8 85% 58%;
   }
 }
 
@@ -173,6 +218,13 @@
     radial-gradient(circle at 20% 80%, hsl(12 90% 60% / 0.08) 0%, transparent 40%),
     radial-gradient(circle at 80% 20%, hsl(45 100% 55% / 0.1) 0%, transparent 40%),
     radial-gradient(circle at 40% 40%, hsl(350 80% 65% / 0.06) 0%, transparent 35%);
+}
+
+.dark .bg-pattern {
+  background-image: 
+    radial-gradient(circle at 20% 80%, hsl(8 85% 58% / 0.15) 0%, transparent 40%),
+    radial-gradient(circle at 80% 20%, hsl(38 100% 60% / 0.12) 0%, transparent 40%),
+    radial-gradient(circle at 40% 40%, hsl(320 70% 55% / 0.1) 0%, transparent 35%);
 }
 
 /* Memphis shapes container */
