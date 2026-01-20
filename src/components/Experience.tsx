@@ -151,12 +151,12 @@ const Experience = () => {
         <div className="max-w-3xl mx-auto space-y-4 sm:space-y-6">
           {experiences.map((exp, index) => (
             <ScrollReveal key={index} delay={index * 100}>
-              <div className="relative">
+              <div className="relative group">
                 {/* Offset shadow */}
-                <div className={`absolute inset-0 ${exp.color} rounded-2xl translate-x-2 translate-y-2`} />
+                <div className={`absolute inset-0 ${exp.color} rounded-2xl translate-x-2 translate-y-2 transition-transform group-hover:translate-x-3 group-hover:translate-y-3`} />
                 
                 {/* Card */}
-                <div className="relative bg-card border-2 border-foreground/15 rounded-2xl p-4 sm:p-5">
+                <div className="relative bg-card border-2 border-foreground/15 rounded-2xl p-4 sm:p-5 transition-transform group-hover:-translate-x-0.5 group-hover:-translate-y-0.5">
                   <div className="flex items-start gap-3 sm:gap-4 mb-3">
                     <div className="flex-shrink-0">
                       <div className="w-12 h-12 sm:w-14 sm:h-14 rounded-xl overflow-hidden border-2 border-foreground/10 bg-background p-1.5">
@@ -231,12 +231,12 @@ const Experience = () => {
           <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-4 sm:gap-5">
             {certificates.map((cert, index) => (
               <ScrollReveal key={index} delay={index * 80}>
-                <div className="relative h-full">
+                <div className="relative group h-full">
                   {/* Offset shadow */}
-                  <div className={`absolute inset-0 ${cert.color} rounded-2xl translate-x-2 translate-y-2`} />
+                  <div className={`absolute inset-0 ${cert.color} rounded-2xl translate-x-2 translate-y-2 transition-transform group-hover:translate-x-3 group-hover:translate-y-3`} />
                   
                   {/* Card */}
-                  <div className="relative bg-card border-2 border-foreground/15 rounded-2xl p-4 sm:p-5 h-full flex flex-col">
+                  <div className="relative bg-card border-2 border-foreground/15 rounded-2xl p-4 sm:p-5 h-full flex flex-col transition-transform group-hover:-translate-x-0.5 group-hover:-translate-y-0.5">
                     <div className="flex items-start justify-between mb-2">
                       <span className="text-2xl">{cert.emoji}</span>
                       <Button 
@@ -284,12 +284,12 @@ const Experience = () => {
             <h3 className="text-xl sm:text-2xl font-heading font-bold mb-4 sm:mb-6 text-center text-foreground">
               🎓 Education
             </h3>
-            <div className="relative max-w-md mx-auto">
+            <div className="relative max-w-md mx-auto group">
               {/* Offset shadow */}
-              <div className="absolute inset-0 bg-secondary rounded-2xl translate-x-2 translate-y-2" />
+              <div className="absolute inset-0 bg-secondary rounded-2xl translate-x-2 translate-y-2 transition-transform group-hover:translate-x-3 group-hover:translate-y-3" />
               
               {/* Card */}
-              <div className="relative bg-card border-2 border-foreground/15 rounded-2xl p-5 sm:p-6">
+              <div className="relative bg-card border-2 border-foreground/15 rounded-2xl p-5 sm:p-6 transition-transform group-hover:-translate-x-0.5 group-hover:-translate-y-0.5">
                 <h4 className="font-heading font-bold text-foreground text-base sm:text-lg mb-2">{education.title}</h4>
                 <div className="flex flex-wrap items-center gap-2 sm:gap-3 text-xs sm:text-sm text-muted-foreground">
                   <div className="flex items-center gap-1">
