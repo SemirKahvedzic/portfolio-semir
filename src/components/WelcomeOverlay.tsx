@@ -1,13 +1,19 @@
-import { useState, useEffect, useCallback } from "react";
+import { useState, useEffect, useCallback, useRef } from "react";
 import { motion, AnimatePresence } from "framer-motion";
 import avatarCartoon from "@/assets/avatar-cartoon.png";
 
 const WelcomeOverlay = () => {
   const [isVisible, setIsVisible] = useState(true);
   const [phase, setPhase] = useState<"walking-in" | "waving" | "walking-out">("walking-in");
+  const [voicesLoaded, setVoicesLoaded] = useState(false);
+  const hasSpoken = useRef(false);
 
   const speakGreeting = useCallback(() => {
+    if (hasSpoken.current) return;
+    
     if ('speechSynthesis' in window) {
+      hasSpoken.current = true;
+      
       // Cancel any ongoing speech
       window.speechSynthesis.cancel();
       
@@ -16,20 +22,53 @@ const WelcomeOverlay = () => {
       );
       utterance.rate = 0.9;
       utterance.pitch = 1.1;
-      utterance.volume = 0.8;
+      utterance.volume = 1.0;
       
-      // Try to get a friendly voice
+      // Get voices and select one
       const voices = window.speechSynthesis.getVoices();
+      console.log("Available voices:", voices.length);
+      
+      // Try to find a good English voice
       const preferredVoice = voices.find(
-        voice => voice.name.includes('Google') || voice.name.includes('Daniel') || voice.name.includes('Alex')
-      ) || voices[0];
+        voice => 
+          voice.lang.startsWith('en') && 
+          (voice.name.includes('Google') || 
+           voice.name.includes('Daniel') || 
+           voice.name.includes('Alex') ||
+           voice.name.includes('Samantha') ||
+           voice.name.includes('Karen'))
+      ) || voices.find(voice => voice.lang.startsWith('en')) || voices[0];
       
       if (preferredVoice) {
         utterance.voice = preferredVoice;
+        console.log("Using voice:", preferredVoice.name);
       }
       
+      // Speak
       window.speechSynthesis.speak(utterance);
     }
+  }, []);
+
+  // Load voices
+  useEffect(() => {
+    if (!('speechSynthesis' in window)) return;
+    
+    const loadVoices = () => {
+      const voices = window.speechSynthesis.getVoices();
+      if (voices.length > 0) {
+        setVoicesLoaded(true);
+      }
+    };
+    
+    // Try to load immediately
+    loadVoices();
+    
+    // Also listen for voiceschanged event (Chrome needs this)
+    window.speechSynthesis.onvoiceschanged = loadVoices;
+    
+    return () => {
+      window.speechSynthesis.onvoiceschanged = null;
+    };
   }, []);
 
   useEffect(() => {
@@ -40,15 +79,9 @@ const WelcomeOverlay = () => {
       return;
     }
 
-    // Load voices (needed for some browsers)
-    if ('speechSynthesis' in window) {
-      window.speechSynthesis.getVoices();
-    }
-
     // Animation timeline
     const walkInTimer = setTimeout(() => {
       setPhase("waving");
-      speakGreeting();
     }, 1500);
     const waveTimer = setTimeout(() => setPhase("walking-out"), 5500);
     const exitTimer = setTimeout(() => {
@@ -67,7 +100,14 @@ const WelcomeOverlay = () => {
         window.speechSynthesis.cancel();
       }
     };
-  }, [speakGreeting]);
+  }, []);
+  
+  // Trigger speech when waving phase starts and voices are loaded
+  useEffect(() => {
+    if (phase === "waving" && voicesLoaded) {
+      speakGreeting();
+    }
+  }, [phase, voicesLoaded, speakGreeting]);
 
   const handleSkip = () => {
     setIsVisible(false);
