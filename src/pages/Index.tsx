@@ -5,12 +5,10 @@ import Experience from "@/components/Experience";
 import Contact from "@/components/Contact";
 import Footer from "@/components/Footer";
 import ChatToggle from "@/components/ChatToggle";
-import WelcomeOverlay from "@/components/WelcomeOverlay";
 
 const Index = () => {
   return (
     <div className="min-h-screen bg-background">
-      <WelcomeOverlay />
       <Navigation />
       <Hero />
       <Skills />
