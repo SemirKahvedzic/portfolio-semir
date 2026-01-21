@@ -1,9 +1,36 @@
-import { useState, useEffect } from "react";
+import { useState, useEffect, useCallback } from "react";
 import { motion, AnimatePresence } from "framer-motion";
+import avatarCartoon from "@/assets/avatar-cartoon.png";
 
 const WelcomeOverlay = () => {
   const [isVisible, setIsVisible] = useState(true);
   const [phase, setPhase] = useState<"walking-in" | "waving" | "walking-out">("walking-in");
+
+  const speakGreeting = useCallback(() => {
+    if ('speechSynthesis' in window) {
+      // Cancel any ongoing speech
+      window.speechSynthesis.cancel();
+      
+      const utterance = new SpeechSynthesisUtterance(
+        "Hello! Welcome to my website. Wish you to have a great day!"
+      );
+      utterance.rate = 0.9;
+      utterance.pitch = 1.1;
+      utterance.volume = 0.8;
+      
+      // Try to get a friendly voice
+      const voices = window.speechSynthesis.getVoices();
+      const preferredVoice = voices.find(
+        voice => voice.name.includes('Google') || voice.name.includes('Daniel') || voice.name.includes('Alex')
+      ) || voices[0];
+      
+      if (preferredVoice) {
+        utterance.voice = preferredVoice;
+      }
+      
+      window.speechSynthesis.speak(utterance);
+    }
+  }, []);
 
   useEffect(() => {
     // Check if already shown this session
@@ -13,24 +40,41 @@ const WelcomeOverlay = () => {
       return;
     }
 
+    // Load voices (needed for some browsers)
+    if ('speechSynthesis' in window) {
+      window.speechSynthesis.getVoices();
+    }
+
     // Animation timeline
-    const walkInTimer = setTimeout(() => setPhase("waving"), 1500);
-    const waveTimer = setTimeout(() => setPhase("walking-out"), 4000);
+    const walkInTimer = setTimeout(() => {
+      setPhase("waving");
+      speakGreeting();
+    }, 1500);
+    const waveTimer = setTimeout(() => setPhase("walking-out"), 5500);
     const exitTimer = setTimeout(() => {
       setIsVisible(false);
       sessionStorage.setItem("welcomeShown", "true");
-    }, 5500);
+      if ('speechSynthesis' in window) {
+        window.speechSynthesis.cancel();
+      }
+    }, 7000);
 
     return () => {
       clearTimeout(walkInTimer);
       clearTimeout(waveTimer);
       clearTimeout(exitTimer);
+      if ('speechSynthesis' in window) {
+        window.speechSynthesis.cancel();
+      }
     };
-  }, []);
+  }, [speakGreeting]);
 
   const handleSkip = () => {
     setIsVisible(false);
     sessionStorage.setItem("welcomeShown", "true");
+    if ('speechSynthesis' in window) {
+      window.speechSynthesis.cancel();
+    }
   };
 
   if (!isVisible) return null;
@@ -85,17 +129,17 @@ const WelcomeOverlay = () => {
                     ease: "easeInOut"
                   }}
                 >
-                  {/* Head */}
-                  <div className="w-24 h-24 sm:w-32 sm:h-32 rounded-full bg-card border-4 border-foreground/20 overflow-hidden shadow-cartoon mx-auto relative z-10">
+                  {/* Head - Cartoon Avatar */}
+                  <div className="w-28 h-28 sm:w-36 sm:h-36 rounded-full bg-card border-4 border-foreground/20 overflow-hidden shadow-cartoon mx-auto relative z-10">
                     <img 
-                      src="/profile-hero-optimized.webp" 
-                      alt="Semir" 
-                      className="w-full h-full object-cover"
+                      src={avatarCartoon} 
+                      alt="Semir Avatar" 
+                      className="w-full h-full object-cover scale-125 -translate-y-2"
                     />
                   </div>
 
                   {/* Body */}
-                  <div className="w-16 h-20 sm:w-20 sm:h-24 bg-primary rounded-t-3xl -mt-4 mx-auto relative">
+                  <div className="w-16 h-20 sm:w-20 sm:h-24 bg-primary rounded-t-3xl -mt-6 mx-auto relative">
                     {/* Left arm */}
                     <motion.div
                       className="absolute -left-4 top-2 w-4 h-12 sm:w-5 sm:h-14 bg-primary rounded-full origin-top"
@@ -172,10 +216,11 @@ const WelcomeOverlay = () => {
                       initial={{ opacity: 0, scale: 0.5, y: 10 }}
                       animate={{ opacity: 1, scale: 1, y: 0 }}
                       exit={{ opacity: 0, scale: 0.5 }}
-                      className="absolute -top-8 left-1/2 -translate-x-1/2 bg-card border-2 border-foreground/20 rounded-2xl px-4 py-2 shadow-cartoon whitespace-nowrap"
+                      className="absolute -top-16 left-1/2 -translate-x-1/2 bg-card border-2 border-foreground/20 rounded-2xl px-4 py-3 shadow-cartoon max-w-xs text-center"
                     >
-                      <span className="text-foreground font-heading font-bold text-sm sm:text-base">
-                        👋 Hey there!
+                      <span className="text-foreground font-heading font-bold text-sm sm:text-base leading-relaxed">
+                        👋 Hello! Welcome to my website.<br />
+                        Wish you to have a great day!
                       </span>
                       {/* Speech bubble tail */}
                       <div className="absolute -bottom-2 left-1/2 -translate-x-1/2 w-4 h-4 bg-card border-r-2 border-b-2 border-foreground/20 rotate-45" />
