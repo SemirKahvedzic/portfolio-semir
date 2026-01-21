@@ -6,7 +6,20 @@ const WelcomeOverlay = () => {
   const [isVisible, setIsVisible] = useState(true);
   const [phase, setPhase] = useState<"walking-in" | "waving" | "walking-out">("walking-in");
   const [voicesLoaded, setVoicesLoaded] = useState(false);
+  const [isMobile, setIsMobile] = useState(false);
   const hasSpoken = useRef(false);
+
+  // Check for mobile device
+  useEffect(() => {
+    const checkMobile = () => {
+      setIsMobile(window.innerWidth < 768);
+    };
+    
+    checkMobile();
+    window.addEventListener('resize', checkMobile);
+    
+    return () => window.removeEventListener('resize', checkMobile);
+  }, []);
 
   const speakGreeting = useCallback(() => {
     if (hasSpoken.current) return;
@@ -117,7 +130,8 @@ const WelcomeOverlay = () => {
     }
   };
 
-  if (!isVisible) return null;
+  // Don't show on mobile
+  if (!isVisible || isMobile) return null;
 
   return (
     <AnimatePresence>
