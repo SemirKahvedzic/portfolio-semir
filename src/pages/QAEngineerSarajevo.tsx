@@ -44,20 +44,76 @@ const QAEngineerSarajevo = () => {
         <meta name="twitter:description" content="Experienced QA Engineer in Sarajevo with 4+ years in manual testing, Playwright automation, security testing. Available for hire." />
         <script type="application/ld+json">
           {JSON.stringify({
-          "@context": "https://schema.org",
-          "@type": "Person",
-          "name": "Semir Kahvedžić",
-          "jobTitle": "QA Engineer",
-          "description": "Experienced QA Engineer based in Sarajevo with expertise in manual testing, Playwright automation, security testing, and API testing.",
-          "url": "https://portfoliosemir.com/qa-engineer-sarajevo",
-          "address": {
-            "@type": "PostalAddress",
-            "addressLocality": "Sarajevo",
-            "addressCountry": "Bosnia and Herzegovina"
-          },
-          "knowsAbout": ["Software Quality Assurance", "Playwright", "Security Testing", "API Testing", "Test Automation"],
-          "sameAs": ["https://linkedin.com/in/semir-kahvedžić-469482238"]
-        })}
+            "@context": "https://schema.org",
+            "@type": "Person",
+            "name": "Semir Kahvedžić",
+            "jobTitle": "QA Engineer",
+            "description": "Experienced QA Engineer based in Sarajevo with expertise in manual testing, Playwright automation, security testing, and API testing.",
+            "url": "https://portfoliosemir.com/qa-engineer-sarajevo",
+            "address": {
+              "@type": "PostalAddress",
+              "addressLocality": "Sarajevo",
+              "addressCountry": "Bosnia and Herzegovina"
+            },
+            "knowsAbout": ["Software Quality Assurance", "Playwright", "Security Testing", "API Testing", "Test Automation"],
+            "sameAs": ["https://linkedin.com/in/semir-kahvedžić-469482238"]
+          })}
+        </script>
+        <script type="application/ld+json">
+          {JSON.stringify({
+            "@context": "https://schema.org",
+            "@type": "FAQPage",
+            "mainEntity": [
+              {
+                "@type": "Question",
+                "name": "What is your experience with test automation?",
+                "acceptedAnswer": {
+                  "@type": "Answer",
+                  "text": "I have 4+ years of experience with test automation, specializing in Playwright and Cypress. I've built comprehensive automation frameworks from scratch, implemented CI/CD pipelines with Azure DevOps and GitHub Actions, and created end-to-end test suites for web applications, APIs, and 3D applications."
+                }
+              },
+              {
+                "@type": "Question",
+                "name": "Are you available for remote work?",
+                "acceptedAnswer": {
+                  "@type": "Answer",
+                  "text": "Yes! I'm fully available for remote work and have extensive experience working with distributed teams across different time zones. I'm also open to hybrid arrangements in Sarajevo or occasional travel for on-site meetings if required."
+                }
+              },
+              {
+                "@type": "Question",
+                "name": "Do you have experience with security testing?",
+                "acceptedAnswer": {
+                  "@type": "Answer",
+                  "text": "Yes, I have hands-on experience with security testing tools like OWASP ZAP and Burp Suite. I've conducted penetration testing, vulnerability assessments, and implemented security-focused testing practices in CI/CD pipelines. I also hold certifications in cybersecurity fundamentals."
+                }
+              },
+              {
+                "@type": "Question",
+                "name": "What is your availability and notice period?",
+                "acceptedAnswer": {
+                  "@type": "Answer",
+                  "text": "I'm currently available for new opportunities. For contract work, I can typically start within 1-2 weeks. For full-time positions, my availability depends on current commitments but I'm flexible and open to discussing start dates that work for both parties."
+                }
+              },
+              {
+                "@type": "Question",
+                "name": "What industries have you worked in?",
+                "acceptedAnswer": {
+                  "@type": "Answer",
+                  "text": "I've worked across diverse industries including FinTech, Web3/Gaming, Digital Twins, SaaS platforms, and 3D applications. This varied experience allows me to quickly adapt to new domains and understand industry-specific requirements and compliance standards."
+                }
+              },
+              {
+                "@type": "Question",
+                "name": "What are your contract rates?",
+                "acceptedAnswer": {
+                  "@type": "Answer",
+                  "text": "My rates depend on the project scope, duration, and specific requirements. I offer competitive rates for both hourly and fixed-price engagements. Please contact me directly to discuss your project needs and receive a personalized quote."
+                }
+              }
+            ]
+          })}
         </script>
       </Helmet>
 
