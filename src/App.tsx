@@ -8,6 +8,7 @@ import Index from "./pages/Index";
 import NotFound from "./pages/NotFound";
 import QATestingSarajevo from "./pages/QATestingSarajevo";
 import QAEngineerSarajevo from "./pages/QAEngineerSarajevo";
+import ScrollToTop from "./components/ScrollToTop";
 
 const queryClient = new QueryClient();
 
@@ -18,6 +19,7 @@ const App = () => (
         <Toaster />
         <Sonner />
         <BrowserRouter>
+          <ScrollToTop />
           <Routes>
             <Route path="/" element={<Index />} />
             <Route path="/qa-testing-sarajevo" element={<QATestingSarajevo />} />
