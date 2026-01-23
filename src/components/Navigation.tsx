@@ -98,8 +98,8 @@ const Navigation = () => {
     { label: "🏠 Home", id: "hero", type: "section" },
     { label: "💼 Experience", id: "experience", type: "section" },
     { label: "🏆 Certs", id: "certifications", type: "section" },
-    { label: "🛠️ Services", id: "/qa-testing-sarajevo", type: "page" },
     { label: "📝 Blog", id: "/blog", type: "page" },
+    { label: "🛠️ Services", id: "/qa-testing-sarajevo", type: "page" },
     { label: "👤 About", id: "/qa-engineer-sarajevo", type: "page" },
     { label: "📬 Contact", id: "contact", type: "section" }
   ];
