@@ -1,4 +1,5 @@
 import { useState, useEffect } from "react";
+import { useLocation } from "react-router-dom";
 import { Button } from "@/components/ui/button";
 import { Menu, X, Sparkles } from "lucide-react";
 import ThemeToggle from "@/components/ThemeToggle";
@@ -6,9 +7,17 @@ import ThemeToggle from "@/components/ThemeToggle";
 const Navigation = () => {
   const [isScrolled, setIsScrolled] = useState(false);
   const [isMobileMenuOpen, setIsMobileMenuOpen] = useState(false);
-  const [activeSection, setActiveSection] = useState("hero");
+  const [activeSection, setActiveSection] = useState<string | null>("hero");
+  const location = useLocation();
+  const isHomePage = location.pathname === "/";
 
   useEffect(() => {
+    // Reset active section when not on homepage
+    if (!isHomePage) {
+      setActiveSection(null);
+      return;
+    }
+
     let ticking = false;
     
     const handleScroll = () => {
@@ -51,7 +60,7 @@ const Navigation = () => {
     window.addEventListener('scroll', handleScroll, { passive: true });
     handleScroll();
     return () => window.removeEventListener('scroll', handleScroll);
-  }, []);
+  }, [isHomePage]);
 
   // Close mobile menu when scrolling
   useEffect(() => {
