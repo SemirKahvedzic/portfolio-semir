@@ -228,13 +228,13 @@ const Navigation = () => {
           />
           
           {/* Menu content */}
-          <div className="relative z-10 flex flex-col items-center justify-center min-h-screen p-6 animate-fade-in">
-            <div className="flex flex-col items-center gap-3 w-full max-w-sm">
+          <div className="relative z-10 flex flex-col items-center justify-center min-h-screen p-4 sm:p-6 animate-fade-in">
+            <div className="flex flex-col items-center gap-2 sm:gap-3 w-full max-w-sm">
               {navItems.map((item, index) => (
                 <button
                   key={item.id}
                   onClick={() => handleNavClick(item)}
-                  className={`w-full text-center px-6 py-4 rounded-2xl font-heading font-bold text-lg transition-all animate-fade-up ${
+                  className={`w-full text-center px-4 sm:px-6 py-3 sm:py-4 rounded-xl sm:rounded-2xl font-heading font-bold text-base sm:text-lg transition-all animate-fade-up ${
                     isNavActive(item) 
                       ? 'bg-primary text-primary-foreground shadow-cartoon' 
                       : 'text-foreground bg-card border-2 border-foreground/10'
@@ -245,7 +245,7 @@ const Navigation = () => {
                 </button>
               ))}
               
-              <div className="w-full pt-4 mt-2 border-t-2 border-foreground/10 animate-fade-up" style={{ animationDelay: '250ms' }}>
+              <div className="w-full pt-3 sm:pt-4 mt-1 sm:mt-2 border-t-2 border-foreground/10 animate-fade-up" style={{ animationDelay: '250ms' }}>
                 <a 
                   href="https://cal.com/semir-kahvedzic-kmfakz" 
                   target="_blank" 
@@ -253,10 +253,10 @@ const Navigation = () => {
                   className="block"
                 >
                   <Button 
-                    className="w-full h-14 font-heading font-bold text-lg rounded-2xl shadow-cartoon" 
+                    className="w-full h-12 sm:h-14 font-heading font-bold text-base sm:text-lg rounded-xl sm:rounded-2xl shadow-cartoon" 
                     onClick={() => setIsMobileMenuOpen(false)}
                   >
-                    <Sparkles className="w-5 h-5" />
+                    <Sparkles className="w-4 h-4 sm:w-5 sm:h-5" />
                     Book a Call
                   </Button>
                 </a>
