@@ -87,12 +87,18 @@ const Navigation = () => {
     return () => window.removeEventListener('scroll', handleSectionScroll);
   }, [isHomePage]);
 
-  // Close mobile menu when scrolling
+  // Close mobile menu when scrolling + toggle body class for hiding floating elements
   useEffect(() => {
     if (isMobileMenuOpen) {
+      document.body.classList.add('mobile-menu-open');
       const handleScroll = () => setIsMobileMenuOpen(false);
       window.addEventListener('scroll', handleScroll, { passive: true });
-      return () => window.removeEventListener('scroll', handleScroll);
+      return () => {
+        document.body.classList.remove('mobile-menu-open');
+        window.removeEventListener('scroll', handleScroll);
+      };
+    } else {
+      document.body.classList.remove('mobile-menu-open');
     }
   }, [isMobileMenuOpen]);
 
