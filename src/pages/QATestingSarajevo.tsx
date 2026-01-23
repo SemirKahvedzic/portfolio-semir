@@ -6,49 +6,39 @@ import { Link } from "react-router-dom";
 import ScrollReveal from "@/components/ScrollReveal";
 import Navigation from "@/components/Navigation";
 import Footer from "@/components/Footer";
-
 const QATestingSarajevo = () => {
-  const services = [
-    {
-      icon: <TestTube className="w-6 h-6" />,
-      title: "Manual Testing",
-      description: "Comprehensive exploratory and scripted testing to find bugs before your users do.",
-      deliverables: ["Test case documentation", "Bug reports with reproduction steps", "Test coverage analysis"]
-    },
-    {
-      icon: <Code className="w-6 h-6" />,
-      title: "Automation Testing (Playwright)",
-      description: "End-to-end test automation using Playwright, Python & TypeScript.",
-      deliverables: ["Automation test suite setup", "CI/CD integration", "Maintenance & support"]
-    },
-    {
-      icon: <Zap className="w-6 h-6" />,
-      title: "API Testing (Postman)",
-      description: "REST API testing, validation, and documentation using Postman collections.",
-      deliverables: ["API test collection", "Environment configuration", "Performance baseline"]
-    },
-    {
-      icon: <Settings className="w-6 h-6" />,
-      title: "Regression Testing",
-      description: "Systematic regression testing to ensure new changes don't break existing functionality.",
-      deliverables: ["Regression test suite", "Release validation reports", "Risk assessment"]
-    },
-    {
-      icon: <FileText className="w-6 h-6" />,
-      title: "Test Case Writing & Bug Reporting",
-      description: "Professional test documentation and detailed bug reports following industry standards.",
-      deliverables: ["Test plan document", "Detailed test cases", "Bug tracking setup"]
-    },
-    {
-      icon: <Bug className="w-6 h-6" />,
-      title: "QA Process Setup",
-      description: "Establish QA workflows, tools, and best practices for your team.",
-      deliverables: ["QA strategy document", "Tool recommendations", "Team training"]
-    }
-  ];
-
-  return (
-    <>
+  const services = [{
+    icon: <TestTube className="w-6 h-6" />,
+    title: "Manual Testing",
+    description: "Comprehensive exploratory and scripted testing to find bugs before your users do.",
+    deliverables: ["Test case documentation", "Bug reports with reproduction steps", "Test coverage analysis"]
+  }, {
+    icon: <Code className="w-6 h-6" />,
+    title: "Automation Testing (Playwright)",
+    description: "End-to-end test automation using Playwright, Python & TypeScript.",
+    deliverables: ["Automation test suite setup", "CI/CD integration", "Maintenance & support"]
+  }, {
+    icon: <Zap className="w-6 h-6" />,
+    title: "API Testing (Postman)",
+    description: "REST API testing, validation, and documentation using Postman collections.",
+    deliverables: ["API test collection", "Environment configuration", "Performance baseline"]
+  }, {
+    icon: <Settings className="w-6 h-6" />,
+    title: "Regression Testing",
+    description: "Systematic regression testing to ensure new changes don't break existing functionality.",
+    deliverables: ["Regression test suite", "Release validation reports", "Risk assessment"]
+  }, {
+    icon: <FileText className="w-6 h-6" />,
+    title: "Test Case Writing & Bug Reporting",
+    description: "Professional test documentation and detailed bug reports following industry standards.",
+    deliverables: ["Test plan document", "Detailed test cases", "Bug tracking setup"]
+  }, {
+    icon: <Bug className="w-6 h-6" />,
+    title: "QA Process Setup",
+    description: "Establish QA workflows, tools, and best practices for your team.",
+    deliverables: ["QA strategy document", "Tool recommendations", "Team training"]
+  }];
+  return <>
       <Helmet>
         <title>QA Testing Services in Sarajevo | Manual & Automation QA – Semir Kahvedžić</title>
         <meta name="description" content="Professional QA testing services in Sarajevo. Manual testing, Playwright automation, API testing with Postman, regression testing & QA process setup. Get quality assurance for your web & mobile apps." />
@@ -61,27 +51,27 @@ const QATestingSarajevo = () => {
         <meta name="twitter:description" content="Professional QA testing services in Sarajevo. Manual testing, Playwright automation, API testing, and complete QA solutions." />
         <script type="application/ld+json">
           {JSON.stringify({
-            "@context": "https://schema.org",
-            "@type": "ProfessionalService",
-            "name": "QA Testing Services Sarajevo - Semir Kahvedžić",
-            "description": "Professional QA testing services including manual testing, automation testing with Playwright, API testing, and QA process setup.",
-            "url": "https://portfoliosemir.com/qa-testing-sarajevo",
-            "provider": {
-              "@type": "Person",
-              "name": "Semir Kahvedžić",
-              "jobTitle": "QA Engineer",
-              "url": "https://portfoliosemir.com"
-            },
-            "areaServed": {
-              "@type": "City",
-              "name": "Sarajevo"
-            },
-            "serviceType": ["Manual Testing", "Automation Testing", "API Testing", "Regression Testing", "QA Process Setup"],
-            "offers": {
-              "@type": "Offer",
-              "availability": "https://schema.org/InStock"
-            }
-          })}
+          "@context": "https://schema.org",
+          "@type": "ProfessionalService",
+          "name": "QA Testing Services Sarajevo - Semir Kahvedžić",
+          "description": "Professional QA testing services including manual testing, automation testing with Playwright, API testing, and QA process setup.",
+          "url": "https://portfoliosemir.com/qa-testing-sarajevo",
+          "provider": {
+            "@type": "Person",
+            "name": "Semir Kahvedžić",
+            "jobTitle": "QA Engineer",
+            "url": "https://portfoliosemir.com"
+          },
+          "areaServed": {
+            "@type": "City",
+            "name": "Sarajevo"
+          },
+          "serviceType": ["Manual Testing", "Automation Testing", "API Testing", "Regression Testing", "QA Process Setup"],
+          "offers": {
+            "@type": "Offer",
+            "availability": "https://schema.org/InStock"
+          }
+        })}
         </script>
       </Helmet>
 
@@ -98,9 +88,7 @@ const QATestingSarajevo = () => {
                 Back to Portfolio
               </Link>
               
-              <Badge className="mb-4 bg-accent text-accent-foreground border-2 border-foreground/20 text-sm font-bold px-4 py-1.5 rounded-full shadow-cartoon">
-                🔍 Freelance QA Services
-              </Badge>
+              
               
               <h1 className="text-3xl sm:text-4xl md:text-5xl lg:text-6xl font-heading font-bold mb-6 text-foreground">
                 QA Testing Services in <span className="gradient-text">Sarajevo</span>
@@ -145,8 +133,7 @@ const QATestingSarajevo = () => {
             </ScrollReveal>
 
             <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-6">
-              {services.map((service, index) => (
-                <ScrollReveal key={index} delay={index * 100} direction="up">
+              {services.map((service, index) => <ScrollReveal key={index} delay={index * 100} direction="up">
                   <div className="relative group h-full">
                     <div className="absolute inset-0 bg-primary rounded-2xl translate-x-2 translate-y-2 transition-transform group-hover:translate-x-3 group-hover:translate-y-3" />
                     <div className="relative bg-card border-2 border-foreground/15 rounded-2xl p-6 h-full">
@@ -157,17 +144,14 @@ const QATestingSarajevo = () => {
                       <p className="text-sm text-muted-foreground mb-4">{service.description}</p>
                       <div className="space-y-2">
                         <p className="text-xs font-semibold text-foreground uppercase tracking-wider">Deliverables:</p>
-                        {service.deliverables.map((item, i) => (
-                          <div key={i} className="flex items-center gap-2 text-sm text-muted-foreground">
+                        {service.deliverables.map((item, i) => <div key={i} className="flex items-center gap-2 text-sm text-muted-foreground">
                             <CheckCircle className="w-4 h-4 text-accent flex-shrink-0" />
                             {item}
-                          </div>
-                        ))}
+                          </div>)}
                       </div>
                     </div>
                   </div>
-                </ScrollReveal>
-              ))}
+                </ScrollReveal>)}
             </div>
           </div>
         </section>
@@ -182,21 +166,10 @@ const QATestingSarajevo = () => {
                 </h2>
                 
                 <div className="grid grid-cols-1 sm:grid-cols-2 gap-4">
-                  {[
-                    "4+ years of professional QA experience",
-                    "Expertise in web, mobile & 3D app testing",
-                    "Security testing with OWASP ZAP & SonarQube",
-                    "Test automation with Playwright & Python",
-                    "Clear communication & detailed reporting",
-                    "Flexible engagement models",
-                    "Experience with startups and enterprises",
-                    "Based in Sarajevo, available remotely"
-                  ].map((item, index) => (
-                    <div key={index} className="flex items-center gap-3 bg-card border-2 border-foreground/10 rounded-xl p-4">
+                  {["4+ years of professional QA experience", "Expertise in web, mobile & 3D app testing", "Security testing with OWASP ZAP & SonarQube", "Test automation with Playwright & Python", "Clear communication & detailed reporting", "Flexible engagement models", "Experience with startups and enterprises", "Based in Sarajevo, available remotely"].map((item, index) => <div key={index} className="flex items-center gap-3 bg-card border-2 border-foreground/10 rounded-xl p-4">
                       <CheckCircle className="w-5 h-5 text-primary flex-shrink-0" />
                       <span className="text-foreground font-medium">{item}</span>
-                    </div>
-                  ))}
+                    </div>)}
                 </div>
               </div>
             </ScrollReveal>
@@ -242,8 +215,6 @@ const QATestingSarajevo = () => {
 
         <Footer />
       </div>
-    </>
-  );
+    </>;
 };
-
 export default QATestingSarajevo;
