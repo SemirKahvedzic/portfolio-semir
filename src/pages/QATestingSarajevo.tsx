@@ -249,67 +249,67 @@ const QATestingSarajevo = () => {
 
             <div className="max-w-3xl mx-auto">
               <ScrollReveal delay={100}>
-                <Accordion type="single" collapsible className="space-y-4">
-                  <AccordionItem value="services" className="bg-card border-2 border-foreground/10 rounded-2xl px-6 data-[state=open]:shadow-lg transition-shadow">
-                    <AccordionTrigger className="font-heading font-bold text-left hover:no-underline py-5">
+                <Accordion type="single" collapsible className="space-y-3 sm:space-y-4">
+                  <AccordionItem value="services" className="bg-card border-2 border-foreground/10 rounded-xl sm:rounded-2xl px-4 sm:px-6 data-[state=open]:shadow-lg transition-shadow">
+                    <AccordionTrigger className="font-heading font-bold text-left hover:no-underline py-4 sm:py-5 text-sm sm:text-base">
                       What types of QA testing services do you offer?
                     </AccordionTrigger>
-                    <AccordionContent className="text-muted-foreground pb-5">
+                    <AccordionContent className="text-muted-foreground pb-4 sm:pb-5 text-sm sm:text-base">
                       I offer comprehensive QA services including manual testing, automation testing with Playwright, 
                       API testing with Postman, regression testing, test case writing, bug reporting, and QA process 
                       setup for teams.
                     </AccordionContent>
                   </AccordionItem>
 
-                  <AccordionItem value="pricing" className="bg-card border-2 border-foreground/10 rounded-2xl px-6 data-[state=open]:shadow-lg transition-shadow">
-                    <AccordionTrigger className="font-heading font-bold text-left hover:no-underline py-5">
+                  <AccordionItem value="pricing" className="bg-card border-2 border-foreground/10 rounded-xl sm:rounded-2xl px-4 sm:px-6 data-[state=open]:shadow-lg transition-shadow">
+                    <AccordionTrigger className="font-heading font-bold text-left hover:no-underline py-4 sm:py-5 text-sm sm:text-base">
                       How much do your QA testing services cost?
                     </AccordionTrigger>
-                    <AccordionContent className="text-muted-foreground pb-5">
+                    <AccordionContent className="text-muted-foreground pb-4 sm:pb-5 text-sm sm:text-base">
                       Pricing depends on project scope, complexity, and duration. I offer flexible engagement models 
                       including hourly rates, fixed-price projects, and retainer agreements. Contact me for a 
                       personalized quote based on your specific needs.
                     </AccordionContent>
                   </AccordionItem>
 
-                  <AccordionItem value="remote" className="bg-card border-2 border-foreground/10 rounded-2xl px-6 data-[state=open]:shadow-lg transition-shadow">
-                    <AccordionTrigger className="font-heading font-bold text-left hover:no-underline py-5">
+                  <AccordionItem value="remote" className="bg-card border-2 border-foreground/10 rounded-xl sm:rounded-2xl px-4 sm:px-6 data-[state=open]:shadow-lg transition-shadow">
+                    <AccordionTrigger className="font-heading font-bold text-left hover:no-underline py-4 sm:py-5 text-sm sm:text-base">
                       Do you work with clients outside of Sarajevo?
                     </AccordionTrigger>
-                    <AccordionContent className="text-muted-foreground pb-5">
+                    <AccordionContent className="text-muted-foreground pb-4 sm:pb-5 text-sm sm:text-base">
                       Yes! While I'm based in Sarajevo, I work with clients worldwide. I have extensive experience 
                       collaborating with remote teams across different time zones and can adapt to your preferred 
                       communication methods and work hours.
                     </AccordionContent>
                   </AccordionItem>
 
-                  <AccordionItem value="turnaround" className="bg-card border-2 border-foreground/10 rounded-2xl px-6 data-[state=open]:shadow-lg transition-shadow">
-                    <AccordionTrigger className="font-heading font-bold text-left hover:no-underline py-5">
+                  <AccordionItem value="turnaround" className="bg-card border-2 border-foreground/10 rounded-xl sm:rounded-2xl px-4 sm:px-6 data-[state=open]:shadow-lg transition-shadow">
+                    <AccordionTrigger className="font-heading font-bold text-left hover:no-underline py-4 sm:py-5 text-sm sm:text-base">
                       What is your typical turnaround time for testing projects?
                     </AccordionTrigger>
-                    <AccordionContent className="text-muted-foreground pb-5">
+                    <AccordionContent className="text-muted-foreground pb-4 sm:pb-5 text-sm sm:text-base">
                       Turnaround time varies based on project scope. Small testing sprints can be completed within 
                       1-2 weeks, while larger automation projects may take 4-8 weeks. I provide detailed timelines 
                       during project planning.
                     </AccordionContent>
                   </AccordionItem>
 
-                  <AccordionItem value="deliverables" className="bg-card border-2 border-foreground/10 rounded-2xl px-6 data-[state=open]:shadow-lg transition-shadow">
-                    <AccordionTrigger className="font-heading font-bold text-left hover:no-underline py-5">
+                  <AccordionItem value="deliverables" className="bg-card border-2 border-foreground/10 rounded-xl sm:rounded-2xl px-4 sm:px-6 data-[state=open]:shadow-lg transition-shadow">
+                    <AccordionTrigger className="font-heading font-bold text-left hover:no-underline py-4 sm:py-5 text-sm sm:text-base">
                       What deliverables will I receive?
                     </AccordionTrigger>
-                    <AccordionContent className="text-muted-foreground pb-5">
+                    <AccordionContent className="text-muted-foreground pb-4 sm:pb-5 text-sm sm:text-base">
                       Depending on the service, deliverables include test plans, detailed test cases, comprehensive 
                       bug reports with reproduction steps, automation test suites with documentation, CI/CD integration, 
                       and final test summary reports.
                     </AccordionContent>
                   </AccordionItem>
 
-                  <AccordionItem value="consulting" className="bg-card border-2 border-foreground/10 rounded-2xl px-6 data-[state=open]:shadow-lg transition-shadow">
-                    <AccordionTrigger className="font-heading font-bold text-left hover:no-underline py-5">
+                  <AccordionItem value="consulting" className="bg-card border-2 border-foreground/10 rounded-xl sm:rounded-2xl px-4 sm:px-6 data-[state=open]:shadow-lg transition-shadow">
+                    <AccordionTrigger className="font-heading font-bold text-left hover:no-underline py-4 sm:py-5 text-sm sm:text-base">
                       Can you help set up QA processes for my team?
                     </AccordionTrigger>
-                    <AccordionContent className="text-muted-foreground pb-5">
+                    <AccordionContent className="text-muted-foreground pb-4 sm:pb-5 text-sm sm:text-base">
                       Absolutely! I offer QA consulting services including process setup, tool selection and 
                       configuration, best practices training, and documentation. I can help establish testing 
                       workflows that scale with your team.

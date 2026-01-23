@@ -47,31 +47,31 @@ const RelatedPosts = ({ currentSlug }: RelatedPostsProps) => {
       <div className="container mx-auto px-4 sm:px-6">
         <ScrollReveal>
           <div className="max-w-3xl mx-auto">
-            <h2 className="text-2xl font-heading font-bold mb-8 text-foreground text-center">
+            <h2 className="text-xl sm:text-2xl font-heading font-bold mb-6 sm:mb-8 text-foreground text-center">
               📚 Related Posts
             </h2>
             
-            <div className="grid gap-6">
+            <div className="grid gap-4 sm:gap-6">
               {relatedPosts.map((post, index) => (
                 <Link 
                   key={post.slug} 
                   to={`/blog/${post.slug}`}
                   className="group block"
                 >
-                  <article className="bg-card border-2 border-foreground/10 rounded-2xl p-5 transition-all hover:shadow-lg hover:border-primary/30">
-                    <div className="flex flex-wrap gap-2 mb-3">
+                  <article className="bg-card border-2 border-foreground/10 rounded-xl sm:rounded-2xl p-4 sm:p-5 transition-all hover:shadow-lg hover:border-primary/30">
+                    <div className="flex flex-wrap gap-1.5 sm:gap-2 mb-2 sm:mb-3">
                       {post.tags.map(tag => (
-                        <Badge key={tag} variant="secondary" className="text-xs">
+                        <Badge key={tag} variant="secondary" className="text-[10px] sm:text-xs">
                           {tag}
                         </Badge>
                       ))}
                     </div>
                     
-                    <h3 className="font-heading font-bold text-lg mb-2 text-foreground group-hover:text-primary transition-colors">
+                    <h3 className="font-heading font-bold text-base sm:text-lg mb-1.5 sm:mb-2 text-foreground group-hover:text-primary transition-colors leading-tight">
                       {post.title}
                     </h3>
                     
-                    <p className="text-sm text-muted-foreground mb-3">
+                    <p className="text-xs sm:text-sm text-muted-foreground mb-2 sm:mb-3 line-clamp-2">
                       {post.excerpt}
                     </p>
                     
