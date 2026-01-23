@@ -1,5 +1,5 @@
 import { useState, useEffect } from "react";
-import { useLocation } from "react-router-dom";
+import { useLocation, useNavigate } from "react-router-dom";
 import { Button } from "@/components/ui/button";
 import { Menu, X, Sparkles } from "lucide-react";
 import ThemeToggle from "@/components/ThemeToggle";
@@ -9,6 +9,7 @@ const Navigation = () => {
   const [isMobileMenuOpen, setIsMobileMenuOpen] = useState(false);
   const [activeSection, setActiveSection] = useState<string | null>("hero");
   const location = useLocation();
+  const navigate = useNavigate();
   const isHomePage = location.pathname === "/";
 
   useEffect(() => {
@@ -71,10 +72,26 @@ const Navigation = () => {
     }
   }, [isMobileMenuOpen]);
 
+  // Handle hash navigation when arriving from another page
+  useEffect(() => {
+    if (isHomePage && location.hash) {
+      const sectionId = location.hash.replace('#', '');
+      setTimeout(() => {
+        document.getElementById(sectionId)?.scrollIntoView({ behavior: 'smooth' });
+        setActiveSection(sectionId);
+      }, 100);
+    }
+  }, [isHomePage, location.hash]);
+
   const scrollToSection = (sectionId: string) => {
-    setActiveSection(sectionId);
-    document.getElementById(sectionId)?.scrollIntoView({ behavior: 'smooth' });
     setIsMobileMenuOpen(false);
+    
+    if (!isHomePage) {
+      navigate(`/#${sectionId}`);
+    } else {
+      setActiveSection(sectionId);
+      document.getElementById(sectionId)?.scrollIntoView({ behavior: 'smooth' });
+    }
   };
 
   const navItems = [
