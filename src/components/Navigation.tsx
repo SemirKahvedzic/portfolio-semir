@@ -95,12 +95,35 @@ const Navigation = () => {
   };
 
   const navItems = [
-    { label: "🏠 Home", id: "hero" },
-    { label: "⚡ Skills", id: "skills" },
-    { label: "💼 Experience", id: "experience" },
-    { label: "🏆 Certs", id: "certifications" },
-    { label: "📬 Contact", id: "contact" }
+    { label: "🏠 Home", id: "hero", type: "section" },
+    { label: "⚡ Skills", id: "skills", type: "section" },
+    { label: "💼 Experience", id: "experience", type: "section" },
+    { label: "🛠️ Services", id: "/qa-engineer-sarajevo", type: "page" },
+    { label: "🏆 Certs", id: "certifications", type: "section" },
+    { label: "📬 Contact", id: "contact", type: "section" }
   ];
+
+  const handleNavClick = (item: { id: string; type: string }) => {
+    setIsMobileMenuOpen(false);
+    
+    if (item.type === "page") {
+      navigate(item.id);
+    } else {
+      if (!isHomePage) {
+        navigate(`/#${item.id}`);
+      } else {
+        setActiveSection(item.id);
+        document.getElementById(item.id)?.scrollIntoView({ behavior: 'smooth' });
+      }
+    }
+  };
+
+  const isNavActive = (item: { id: string; type: string }) => {
+    if (item.type === "page") {
+      return location.pathname === item.id;
+    }
+    return activeSection === item.id;
+  };
 
   return (
     <>
@@ -113,7 +136,7 @@ const Navigation = () => {
           <div className="flex items-center justify-between h-14 sm:h-16">
             {/* Logo / Name - Fun style */}
             <button 
-              onClick={() => scrollToSection('hero')}
+              onClick={() => handleNavClick({ id: "hero", type: "section" })}
               className="font-heading font-bold text-xl text-foreground hover:text-primary transition-colors flex items-center gap-2"
             >
               <span className="bg-primary text-primary-foreground w-8 h-8 rounded-lg flex items-center justify-center shadow-cartoon text-sm">
@@ -126,9 +149,9 @@ const Navigation = () => {
               {navItems.map((item) => (
                 <button
                   key={item.id}
-                  onClick={() => scrollToSection(item.id)}
+                  onClick={() => handleNavClick(item)}
                   className={`px-3 xl:px-4 py-2 rounded-full text-sm font-heading font-semibold transition-all ${
-                    activeSection === item.id 
+                    isNavActive(item) 
                       ? 'bg-primary text-primary-foreground shadow-sm' 
                       : 'text-foreground hover:bg-muted'
                   }`}
@@ -185,9 +208,9 @@ const Navigation = () => {
               {navItems.map((item, index) => (
                 <button
                   key={item.id}
-                  onClick={() => scrollToSection(item.id)}
+                  onClick={() => handleNavClick(item)}
                   className={`w-full text-center px-6 py-4 rounded-2xl font-heading font-bold text-lg transition-all animate-fade-up ${
-                    activeSection === item.id 
+                    isNavActive(item) 
                       ? 'bg-primary text-primary-foreground shadow-cartoon' 
                       : 'text-foreground bg-card border-2 border-foreground/10'
                   }`}
