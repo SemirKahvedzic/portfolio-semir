@@ -215,7 +215,7 @@ const ManualTestingChecklist = () => {
                     <li><strong>Test edge cases:</strong> Empty inputs, maximum values, special characters</li>
                     <li><strong>Document everything:</strong> Screenshots, steps to reproduce, environment details</li>
                     <li><strong>Collaborate:</strong> Share findings with developers early</li>
-                    <li><strong>Stay curious:</strong> Don't just follow the script—explore</li>
+                    <li><strong>Stay curious:</strong> Don't just follow the script-explore</li>
                   </ul>
                 </div>
               </ScrollReveal>
