@@ -12,8 +12,27 @@ const Navigation = () => {
   const navigate = useNavigate();
   const isHomePage = location.pathname === "/";
 
+  // Scroll effect for navbar background (applies on ALL pages)
   useEffect(() => {
-    // Reset active section when not on homepage
+    let ticking = false;
+    
+    const handleScroll = () => {
+      if (!ticking) {
+        requestAnimationFrame(() => {
+          setIsScrolled(window.scrollY > 50);
+          ticking = false;
+        });
+        ticking = true;
+      }
+    };
+
+    window.addEventListener('scroll', handleScroll, { passive: true });
+    handleScroll();
+    return () => window.removeEventListener('scroll', handleScroll);
+  }, []);
+
+  // Active section tracking (only on homepage)
+  useEffect(() => {
     if (!isHomePage) {
       setActiveSection(null);
       return;
@@ -21,11 +40,9 @@ const Navigation = () => {
 
     let ticking = false;
     
-    const handleScroll = () => {
+    const handleSectionScroll = () => {
       if (!ticking) {
         requestAnimationFrame(() => {
-          setIsScrolled(window.scrollY > 50);
-          
           // All sections in order from top to bottom
           const sections = ['hero', 'skills', 'experience', 'certifications', 'contact'];
           const scrollPosition = window.scrollY + 100;
@@ -39,7 +56,6 @@ const Navigation = () => {
             for (const sectionId of sections) {
               const section = document.getElementById(sectionId);
               if (section) {
-                // Get the actual position relative to document
                 const rect = section.getBoundingClientRect();
                 const offsetTop = rect.top + window.scrollY;
                 
@@ -58,9 +74,9 @@ const Navigation = () => {
       }
     };
 
-    window.addEventListener('scroll', handleScroll, { passive: true });
-    handleScroll();
-    return () => window.removeEventListener('scroll', handleScroll);
+    window.addEventListener('scroll', handleSectionScroll, { passive: true });
+    handleSectionScroll();
+    return () => window.removeEventListener('scroll', handleSectionScroll);
   }, [isHomePage]);
 
   // Close mobile menu when scrolling
