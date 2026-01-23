@@ -13,6 +13,7 @@ import HowITestWebApps from "./pages/blog/HowITestWebApps";
 import PlaywrightAutomationExample from "./pages/blog/PlaywrightAutomationExample";
 import ManualTestingChecklist from "./pages/blog/ManualTestingChecklist";
 import ScrollToTop from "./components/ScrollToTop";
+import ChatToggle from "./components/ChatToggle";
 
 const queryClient = new QueryClient();
 
@@ -35,6 +36,7 @@ const App = () => (
             {/* ADD ALL CUSTOM ROUTES ABOVE THE CATCH-ALL "*" ROUTE */}
             <Route path="*" element={<NotFound />} />
           </Routes>
+          <ChatToggle />
         </BrowserRouter>
       </TooltipProvider>
     </QueryClientProvider>

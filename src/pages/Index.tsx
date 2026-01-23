@@ -4,7 +4,6 @@ import Skills from "@/components/Skills";
 import Experience from "@/components/Experience";
 import Contact from "@/components/Contact";
 import Footer from "@/components/Footer";
-import ChatToggle from "@/components/ChatToggle";
 
 const Index = () => {
   return (
@@ -15,7 +14,6 @@ const Index = () => {
       <Experience />
       <Contact />
       <Footer />
-      <ChatToggle />
     </div>
   );
 };
