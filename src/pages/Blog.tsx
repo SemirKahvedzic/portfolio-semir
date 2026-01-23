@@ -38,7 +38,7 @@ const Blog = () => {
     <>
       <Helmet>
         <title>QA Testing Blog | Tips, Tutorials & Best Practices - Semir Kahvedžić</title>
-        <meta name="description" content="QA testing blog with practical tips, Playwright automation tutorials, manual testing checklists, and software quality assurance best practices from a Sarajevo-based QA Engineer." />
+        <meta name="description" content="QA testing blog with practical tips, Playwright automation tutorials, manual testing checklists & QA best practices from a Sarajevo-based engineer." />
         <link rel="canonical" href="https://portfoliosemir.com/blog" />
         <meta property="og:title" content="QA Testing Blog | Tips, Tutorials & Best Practices" />
         <meta property="og:description" content="Practical QA testing tips, Playwright automation tutorials, and software quality assurance best practices." />
