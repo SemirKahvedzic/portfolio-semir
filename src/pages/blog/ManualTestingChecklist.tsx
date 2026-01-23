@@ -142,18 +142,20 @@ const ManualTestingChecklist = () => {
                 Manual Testing Checklist for Web Apps (QA Workflow)
               </h1>
               
-              <div className="flex flex-wrap items-center gap-4 text-muted-foreground">
-                <span className="flex items-center gap-2">
+              <div className="flex flex-wrap items-center gap-3 sm:gap-4 text-sm sm:text-base text-muted-foreground">
+                <span className="flex items-center gap-1.5 sm:gap-2">
                   <User className="w-4 h-4" />
-                  Semir Kahvedžić
+                  <span className="hidden xs:inline">Semir Kahvedžić</span>
+                  <span className="xs:hidden">S. Kahvedžić</span>
                 </span>
-                <span className="flex items-center gap-2">
+                <span className="flex items-center gap-1.5 sm:gap-2">
                   <Calendar className="w-4 h-4" />
-                  January 10, 2026
+                  <span className="hidden sm:inline">January 10, 2026</span>
+                  <span className="sm:hidden">Jan 10, 2026</span>
                 </span>
-                <span className="flex items-center gap-2">
+                <span className="flex items-center gap-1.5 sm:gap-2">
                   <Clock className="w-4 h-4" />
-                  10 min read
+                  10 min
                 </span>
               </div>
             </ScrollReveal>

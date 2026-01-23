@@ -299,12 +299,12 @@ const QAEngineerSarajevo = () => {
 
             <div className="max-w-3xl mx-auto">
               <ScrollReveal delay={100}>
-                <Accordion type="single" collapsible className="space-y-4">
-                  <AccordionItem value="experience" className="bg-card border-2 border-foreground/10 rounded-2xl px-6 data-[state=open]:shadow-lg transition-shadow">
-                    <AccordionTrigger className="font-heading font-bold text-left hover:no-underline py-5">
+                <Accordion type="single" collapsible className="space-y-3 sm:space-y-4">
+                  <AccordionItem value="experience" className="bg-card border-2 border-foreground/10 rounded-xl sm:rounded-2xl px-4 sm:px-6 data-[state=open]:shadow-lg transition-shadow">
+                    <AccordionTrigger className="font-heading font-bold text-left hover:no-underline py-4 sm:py-5 text-sm sm:text-base">
                       What is your experience with test automation?
                     </AccordionTrigger>
-                    <AccordionContent className="text-muted-foreground pb-5">
+                    <AccordionContent className="text-muted-foreground pb-4 sm:pb-5 text-sm sm:text-base">
                       I have 4+ years of experience with test automation, specializing in Playwright and Cypress. 
                       I've built comprehensive automation frameworks from scratch, implemented CI/CD pipelines with 
                       Azure DevOps and GitHub Actions, and created end-to-end test suites for web applications, 
@@ -312,55 +312,55 @@ const QAEngineerSarajevo = () => {
                     </AccordionContent>
                   </AccordionItem>
 
-                  <AccordionItem value="remote" className="bg-card border-2 border-foreground/10 rounded-2xl px-6 data-[state=open]:shadow-lg transition-shadow">
-                    <AccordionTrigger className="font-heading font-bold text-left hover:no-underline py-5">
+                  <AccordionItem value="remote" className="bg-card border-2 border-foreground/10 rounded-xl sm:rounded-2xl px-4 sm:px-6 data-[state=open]:shadow-lg transition-shadow">
+                    <AccordionTrigger className="font-heading font-bold text-left hover:no-underline py-4 sm:py-5 text-sm sm:text-base">
                       Are you available for remote work?
                     </AccordionTrigger>
-                    <AccordionContent className="text-muted-foreground pb-5">
+                    <AccordionContent className="text-muted-foreground pb-4 sm:pb-5 text-sm sm:text-base">
                       Yes! I'm fully available for remote work and have extensive experience working with distributed 
                       teams across different time zones. I'm also open to hybrid arrangements in Sarajevo or occasional 
                       travel for on-site meetings if required.
                     </AccordionContent>
                   </AccordionItem>
 
-                  <AccordionItem value="security" className="bg-card border-2 border-foreground/10 rounded-2xl px-6 data-[state=open]:shadow-lg transition-shadow">
-                    <AccordionTrigger className="font-heading font-bold text-left hover:no-underline py-5">
+                  <AccordionItem value="security" className="bg-card border-2 border-foreground/10 rounded-xl sm:rounded-2xl px-4 sm:px-6 data-[state=open]:shadow-lg transition-shadow">
+                    <AccordionTrigger className="font-heading font-bold text-left hover:no-underline py-4 sm:py-5 text-sm sm:text-base">
                       Do you have experience with security testing?
                     </AccordionTrigger>
-                    <AccordionContent className="text-muted-foreground pb-5">
+                    <AccordionContent className="text-muted-foreground pb-4 sm:pb-5 text-sm sm:text-base">
                       Yes, I have hands-on experience with security testing tools like OWASP ZAP and Burp Suite. 
                       I've conducted penetration testing, vulnerability assessments, and implemented security-focused 
                       testing practices in CI/CD pipelines. I also hold certifications in cybersecurity fundamentals.
                     </AccordionContent>
                   </AccordionItem>
 
-                  <AccordionItem value="availability" className="bg-card border-2 border-foreground/10 rounded-2xl px-6 data-[state=open]:shadow-lg transition-shadow">
-                    <AccordionTrigger className="font-heading font-bold text-left hover:no-underline py-5">
+                  <AccordionItem value="availability" className="bg-card border-2 border-foreground/10 rounded-xl sm:rounded-2xl px-4 sm:px-6 data-[state=open]:shadow-lg transition-shadow">
+                    <AccordionTrigger className="font-heading font-bold text-left hover:no-underline py-4 sm:py-5 text-sm sm:text-base">
                       What is your availability and notice period?
                     </AccordionTrigger>
-                    <AccordionContent className="text-muted-foreground pb-5">
+                    <AccordionContent className="text-muted-foreground pb-4 sm:pb-5 text-sm sm:text-base">
                       I'm currently available for new opportunities. For contract work, I can typically start within 
                       1-2 weeks. For full-time positions, my availability depends on current commitments but I'm 
                       flexible and open to discussing start dates that work for both parties.
                     </AccordionContent>
                   </AccordionItem>
 
-                  <AccordionItem value="industries" className="bg-card border-2 border-foreground/10 rounded-2xl px-6 data-[state=open]:shadow-lg transition-shadow">
-                    <AccordionTrigger className="font-heading font-bold text-left hover:no-underline py-5">
+                  <AccordionItem value="industries" className="bg-card border-2 border-foreground/10 rounded-xl sm:rounded-2xl px-4 sm:px-6 data-[state=open]:shadow-lg transition-shadow">
+                    <AccordionTrigger className="font-heading font-bold text-left hover:no-underline py-4 sm:py-5 text-sm sm:text-base">
                       What industries have you worked in?
                     </AccordionTrigger>
-                    <AccordionContent className="text-muted-foreground pb-5">
+                    <AccordionContent className="text-muted-foreground pb-4 sm:pb-5 text-sm sm:text-base">
                       I've worked across diverse industries including FinTech, Web3/Gaming, Digital Twins, SaaS platforms, 
                       and 3D applications. This varied experience allows me to quickly adapt to new domains and understand 
                       industry-specific requirements and compliance standards.
                     </AccordionContent>
                   </AccordionItem>
 
-                  <AccordionItem value="rates" className="bg-card border-2 border-foreground/10 rounded-2xl px-6 data-[state=open]:shadow-lg transition-shadow">
-                    <AccordionTrigger className="font-heading font-bold text-left hover:no-underline py-5">
+                  <AccordionItem value="rates" className="bg-card border-2 border-foreground/10 rounded-xl sm:rounded-2xl px-4 sm:px-6 data-[state=open]:shadow-lg transition-shadow">
+                    <AccordionTrigger className="font-heading font-bold text-left hover:no-underline py-4 sm:py-5 text-sm sm:text-base">
                       What are your contract rates?
                     </AccordionTrigger>
-                    <AccordionContent className="text-muted-foreground pb-5">
+                    <AccordionContent className="text-muted-foreground pb-4 sm:pb-5 text-sm sm:text-base">
                       My rates depend on the project scope, duration, and specific requirements. I offer competitive 
                       rates for both hourly and fixed-price engagements. Please contact me directly to discuss your 
                       project needs and receive a personalized quote.

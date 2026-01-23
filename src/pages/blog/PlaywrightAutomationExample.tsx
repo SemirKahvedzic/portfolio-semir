@@ -63,18 +63,20 @@ const PlaywrightAutomationExample = () => {
                 Playwright Automation Testing Example (Real Test Framework)
               </h1>
               
-              <div className="flex flex-wrap items-center gap-4 text-muted-foreground">
-                <span className="flex items-center gap-2">
+              <div className="flex flex-wrap items-center gap-3 sm:gap-4 text-sm sm:text-base text-muted-foreground">
+                <span className="flex items-center gap-1.5 sm:gap-2">
                   <User className="w-4 h-4" />
-                  Semir Kahvedžić
+                  <span className="hidden xs:inline">Semir Kahvedžić</span>
+                  <span className="xs:hidden">S. Kahvedžić</span>
                 </span>
-                <span className="flex items-center gap-2">
+                <span className="flex items-center gap-1.5 sm:gap-2">
                   <Calendar className="w-4 h-4" />
-                  January 15, 2026
+                  <span className="hidden sm:inline">January 15, 2026</span>
+                  <span className="sm:hidden">Jan 15, 2026</span>
                 </span>
-                <span className="flex items-center gap-2">
+                <span className="flex items-center gap-1.5 sm:gap-2">
                   <Clock className="w-4 h-4" />
-                  12 min read
+                  12 min
                 </span>
               </div>
             </ScrollReveal>

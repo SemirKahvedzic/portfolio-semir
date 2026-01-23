@@ -124,14 +124,15 @@ const Blog = () => {
                           {post.excerpt}
                         </p>
                         
-                        <div className="flex items-center justify-between">
-                          <div className="flex items-center gap-4 text-sm text-muted-foreground">
+                        <div className="flex flex-col sm:flex-row sm:items-center sm:justify-between gap-2 sm:gap-4">
+                          <div className="flex items-center gap-3 sm:gap-4 text-xs sm:text-sm text-muted-foreground">
                             <span className="flex items-center gap-1">
-                              <Calendar className="w-4 h-4" />
-                              {post.date}
+                              <Calendar className="w-3 h-3 sm:w-4 sm:h-4" />
+                              <span className="hidden sm:inline">{post.date}</span>
+                              <span className="sm:hidden">{post.date.replace('January', 'Jan')}</span>
                             </span>
                             <span className="flex items-center gap-1">
-                              <Clock className="w-4 h-4" />
+                              <Clock className="w-3 h-3 sm:w-4 sm:h-4" />
                               {post.readTime}
                             </span>
                           </div>
