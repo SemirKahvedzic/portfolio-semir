@@ -130,7 +130,7 @@ const HowITestWebApps = () => {
 
                 <h2 className="text-2xl font-heading font-bold mt-12 mb-4 text-foreground">4. Exploratory Testing</h2>
                 <p className="text-muted-foreground mb-4">
-                  Beyond scripted tests, I dedicate time to exploratory testing. This is where experience matters—knowing 
+                  Beyond scripted tests, I dedicate time to exploratory testing. This is where experience matters-knowing 
                   where bugs typically hide and thinking like a user who might do unexpected things.
                 </p>
                 <p className="text-muted-foreground mb-6">
@@ -160,7 +160,7 @@ const HowITestWebApps = () => {
 
                 <h2 className="text-2xl font-heading font-bold mt-12 mb-4 text-foreground">Conclusion</h2>
                 <p className="text-muted-foreground mb-8">
-                  Quality assurance isn't just about finding bugs—it's about preventing them and ensuring users have 
+                  Quality assurance isn't just about finding bugs-it's about preventing them and ensuring users have 
                   the best possible experience. If you're looking for professional QA testing services, I offer 
                   comprehensive <Link to="/qa-testing-sarajevo" className="text-primary hover:underline">QA testing services in Sarajevo</Link> and 
                   work with clients worldwide.
