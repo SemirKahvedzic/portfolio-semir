@@ -6,7 +6,6 @@ import { Link } from "react-router-dom";
 import ScrollReveal from "@/components/ScrollReveal";
 import Navigation from "@/components/Navigation";
 import Footer from "@/components/Footer";
-
 const QAEngineerSarajevo = () => {
   const techStack = {
     "Testing Tools": ["Playwright", "Cypress", "Selenium", "Postman", "k6", "OWASP ZAP"],
@@ -15,30 +14,23 @@ const QAEngineerSarajevo = () => {
     "Security": ["OWASP ZAP", "SonarQube", "Burp Suite", "Security Auditing"],
     "Project Management": ["Jira", "Confluence", "Azure Boards", "Notion"]
   };
-
-  const experience = [
-    {
-      company: "Roarington by TCCT",
-      role: "QA Engineer",
-      period: "2023 - Present",
-      highlights: ["Web3 & 3D application testing", "Playwright automation", "Security testing"]
-    },
-    {
-      company: "Ovrlay",
-      role: "QA Engineer & Security Tester",
-      period: "2022 - 2024",
-      highlights: ["Digital twins platform", "Penetration testing", "OWASP ZAP integration"]
-    },
-    {
-      company: "WeOwn",
-      role: "QA Engineer",
-      period: "2021 - 2023",
-      highlights: ["Financial platform testing", "API testing", "Test automation setup"]
-    }
-  ];
-
-  return (
-    <>
+  const experience = [{
+    company: "Roarington by TCCT",
+    role: "QA Engineer",
+    period: "2023 - Present",
+    highlights: ["Web3 & 3D application testing", "Playwright automation", "Security testing"]
+  }, {
+    company: "Ovrlay",
+    role: "QA Engineer & Security Tester",
+    period: "2022 - 2024",
+    highlights: ["Digital twins platform", "Penetration testing", "OWASP ZAP integration"]
+  }, {
+    company: "WeOwn",
+    role: "QA Engineer",
+    period: "2021 - 2023",
+    highlights: ["Financial platform testing", "API testing", "Test automation setup"]
+  }];
+  return <>
       <Helmet>
         <title>QA Engineer Sarajevo | Manual + Automation (Playwright) – Semir Kahvedžić</title>
         <meta name="description" content="Experienced QA Engineer in Sarajevo with 4+ years in manual testing, Playwright automation, security testing & API testing. Available for full-time, contract & remote positions." />
@@ -51,22 +43,20 @@ const QAEngineerSarajevo = () => {
         <meta name="twitter:description" content="Experienced QA Engineer in Sarajevo with 4+ years in manual testing, Playwright automation, security testing. Available for hire." />
         <script type="application/ld+json">
           {JSON.stringify({
-            "@context": "https://schema.org",
-            "@type": "Person",
-            "name": "Semir Kahvedžić",
-            "jobTitle": "QA Engineer",
-            "description": "Experienced QA Engineer based in Sarajevo with expertise in manual testing, Playwright automation, security testing, and API testing.",
-            "url": "https://portfoliosemir.com/qa-engineer-sarajevo",
-            "address": {
-              "@type": "PostalAddress",
-              "addressLocality": "Sarajevo",
-              "addressCountry": "Bosnia and Herzegovina"
-            },
-            "knowsAbout": ["Software Quality Assurance", "Playwright", "Security Testing", "API Testing", "Test Automation"],
-            "sameAs": [
-              "https://linkedin.com/in/semir-kahvedžić-469482238"
-            ]
-          })}
+          "@context": "https://schema.org",
+          "@type": "Person",
+          "name": "Semir Kahvedžić",
+          "jobTitle": "QA Engineer",
+          "description": "Experienced QA Engineer based in Sarajevo with expertise in manual testing, Playwright automation, security testing, and API testing.",
+          "url": "https://portfoliosemir.com/qa-engineer-sarajevo",
+          "address": {
+            "@type": "PostalAddress",
+            "addressLocality": "Sarajevo",
+            "addressCountry": "Bosnia and Herzegovina"
+          },
+          "knowsAbout": ["Software Quality Assurance", "Playwright", "Security Testing", "API Testing", "Test Automation"],
+          "sameAs": ["https://linkedin.com/in/semir-kahvedžić-469482238"]
+        })}
         </script>
       </Helmet>
 
@@ -83,9 +73,7 @@ const QAEngineerSarajevo = () => {
                 Back to Portfolio
               </Link>
               
-              <Badge className="mt-2 mb-4 bg-accent text-accent-foreground border-2 border-foreground/20 text-sm font-bold px-4 py-1.5 rounded-full shadow-cartoon">
-                💼 Available for Hire
-              </Badge>
+              
               
               <h1 className="text-3xl sm:text-4xl md:text-5xl lg:text-6xl font-heading font-bold mb-6 text-foreground">
                 QA Engineer in Sarajevo – <span className="gradient-text">Semir Kahvedžić</span>
@@ -119,20 +107,7 @@ const QAEngineerSarajevo = () => {
               </div>
 
               {/* Quick Info Pills */}
-              <div className="flex flex-wrap gap-3">
-                <div className="flex items-center gap-2 bg-card border-2 border-foreground/10 rounded-full px-4 py-2">
-                  <Clock className="w-4 h-4 text-primary" />
-                  <span className="text-sm font-medium">4+ Years Experience</span>
-                </div>
-                <div className="flex items-center gap-2 bg-card border-2 border-foreground/10 rounded-full px-4 py-2">
-                  <MapPin className="w-4 h-4 text-secondary" />
-                  <span className="text-sm font-medium">Sarajevo, Bosnia</span>
-                </div>
-                <div className="flex items-center gap-2 bg-card border-2 border-foreground/10 rounded-full px-4 py-2">
-                  <Globe className="w-4 h-4 text-accent" />
-                  <span className="text-sm font-medium">Remote Available</span>
-                </div>
-              </div>
+              
             </ScrollReveal>
           </div>
         </section>
@@ -141,17 +116,22 @@ const QAEngineerSarajevo = () => {
         <section className="py-12 bg-muted/30">
           <div className="container mx-auto px-4 sm:px-6">
             <div className="flex flex-wrap justify-center gap-4">
-              {[
-                { icon: <Briefcase className="w-5 h-5" />, label: "Full-time" },
-                { icon: <Code className="w-5 h-5" />, label: "Contract" },
-                { icon: <Globe className="w-5 h-5" />, label: "Remote" },
-                { icon: <MapPin className="w-5 h-5" />, label: "Sarajevo Hybrid" }
-              ].map((item, index) => (
-                <div key={index} className="flex items-center gap-2 bg-card border-2 border-foreground/10 rounded-xl px-5 py-3">
+              {[{
+              icon: <Briefcase className="w-5 h-5" />,
+              label: "Full-time"
+            }, {
+              icon: <Code className="w-5 h-5" />,
+              label: "Contract"
+            }, {
+              icon: <Globe className="w-5 h-5" />,
+              label: "Remote"
+            }, {
+              icon: <MapPin className="w-5 h-5" />,
+              label: "Sarajevo Hybrid"
+            }].map((item, index) => <div key={index} className="flex items-center gap-2 bg-card border-2 border-foreground/10 rounded-xl px-5 py-3">
                   <span className="text-primary">{item.icon}</span>
                   <span className="font-heading font-bold">{item.label}</span>
-                </div>
-              ))}
+                </div>)}
             </div>
           </div>
         </section>
@@ -171,23 +151,19 @@ const QAEngineerSarajevo = () => {
             </ScrollReveal>
 
             <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-6 max-w-5xl mx-auto">
-              {Object.entries(techStack).map(([category, tools], index) => (
-                <ScrollReveal key={category} delay={index * 100} direction="up">
+              {Object.entries(techStack).map(([category, tools], index) => <ScrollReveal key={category} delay={index * 100} direction="up">
                   <div className="relative group">
                     <div className="absolute inset-0 bg-primary rounded-2xl translate-x-2 translate-y-2 transition-transform group-hover:translate-x-3 group-hover:translate-y-3" />
                     <div className="relative bg-card border-2 border-foreground/15 rounded-2xl p-6">
                       <h3 className="font-heading font-bold text-lg mb-4 text-foreground">{category}</h3>
                       <div className="flex flex-wrap gap-2">
-                        {tools.map((tool) => (
-                          <Badge key={tool} variant="secondary" className="text-xs font-medium">
+                        {tools.map(tool => <Badge key={tool} variant="secondary" className="text-xs font-medium">
                             {tool}
-                          </Badge>
-                        ))}
+                          </Badge>)}
                       </div>
                     </div>
                   </div>
-                </ScrollReveal>
-              ))}
+                </ScrollReveal>)}
             </div>
           </div>
         </section>
@@ -207,8 +183,7 @@ const QAEngineerSarajevo = () => {
             </ScrollReveal>
 
             <div className="max-w-3xl mx-auto space-y-6">
-              {experience.map((job, index) => (
-                <ScrollReveal key={index} delay={index * 100} direction="up">
+              {experience.map((job, index) => <ScrollReveal key={index} delay={index * 100} direction="up">
                   <div className="relative group">
                     <div className="absolute inset-0 bg-accent rounded-2xl translate-x-2 translate-y-2 transition-transform group-hover:translate-x-3 group-hover:translate-y-3" />
                     <div className="relative bg-card border-2 border-foreground/15 rounded-2xl p-6">
@@ -220,17 +195,14 @@ const QAEngineerSarajevo = () => {
                         <Badge variant="outline" className="w-fit mt-2 sm:mt-0">{job.period}</Badge>
                       </div>
                       <div className="flex flex-wrap gap-2">
-                        {job.highlights.map((highlight, i) => (
-                          <div key={i} className="flex items-center gap-1.5 text-sm text-muted-foreground">
+                        {job.highlights.map((highlight, i) => <div key={i} className="flex items-center gap-1.5 text-sm text-muted-foreground">
                             <CheckCircle className="w-4 h-4 text-accent" />
                             {highlight}
-                          </div>
-                        ))}
+                          </div>)}
                       </div>
                     </div>
                   </div>
-                </ScrollReveal>
-              ))}
+                </ScrollReveal>)}
             </div>
           </div>
         </section>
@@ -245,20 +217,9 @@ const QAEngineerSarajevo = () => {
                 </h2>
                 
                 <div className="grid grid-cols-2 md:grid-cols-4 gap-4">
-                  {[
-                    "🎮 Web3 & Gaming",
-                    "💰 FinTech",
-                    "🏗️ Digital Twins",
-                    "📱 Mobile Apps",
-                    "🌐 SaaS Platforms",
-                    "🔒 Security Tools",
-                    "🛒 E-commerce",
-                    "🤖 3D Applications"
-                  ].map((industry, index) => (
-                    <div key={index} className="bg-card border-2 border-foreground/10 rounded-xl p-4 text-center font-medium text-sm">
+                  {["🎮 Web3 & Gaming", "💰 FinTech", "🏗️ Digital Twins", "📱 Mobile Apps", "🌐 SaaS Platforms", "🔒 Security Tools", "🛒 E-commerce", "🤖 3D Applications"].map((industry, index) => <div key={index} className="bg-card border-2 border-foreground/10 rounded-xl p-4 text-center font-medium text-sm">
                       {industry}
-                    </div>
-                  ))}
+                    </div>)}
                 </div>
               </div>
             </ScrollReveal>
@@ -303,8 +264,6 @@ const QAEngineerSarajevo = () => {
 
         <Footer />
       </div>
-    </>
-  );
+    </>;
 };
-
 export default QAEngineerSarajevo;
