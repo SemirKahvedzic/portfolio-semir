@@ -100,8 +100,8 @@ const Navigation = () => {
     { label: "💼 Experience", id: "experience", type: "section" },
     { label: "🏆 Certs", id: "certifications", type: "section" },
     { label: "📬 Contact", id: "contact", type: "section" },
-    { label: "👤 About", id: "/qa-engineer-sarajevo", type: "page" },
-    { label: "🛠️ Services", id: "/qa-testing-sarajevo", type: "page" }
+    { label: "🛠️ Services", id: "/qa-testing-sarajevo", type: "page" },
+    { label: "👤 About", id: "/qa-engineer-sarajevo", type: "page" }
   ];
 
   const handleNavClick = (item: { id: string; type: string }) => {
