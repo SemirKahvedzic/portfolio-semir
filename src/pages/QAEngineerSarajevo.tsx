@@ -33,7 +33,7 @@ const QAEngineerSarajevo = () => {
   }];
   return <>
       <Helmet>
-        <title>QA Engineer Sarajevo | Manual + Automation (Playwright) – Semir Kahvedžić</title>
+        <title>QA Engineer Sarajevo | Manual + Automation (Playwright) - Semir Kahvedžić</title>
         <meta name="description" content="Experienced QA Engineer in Sarajevo with 4+ years in manual testing, Playwright automation, security testing & API testing. Available for full-time, contract & remote positions." />
         <link rel="canonical" href="https://portfoliosemir.com/qa-engineer-sarajevo" />
         <meta property="og:title" content="QA Engineer Sarajevo | Manual + Automation (Playwright)" />
@@ -133,7 +133,7 @@ const QAEngineerSarajevo = () => {
               
               
               <h1 className="text-3xl sm:text-4xl md:text-5xl lg:text-6xl font-heading font-bold mb-6 text-foreground">
-                QA Engineer in Sarajevo – <span className="gradient-text">Semir Kahvedžić</span>
+                QA Engineer in Sarajevo - <span className="gradient-text">Semir Kahvedžić</span>
               </h1>
               
               <p className="text-lg md:text-xl text-muted-foreground max-w-3xl mb-8">
