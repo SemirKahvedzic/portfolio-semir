@@ -1,5 +1,6 @@
 import { useLocation, Link } from "react-router-dom";
 import { useEffect } from "react";
+import { Helmet } from "react-helmet-async";
 import { Home } from "lucide-react";
 import { Button } from "@/components/ui/button";
 
@@ -11,7 +12,12 @@ const NotFound = () => {
   }, [location.pathname]);
 
   return (
-    <div className="min-h-screen bg-background flex items-center justify-center px-6 relative overflow-hidden">
+    <>
+      <Helmet>
+        <title>Page Not Found | Semir Kahvedžić</title>
+        <meta name="robots" content="noindex, nofollow" />
+      </Helmet>
+      <div className="min-h-screen bg-background flex items-center justify-center px-6 relative overflow-hidden">
       {/* Background gradient effects */}
       <div className="absolute inset-0 overflow-hidden">
         <div className="absolute top-1/4 left-1/4 w-96 h-96 bg-primary/10 rounded-full blur-3xl" />
@@ -49,7 +55,8 @@ const NotFound = () => {
           Attempted path: <code className="bg-muted px-2 py-1 rounded text-xs">{location.pathname}</code>
         </p>
       </div>
-    </div>
+      </div>
+    </>
   );
 };
 

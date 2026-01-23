@@ -1,3 +1,4 @@
+import { Helmet } from "react-helmet-async";
 import Navigation from "@/components/Navigation";
 import Hero from "@/components/Hero";
 import Skills from "@/components/Skills";
@@ -7,14 +8,20 @@ import Footer from "@/components/Footer";
 
 const Index = () => {
   return (
-    <div className="min-h-screen bg-background">
+    <>
+      <Helmet>
+        <title>QA Engineer Sarajevo | Manual & Automation Testing - Semir Kahvedžić</title>
+        <meta name="description" content="QA Engineer in Sarajevo with 4+ years in manual testing, Playwright automation, security & API testing. Available for freelance and full-time roles." />
+      </Helmet>
+      <div className="min-h-screen bg-background">
       <Navigation />
       <Hero />
       <Skills />
       <Experience />
       <Contact />
       <Footer />
-    </div>
+      </div>
+    </>
   );
 };
 
