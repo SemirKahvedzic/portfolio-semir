@@ -35,7 +35,7 @@ const ChatToggle = () => {
   ];
 
   return (
-    <div className="fixed bottom-4 right-4 z-50 flex flex-col items-end gap-3">
+    <div className="chat-toggle-wrapper fixed bottom-4 right-4 z-50 flex flex-col items-end gap-3 transition-opacity duration-200">
       {/* Contact Options */}
       <div
         className={`flex flex-col gap-2 transition-all duration-300 ${

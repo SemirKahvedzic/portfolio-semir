@@ -294,3 +294,13 @@
 .shape-zigzag {
   animation: float 6s ease-in-out infinite reverse;
 }
+
+/* Hide floating elements when mobile menu is open */
+body.mobile-menu-open .silktide-consent-manager-icon,
+body.mobile-menu-open #silktide-consent-manager-icon,
+body.mobile-menu-open [class*="silktide"],
+body.mobile-menu-open .chat-toggle-wrapper {
+  opacity: 0 !important;
+  pointer-events: none !important;
+  transition: opacity 0.2s ease-out;
+}
