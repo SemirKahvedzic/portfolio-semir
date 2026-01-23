@@ -78,12 +78,12 @@ const QAEngineerSarajevo = () => {
           <div className="absolute inset-0 bg-pattern opacity-50" />
           <div className="container mx-auto px-4 sm:px-6 relative z-10">
             <ScrollReveal>
-              <Link to="/" className="inline-flex items-center gap-2 text-muted-foreground hover:text-primary transition-colors mb-6">
+              <Link to="/" className="inline-flex items-center gap-2 text-muted-foreground hover:text-primary transition-colors mb-8">
                 <ArrowLeft className="w-4 h-4" />
                 Back to Portfolio
               </Link>
               
-              <Badge className="mb-4 bg-accent text-accent-foreground border-2 border-foreground/20 text-sm font-bold px-4 py-1.5 rounded-full shadow-cartoon">
+              <Badge className="mt-2 mb-4 bg-accent text-accent-foreground border-2 border-foreground/20 text-sm font-bold px-4 py-1.5 rounded-full shadow-cartoon">
                 💼 Available for Hire
               </Badge>
               
