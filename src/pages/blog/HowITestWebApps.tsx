@@ -6,6 +6,7 @@ import { Button } from "@/components/ui/button";
 import ScrollReveal from "@/components/ScrollReveal";
 import Navigation from "@/components/Navigation";
 import Footer from "@/components/Footer";
+import RelatedPosts from "@/components/RelatedPosts";
 
 const HowITestWebApps = () => {
   return (
@@ -187,6 +188,8 @@ const HowITestWebApps = () => {
             </div>
           </div>
         </article>
+
+        <RelatedPosts currentSlug="how-i-test-web-apps-qa-engineer-sarajevo" />
 
         <Footer />
       </div>

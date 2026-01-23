@@ -6,6 +6,7 @@ import { Button } from "@/components/ui/button";
 import ScrollReveal from "@/components/ScrollReveal";
 import Navigation from "@/components/Navigation";
 import Footer from "@/components/Footer";
+import RelatedPosts from "@/components/RelatedPosts";
 
 const ManualTestingChecklist = () => {
   const checklistSections = [
@@ -240,6 +241,8 @@ const ManualTestingChecklist = () => {
             </div>
           </div>
         </article>
+
+        <RelatedPosts currentSlug="manual-testing-checklist-web-apps" />
 
         <Footer />
       </div>
