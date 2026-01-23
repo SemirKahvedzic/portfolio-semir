@@ -6,6 +6,7 @@ import { Button } from "@/components/ui/button";
 import ScrollReveal from "@/components/ScrollReveal";
 import Navigation from "@/components/Navigation";
 import Footer from "@/components/Footer";
+import RelatedPosts from "@/components/RelatedPosts";
 
 const PlaywrightAutomationExample = () => {
   return (
@@ -266,6 +267,8 @@ jobs:
             </div>
           </div>
         </article>
+
+        <RelatedPosts currentSlug="playwright-automation-testing-example" />
 
         <Footer />
       </div>
