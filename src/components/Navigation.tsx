@@ -31,7 +31,7 @@ const Navigation = () => {
     return () => window.removeEventListener('scroll', handleScroll);
   }, []);
 
-  // Active section tracking (only on homepage)
+  // Active section tracking (only on homepage) + URL hash update
   useEffect(() => {
     if (!isHomePage) {
       setActiveSection(null);
@@ -48,10 +48,12 @@ const Navigation = () => {
           const scrollPosition = window.scrollY + 100;
           const isNearBottom = window.scrollY + window.innerHeight >= document.documentElement.scrollHeight - 50;
           
+          let newSection: string;
+          
           if (isNearBottom) {
-            setActiveSection('contact');
+            newSection = 'contact';
           } else {
-            let currentSection = 'hero';
+            newSection = 'hero';
             
             for (const sectionId of sections) {
               const section = document.getElementById(sectionId);
@@ -60,12 +62,18 @@ const Navigation = () => {
                 const offsetTop = rect.top + window.scrollY;
                 
                 if (scrollPosition >= offsetTop) {
-                  currentSection = sectionId;
+                  newSection = sectionId;
                 }
               }
             }
-            
-            setActiveSection(currentSection);
+          }
+          
+          setActiveSection(newSection);
+          
+          // Update URL hash without triggering scroll
+          const currentHash = window.location.hash.replace('#', '');
+          if (currentHash !== newSection) {
+            window.history.replaceState(null, '', `#${newSection}`);
           }
           
           ticking = false;
