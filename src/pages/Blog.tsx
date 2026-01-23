@@ -1,0 +1,159 @@
+import { Helmet } from "react-helmet-async";
+import { Link } from "react-router-dom";
+import { ArrowLeft, Calendar, Clock, ArrowRight } from "lucide-react";
+import { Badge } from "@/components/ui/badge";
+import ScrollReveal from "@/components/ScrollReveal";
+import Navigation from "@/components/Navigation";
+import Footer from "@/components/Footer";
+
+const Blog = () => {
+  const posts = [
+    {
+      slug: "how-i-test-web-apps-qa-engineer-sarajevo",
+      title: "How I Test Web Apps as a QA Engineer in Sarajevo",
+      excerpt: "A behind-the-scenes look at my QA testing workflow, tools, and methodologies I use to ensure web applications meet the highest quality standards.",
+      date: "January 20, 2025",
+      readTime: "8 min read",
+      tags: ["QA Testing", "Web Apps", "Sarajevo"]
+    },
+    {
+      slug: "playwright-automation-testing-example",
+      title: "Playwright Automation Testing Example (Real Test Framework)",
+      excerpt: "Step-by-step guide to building a real Playwright test automation framework with practical examples, best practices, and CI/CD integration.",
+      date: "January 15, 2025",
+      readTime: "12 min read",
+      tags: ["Playwright", "Automation", "TypeScript"]
+    },
+    {
+      slug: "manual-testing-checklist-web-apps",
+      title: "Manual Testing Checklist for Web Apps (QA Workflow)",
+      excerpt: "A comprehensive manual testing checklist covering functional testing, UI/UX validation, cross-browser testing, and more for web applications.",
+      date: "January 10, 2025",
+      readTime: "10 min read",
+      tags: ["Manual Testing", "Checklist", "QA Workflow"]
+    }
+  ];
+
+  return (
+    <>
+      <Helmet>
+        <title>QA Testing Blog | Tips, Tutorials & Best Practices – Semir Kahvedžić</title>
+        <meta name="description" content="QA testing blog with practical tips, Playwright automation tutorials, manual testing checklists, and software quality assurance best practices from a Sarajevo-based QA Engineer." />
+        <link rel="canonical" href="https://portfoliosemir.com/blog" />
+        <meta property="og:title" content="QA Testing Blog | Tips, Tutorials & Best Practices" />
+        <meta property="og:description" content="Practical QA testing tips, Playwright automation tutorials, and software quality assurance best practices." />
+        <meta property="og:url" content="https://portfoliosemir.com/blog" />
+        <meta property="og:type" content="blog" />
+        <meta name="twitter:title" content="QA Testing Blog | Tips, Tutorials & Best Practices" />
+        <meta name="twitter:description" content="Practical QA testing tips, Playwright automation tutorials, and software quality assurance best practices." />
+        <script type="application/ld+json">
+          {JSON.stringify({
+            "@context": "https://schema.org",
+            "@type": "Blog",
+            "name": "QA Testing Blog by Semir Kahvedžić",
+            "description": "QA testing blog with practical tips, tutorials, and best practices",
+            "url": "https://portfoliosemir.com/blog",
+            "author": {
+              "@type": "Person",
+              "name": "Semir Kahvedžić",
+              "jobTitle": "QA Engineer",
+              "url": "https://portfoliosemir.com"
+            },
+            "blogPost": posts.map(post => ({
+              "@type": "BlogPosting",
+              "headline": post.title,
+              "description": post.excerpt,
+              "url": `https://portfoliosemir.com/blog/${post.slug}`,
+              "author": {
+                "@type": "Person",
+                "name": "Semir Kahvedžić"
+              }
+            }))
+          })}
+        </script>
+      </Helmet>
+
+      <div className="min-h-screen bg-background">
+        <Navigation />
+        
+        {/* Hero Section */}
+        <section className="pt-24 pb-16 md:pt-32 md:pb-24 bg-gradient-hero relative overflow-hidden">
+          <div className="absolute inset-0 bg-pattern opacity-50" />
+          <div className="container mx-auto px-4 sm:px-6 relative z-10">
+            <ScrollReveal>
+              <Link to="/" className="inline-flex items-center gap-2 text-muted-foreground hover:text-primary transition-colors mb-8">
+                <ArrowLeft className="w-4 h-4" />
+                Back to Portfolio
+              </Link>
+              
+              <h1 className="text-3xl sm:text-4xl md:text-5xl lg:text-6xl font-heading font-bold mb-6 text-foreground">
+                📝 QA Testing <span className="gradient-text">Blog</span>
+              </h1>
+              
+              <p className="text-lg md:text-xl text-muted-foreground max-w-3xl">
+                Practical tips, tutorials, and insights on software testing, automation, 
+                and quality assurance from my experience as a QA Engineer in Sarajevo.
+              </p>
+            </ScrollReveal>
+          </div>
+        </section>
+
+        {/* Blog Posts */}
+        <section className="py-16 md:py-24 bg-background">
+          <div className="container mx-auto px-4 sm:px-6">
+            <div className="max-w-4xl mx-auto space-y-8">
+              {posts.map((post, index) => (
+                <ScrollReveal key={post.slug} delay={index * 100} direction="up">
+                  <Link to={`/blog/${post.slug}`} className="block group">
+                    <article className="relative">
+                      <div className="absolute inset-0 bg-primary rounded-2xl translate-x-2 translate-y-2 transition-transform group-hover:translate-x-3 group-hover:translate-y-3" />
+                      <div className="relative bg-card border-2 border-foreground/15 rounded-2xl p-6 md:p-8 transition-shadow group-hover:shadow-lg">
+                        <div className="flex flex-wrap gap-2 mb-4">
+                          {post.tags.map(tag => (
+                            <Badge key={tag} variant="secondary" className="text-xs">
+                              {tag}
+                            </Badge>
+                          ))}
+                        </div>
+                        
+                        <h2 className="text-xl md:text-2xl font-heading font-bold mb-3 text-foreground group-hover:text-primary transition-colors">
+                          {post.title}
+                        </h2>
+                        
+                        <p className="text-muted-foreground mb-4">
+                          {post.excerpt}
+                        </p>
+                        
+                        <div className="flex items-center justify-between">
+                          <div className="flex items-center gap-4 text-sm text-muted-foreground">
+                            <span className="flex items-center gap-1">
+                              <Calendar className="w-4 h-4" />
+                              {post.date}
+                            </span>
+                            <span className="flex items-center gap-1">
+                              <Clock className="w-4 h-4" />
+                              {post.readTime}
+                            </span>
+                          </div>
+                          
+                          <span className="flex items-center gap-1 text-primary font-semibold text-sm group-hover:gap-2 transition-all">
+                            Read more
+                            <ArrowRight className="w-4 h-4" />
+                          </span>
+                        </div>
+                      </div>
+                    </article>
+                  </Link>
+                </ScrollReveal>
+              ))}
+            </div>
+          </div>
+        </section>
+
+        <Footer />
+      </div>
+    </>
+  );
+};
+
+export default Blog;
