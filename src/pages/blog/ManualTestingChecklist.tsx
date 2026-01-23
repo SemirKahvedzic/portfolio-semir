@@ -111,7 +111,7 @@ const ManualTestingChecklist = () => {
               "jobTitle": "QA Engineer",
               "url": "https://portfoliosemir.com/qa-engineer-sarajevo"
             },
-            "datePublished": "2025-01-10",
+            "datePublished": "2026-01-10",
             "url": "https://portfoliosemir.com/blog/manual-testing-checklist-web-apps",
             "keywords": ["manual testing", "testing checklist", "QA workflow", "web apps", "software testing"]
           })}
@@ -148,7 +148,7 @@ const ManualTestingChecklist = () => {
                 </span>
                 <span className="flex items-center gap-2">
                   <Calendar className="w-4 h-4" />
-                  January 10, 2025
+                  January 10, 2026
                 </span>
                 <span className="flex items-center gap-2">
                   <Clock className="w-4 h-4" />

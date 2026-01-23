@@ -32,7 +32,7 @@ const HowITestWebApps = () => {
               "jobTitle": "QA Engineer",
               "url": "https://portfoliosemir.com/qa-engineer-sarajevo"
             },
-            "datePublished": "2025-01-20",
+            "datePublished": "2026-01-20",
             "url": "https://portfoliosemir.com/blog/how-i-test-web-apps-qa-engineer-sarajevo",
             "keywords": ["QA testing", "web apps", "software testing", "Sarajevo", "quality assurance"]
           })}
@@ -69,7 +69,7 @@ const HowITestWebApps = () => {
                 </span>
                 <span className="flex items-center gap-2">
                   <Calendar className="w-4 h-4" />
-                  January 20, 2025
+                  January 20, 2026
                 </span>
                 <span className="flex items-center gap-2">
                   <Clock className="w-4 h-4" />
