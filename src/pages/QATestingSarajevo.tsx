@@ -1,6 +1,7 @@
 import { Helmet } from "react-helmet-async";
 import { Button } from "@/components/ui/button";
 import { Badge } from "@/components/ui/badge";
+import { Accordion, AccordionContent, AccordionItem, AccordionTrigger } from "@/components/ui/accordion";
 import { ArrowRight, CheckCircle, FileText, Bug, Zap, Settings, TestTube, Code, Mail, Linkedin, Calendar, MapPin, ArrowLeft } from "lucide-react";
 import { Link } from "react-router-dom";
 import ScrollReveal from "@/components/ScrollReveal";
@@ -51,27 +52,83 @@ const QATestingSarajevo = () => {
         <meta name="twitter:description" content="Professional QA testing services in Sarajevo. Manual testing, Playwright automation, API testing, and complete QA solutions." />
         <script type="application/ld+json">
           {JSON.stringify({
-          "@context": "https://schema.org",
-          "@type": "ProfessionalService",
-          "name": "QA Testing Services Sarajevo - Semir Kahvedžić",
-          "description": "Professional QA testing services including manual testing, automation testing with Playwright, API testing, and QA process setup.",
-          "url": "https://portfoliosemir.com/qa-testing-sarajevo",
-          "provider": {
-            "@type": "Person",
-            "name": "Semir Kahvedžić",
-            "jobTitle": "QA Engineer",
-            "url": "https://portfoliosemir.com"
-          },
-          "areaServed": {
-            "@type": "City",
-            "name": "Sarajevo"
-          },
-          "serviceType": ["Manual Testing", "Automation Testing", "API Testing", "Regression Testing", "QA Process Setup"],
-          "offers": {
-            "@type": "Offer",
-            "availability": "https://schema.org/InStock"
-          }
-        })}
+            "@context": "https://schema.org",
+            "@type": "ProfessionalService",
+            "name": "QA Testing Services Sarajevo - Semir Kahvedžić",
+            "description": "Professional QA testing services including manual testing, automation testing with Playwright, API testing, and QA process setup.",
+            "url": "https://portfoliosemir.com/qa-testing-sarajevo",
+            "provider": {
+              "@type": "Person",
+              "name": "Semir Kahvedžić",
+              "jobTitle": "QA Engineer",
+              "url": "https://portfoliosemir.com"
+            },
+            "areaServed": {
+              "@type": "City",
+              "name": "Sarajevo"
+            },
+            "serviceType": ["Manual Testing", "Automation Testing", "API Testing", "Regression Testing", "QA Process Setup"],
+            "offers": {
+              "@type": "Offer",
+              "availability": "https://schema.org/InStock"
+            }
+          })}
+        </script>
+        <script type="application/ld+json">
+          {JSON.stringify({
+            "@context": "https://schema.org",
+            "@type": "FAQPage",
+            "mainEntity": [
+              {
+                "@type": "Question",
+                "name": "What types of QA testing services do you offer?",
+                "acceptedAnswer": {
+                  "@type": "Answer",
+                  "text": "I offer comprehensive QA services including manual testing, automation testing with Playwright, API testing with Postman, regression testing, test case writing, bug reporting, and QA process setup for teams."
+                }
+              },
+              {
+                "@type": "Question",
+                "name": "How much do your QA testing services cost?",
+                "acceptedAnswer": {
+                  "@type": "Answer",
+                  "text": "Pricing depends on project scope, complexity, and duration. I offer flexible engagement models including hourly rates, fixed-price projects, and retainer agreements. Contact me for a personalized quote based on your specific needs."
+                }
+              },
+              {
+                "@type": "Question",
+                "name": "Do you work with clients outside of Sarajevo?",
+                "acceptedAnswer": {
+                  "@type": "Answer",
+                  "text": "Yes! While I'm based in Sarajevo, I work with clients worldwide. I have extensive experience collaborating with remote teams across different time zones and can adapt to your preferred communication methods and work hours."
+                }
+              },
+              {
+                "@type": "Question",
+                "name": "What is your typical turnaround time for testing projects?",
+                "acceptedAnswer": {
+                  "@type": "Answer",
+                  "text": "Turnaround time varies based on project scope. Small testing sprints can be completed within 1-2 weeks, while larger automation projects may take 4-8 weeks. I provide detailed timelines during project planning."
+                }
+              },
+              {
+                "@type": "Question",
+                "name": "What deliverables will I receive?",
+                "acceptedAnswer": {
+                  "@type": "Answer",
+                  "text": "Depending on the service, deliverables include test plans, detailed test cases, comprehensive bug reports with reproduction steps, automation test suites with documentation, CI/CD integration, and final test summary reports."
+                }
+              },
+              {
+                "@type": "Question",
+                "name": "Can you help set up QA processes for my team?",
+                "acceptedAnswer": {
+                  "@type": "Answer",
+                  "text": "Absolutely! I offer QA consulting services including process setup, tool selection and configuration, best practices training, and documentation. I can help establish testing workflows that scale with your team."
+                }
+              }
+            ]
+          })}
         </script>
       </Helmet>
 
@@ -173,6 +230,94 @@ const QATestingSarajevo = () => {
                 </div>
               </div>
             </ScrollReveal>
+          </div>
+        </section>
+
+        {/* FAQ Section */}
+        <section className="py-16 md:py-24 bg-background">
+          <div className="container mx-auto px-4 sm:px-6">
+            <ScrollReveal>
+              <div className="text-center mb-12">
+                <h2 className="text-2xl sm:text-3xl md:text-4xl font-heading font-bold mb-4 text-foreground">
+                  ❓ Frequently Asked Questions
+                </h2>
+                <p className="text-muted-foreground max-w-2xl mx-auto">
+                  Common questions about my QA testing services and how I can help your project.
+                </p>
+              </div>
+            </ScrollReveal>
+
+            <div className="max-w-3xl mx-auto">
+              <ScrollReveal delay={100}>
+                <Accordion type="single" collapsible className="space-y-4">
+                  <AccordionItem value="services" className="bg-card border-2 border-foreground/10 rounded-2xl px-6 data-[state=open]:shadow-lg transition-shadow">
+                    <AccordionTrigger className="font-heading font-bold text-left hover:no-underline py-5">
+                      What types of QA testing services do you offer?
+                    </AccordionTrigger>
+                    <AccordionContent className="text-muted-foreground pb-5">
+                      I offer comprehensive QA services including manual testing, automation testing with Playwright, 
+                      API testing with Postman, regression testing, test case writing, bug reporting, and QA process 
+                      setup for teams.
+                    </AccordionContent>
+                  </AccordionItem>
+
+                  <AccordionItem value="pricing" className="bg-card border-2 border-foreground/10 rounded-2xl px-6 data-[state=open]:shadow-lg transition-shadow">
+                    <AccordionTrigger className="font-heading font-bold text-left hover:no-underline py-5">
+                      How much do your QA testing services cost?
+                    </AccordionTrigger>
+                    <AccordionContent className="text-muted-foreground pb-5">
+                      Pricing depends on project scope, complexity, and duration. I offer flexible engagement models 
+                      including hourly rates, fixed-price projects, and retainer agreements. Contact me for a 
+                      personalized quote based on your specific needs.
+                    </AccordionContent>
+                  </AccordionItem>
+
+                  <AccordionItem value="remote" className="bg-card border-2 border-foreground/10 rounded-2xl px-6 data-[state=open]:shadow-lg transition-shadow">
+                    <AccordionTrigger className="font-heading font-bold text-left hover:no-underline py-5">
+                      Do you work with clients outside of Sarajevo?
+                    </AccordionTrigger>
+                    <AccordionContent className="text-muted-foreground pb-5">
+                      Yes! While I'm based in Sarajevo, I work with clients worldwide. I have extensive experience 
+                      collaborating with remote teams across different time zones and can adapt to your preferred 
+                      communication methods and work hours.
+                    </AccordionContent>
+                  </AccordionItem>
+
+                  <AccordionItem value="turnaround" className="bg-card border-2 border-foreground/10 rounded-2xl px-6 data-[state=open]:shadow-lg transition-shadow">
+                    <AccordionTrigger className="font-heading font-bold text-left hover:no-underline py-5">
+                      What is your typical turnaround time for testing projects?
+                    </AccordionTrigger>
+                    <AccordionContent className="text-muted-foreground pb-5">
+                      Turnaround time varies based on project scope. Small testing sprints can be completed within 
+                      1-2 weeks, while larger automation projects may take 4-8 weeks. I provide detailed timelines 
+                      during project planning.
+                    </AccordionContent>
+                  </AccordionItem>
+
+                  <AccordionItem value="deliverables" className="bg-card border-2 border-foreground/10 rounded-2xl px-6 data-[state=open]:shadow-lg transition-shadow">
+                    <AccordionTrigger className="font-heading font-bold text-left hover:no-underline py-5">
+                      What deliverables will I receive?
+                    </AccordionTrigger>
+                    <AccordionContent className="text-muted-foreground pb-5">
+                      Depending on the service, deliverables include test plans, detailed test cases, comprehensive 
+                      bug reports with reproduction steps, automation test suites with documentation, CI/CD integration, 
+                      and final test summary reports.
+                    </AccordionContent>
+                  </AccordionItem>
+
+                  <AccordionItem value="consulting" className="bg-card border-2 border-foreground/10 rounded-2xl px-6 data-[state=open]:shadow-lg transition-shadow">
+                    <AccordionTrigger className="font-heading font-bold text-left hover:no-underline py-5">
+                      Can you help set up QA processes for my team?
+                    </AccordionTrigger>
+                    <AccordionContent className="text-muted-foreground pb-5">
+                      Absolutely! I offer QA consulting services including process setup, tool selection and 
+                      configuration, best practices training, and documentation. I can help establish testing 
+                      workflows that scale with your team.
+                    </AccordionContent>
+                  </AccordionItem>
+                </Accordion>
+              </ScrollReveal>
+            </div>
           </div>
         </section>
 
