@@ -1,6 +1,7 @@
 import { Button } from "@/components/ui/button";
 import { Badge } from "@/components/ui/badge";
-import { ArrowDown, Mail, Linkedin, MapPin, Sparkles } from "lucide-react";
+import { ArrowDown, Mail, Linkedin, MapPin, Sparkles, Briefcase, TestTube } from "lucide-react";
+import { Link } from "react-router-dom";
 import MemphisShapes from "@/components/MemphisShapes";
 
 const Hero = () => {
@@ -63,9 +64,22 @@ const Hero = () => {
               </p>
             </div>
             
-            <p className="animate-fade-up text-xs sm:text-sm md:text-base text-muted-foreground mb-4 sm:mb-8 max-w-xl mx-auto lg:mx-0 leading-relaxed" style={{ animationDelay: '0.4s' }}>
+            <p className="animate-fade-up text-xs sm:text-sm md:text-base text-muted-foreground mb-2 sm:mb-4 max-w-xl mx-auto lg:mx-0 leading-relaxed" style={{ animationDelay: '0.4s' }}>
+              QA Engineer based in Sarajevo, available for freelance QA testing and full-time roles. 
               I break things (professionally!) with penetration testing, security assessment, and test automation. 4+ years of making software bulletproof! 💪
             </p>
+
+            {/* Quick Links to SEO Pages */}
+            <div className="animate-fade-up flex flex-wrap justify-center lg:justify-start gap-2 mb-4 sm:mb-6" style={{ animationDelay: '0.45s' }}>
+              <Link to="/qa-testing-sarajevo" className="flex items-center gap-1.5 bg-primary/10 border-2 border-primary/20 rounded-full px-3 py-1.5 text-xs sm:text-sm font-medium text-foreground hover:bg-primary/20 transition-all">
+                <TestTube size={14} className="text-primary" />
+                QA Testing Services
+              </Link>
+              <Link to="/qa-engineer-sarajevo" className="flex items-center gap-1.5 bg-accent/20 border-2 border-accent/30 rounded-full px-3 py-1.5 text-xs sm:text-sm font-medium text-foreground hover:bg-accent/30 transition-all">
+                <Briefcase size={14} className="text-accent" />
+                Hire QA Engineer
+              </Link>
+            </div>
 
             {/* Contact Info - Fun pill style - Stack on mobile */}
             <div className="animate-fade-up flex flex-col sm:flex-row flex-wrap justify-center lg:justify-start gap-2 mb-5 sm:mb-8 text-xs sm:text-sm" style={{ animationDelay: '0.5s' }}>
