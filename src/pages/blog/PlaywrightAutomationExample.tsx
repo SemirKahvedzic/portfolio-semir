@@ -231,7 +231,7 @@ jobs:
                 <h2 className="text-2xl font-heading font-bold mt-12 mb-4 text-foreground">Best Practices</h2>
                 <ul className="list-disc pl-6 space-y-2 text-muted-foreground mb-6">
                   <li>Use descriptive test names that explain the expected behavior</li>
-                  <li>Keep tests independent—each test should set up its own state</li>
+                  <li>Keep tests independent-each test should set up its own state</li>
                   <li>Use fixtures for common setup and teardown</li>
                   <li>Avoid hard-coded waits; use Playwright's auto-wait</li>
                   <li>Run tests in parallel for faster feedback</li>
