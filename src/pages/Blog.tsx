@@ -12,7 +12,7 @@ const Blog = () => {
       slug: "how-i-test-web-apps-qa-engineer-sarajevo",
       title: "How I Test Web Apps as a QA Engineer in Sarajevo",
       excerpt: "A behind-the-scenes look at my QA testing workflow, tools, and methodologies I use to ensure web applications meet the highest quality standards.",
-      date: "January 20, 2025",
+      date: "January 20, 2026",
       readTime: "8 min read",
       tags: ["QA Testing", "Web Apps", "Sarajevo"]
     },
@@ -20,7 +20,7 @@ const Blog = () => {
       slug: "playwright-automation-testing-example",
       title: "Playwright Automation Testing Example (Real Test Framework)",
       excerpt: "Step-by-step guide to building a real Playwright test automation framework with practical examples, best practices, and CI/CD integration.",
-      date: "January 15, 2025",
+      date: "January 15, 2026",
       readTime: "12 min read",
       tags: ["Playwright", "Automation", "TypeScript"]
     },
@@ -28,7 +28,7 @@ const Blog = () => {
       slug: "manual-testing-checklist-web-apps",
       title: "Manual Testing Checklist for Web Apps (QA Workflow)",
       excerpt: "A comprehensive manual testing checklist covering functional testing, UI/UX validation, cross-browser testing, and more for web applications.",
-      date: "January 10, 2025",
+      date: "January 10, 2026",
       readTime: "10 min read",
       tags: ["Manual Testing", "Checklist", "QA Workflow"]
     }

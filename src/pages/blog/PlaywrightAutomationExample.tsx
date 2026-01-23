@@ -32,7 +32,7 @@ const PlaywrightAutomationExample = () => {
               "jobTitle": "QA Engineer",
               "url": "https://portfoliosemir.com/qa-engineer-sarajevo"
             },
-            "datePublished": "2025-01-15",
+            "datePublished": "2026-01-15",
             "url": "https://portfoliosemir.com/blog/playwright-automation-testing-example",
             "keywords": ["Playwright", "automation testing", "TypeScript", "test framework", "CI/CD"]
           })}
@@ -69,7 +69,7 @@ const PlaywrightAutomationExample = () => {
                 </span>
                 <span className="flex items-center gap-2">
                   <Calendar className="w-4 h-4" />
-                  January 15, 2025
+                  January 15, 2026
                 </span>
                 <span className="flex items-center gap-2">
                   <Clock className="w-4 h-4" />
