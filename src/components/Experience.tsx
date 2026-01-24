@@ -2,9 +2,9 @@ import { Badge } from "@/components/ui/badge";
 import { Building, Calendar, MapPin, Award, ExternalLink, Briefcase } from "lucide-react";
 import { Button } from "@/components/ui/button";
 import ScrollReveal from "@/components/ScrollReveal";
-import roaringtonLogo from "@/assets/roarington-logo-small.webp";
+import roaringtonLogo from "@/assets/roarington-logo-96.webp";
 import ovrlayLogo from "@/assets/ovrlay-logo-new.png";
-import weownLogo from "@/assets/weown-logo-small.webp";
+import weownLogo from "@/assets/weown-logo-96.webp";
 import gimnazijaLogo from "@/assets/gimnazija-logo.png";
 
 const Experience = () => {
