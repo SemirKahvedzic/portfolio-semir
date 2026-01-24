@@ -20,12 +20,12 @@
 
     /* Brand colors - Hot Coral */
     --primary: 12 90% 60%;
-    --primary-foreground: 40 100% 99%;
+    --primary-foreground: 20 80% 15%;
     --primary-glow: 12 100% 70%;
 
     /* Secondary palette - Warm Pink */
     --secondary: 350 80% 65%;
-    --secondary-foreground: 40 100% 99%;
+    --secondary-foreground: 20 80% 15%;
 
     /* Muted elements - Soft peachy */
     --muted: 30 60% 92%;
@@ -37,7 +37,7 @@
 
     /* Tertiary - Coral Pink */
     --tertiary: 5 85% 65%;
-    --tertiary-foreground: 40 100% 99%;
+    --tertiary-foreground: 20 80% 15%;
 
     /* Status colors */
     --destructive: 0 84% 60%;
