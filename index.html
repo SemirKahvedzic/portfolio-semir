@@ -62,9 +62,10 @@
     <link rel="modulepreload" href="/src/pages/Index.tsx">
     <noscript><link href="https://fonts.googleapis.com/css2?family=Fredoka:wght@400;500;600;700&family=Nunito:wght@400;500;600;700&display=swap" rel="stylesheet"></noscript>
     
-    <!-- Cookie Consent Manager -->
-    <link rel="stylesheet" id="silktide-consent-manager-css" href="/cookie-banner/silktide-consent-manager.css">
-    <script src="/cookie-banner/silktide-consent-manager.js"></script>
+    <!-- Cookie Consent Manager - deferred to not block render -->
+    <link rel="stylesheet" id="silktide-consent-manager-css" href="/cookie-banner/silktide-consent-manager.css" media="print" onload="this.media='all'">
+    <noscript><link rel="stylesheet" href="/cookie-banner/silktide-consent-manager.css"></noscript>
+    <script defer src="/cookie-banner/silktide-consent-manager.js"></script>
     <script>
       window.addEventListener('DOMContentLoaded', function() {
         silktideCookieBannerManager.updateCookieBannerConfig({
