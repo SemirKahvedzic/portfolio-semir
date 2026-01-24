@@ -3,6 +3,7 @@ import { Badge } from "@/components/ui/badge";
 import { ArrowDown, Mail, Linkedin, MapPin, Sparkles, Briefcase, TestTube } from "lucide-react";
 import { Link } from "react-router-dom";
 import MemphisShapes from "@/components/MemphisShapes";
+import profileHero from "@/assets/profile-hero-320.webp";
 const Hero = () => {
   const scrollToSection = (sectionId: string) => {
     document.getElementById(sectionId)?.scrollIntoView({
@@ -24,7 +25,7 @@ const Hero = () => {
               {/* Fun offset shadow box */}
               <div className="absolute inset-0 bg-primary rounded-2xl sm:rounded-3xl translate-x-2 translate-y-2 sm:translate-x-3 sm:translate-y-3" />
               <div className="relative w-32 h-32 sm:w-44 sm:h-44 md:w-56 md:h-56 lg:w-72 lg:h-72 rounded-2xl sm:rounded-3xl overflow-hidden border-3 sm:border-4 border-foreground/20 bg-card">
-                <img src="/profile-hero-small.webp" alt="Semir Kahvedzic - QA Engineer" className="w-full h-full object-cover" width="288" height="288" loading="eager" fetchPriority="high" />
+                <img src={profileHero} alt="Semir Kahvedzic - QA Engineer" className="w-full h-full object-cover" width="288" height="288" loading="eager" fetchPriority="high" />
               </div>
               {/* Decorative shapes - hidden on mobile */}
               <div className="absolute -top-3 -right-3 sm:-top-4 sm:-right-4 w-6 h-6 sm:w-8 sm:h-8 bg-accent rounded-full animate-float hidden sm:block" style={{
