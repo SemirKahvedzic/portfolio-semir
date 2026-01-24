@@ -14,11 +14,12 @@
               --boxShadow: 4px 4px 0px #2d2a26;
               --fontFamily: 'Nunito', Helvetica Neue, Segoe UI, Arial, sans-serif;
               --primaryColor: #ff6b35;
+              --primaryForeground: #2d2a26;
               --backgroundColor: #fffbf5;
               --textColor: #2d2a26;
               --backdropBackgroundColor: rgba(45, 42, 38, 0.6);
               --backdropBackgroundBlur: 8px;
-              --cookieIconColor: #fffbf5;
+              --cookieIconColor: #2d2a26;
               --cookieIconBackgroundColor: #ff6b35;
               position: fixed;
   bottom: 0;
@@ -81,7 +82,7 @@
 -------------------------------- */
 
 #silktide-wrapper .st-button {
-  color: var(--backgroundColor);
+  color: var(--primaryForeground);
   background-color: var(--primaryColor);
   border: 2px solid var(--primaryColor);
   padding: 10px 20px;
@@ -92,7 +93,7 @@
   line-height: 20px;
   cursor: pointer;
   border-radius: 6px;
-  font-weight: 500;
+  font-weight: 600;
   transition: all 0.2s ease;
 }
 
@@ -102,7 +103,7 @@
 #silktide-wrapper .st-button--primary:hover {
   background-color: #e55a2b;
   border-color: #e55a2b;
-  color: #fffbf5;
+  color: #2d2a26;
 }
 
 #silktide-wrapper .st-button--secondary {
