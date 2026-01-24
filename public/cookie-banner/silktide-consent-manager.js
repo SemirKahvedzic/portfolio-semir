@@ -644,9 +644,11 @@ class SilktideCookieBanner {
         }
       });
 
-      // Set initial focus
+      // Set initial focus - deferred to avoid forced reflow
       if (this.config.mode !== 'wizard') {
-        acceptButton?.focus();
+        requestAnimationFrame(() => {
+          acceptButton?.focus();
+        });
       }
     }
 
