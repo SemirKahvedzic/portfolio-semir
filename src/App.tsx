@@ -17,6 +17,8 @@ const Blog = lazy(() => import("./pages/Blog"));
 const HowITestWebApps = lazy(() => import("./pages/blog/HowITestWebApps"));
 const PlaywrightAutomationExample = lazy(() => import("./pages/blog/PlaywrightAutomationExample"));
 const ManualTestingChecklist = lazy(() => import("./pages/blog/ManualTestingChecklist"));
+const PrivacyPolicy = lazy(() => import("./pages/PrivacyPolicy"));
+const CookiePolicy = lazy(() => import("./pages/CookiePolicy"));
 
 const queryClient = new QueryClient();
 
@@ -37,6 +39,8 @@ const App = () => (
               <Route path="/blog/how-i-test-web-apps-qa-engineer-sarajevo" element={<HowITestWebApps />} />
               <Route path="/blog/playwright-automation-testing-example" element={<PlaywrightAutomationExample />} />
               <Route path="/blog/manual-testing-checklist-web-apps" element={<ManualTestingChecklist />} />
+              <Route path="/privacy-policy" element={<PrivacyPolicy />} />
+              <Route path="/cookie-policy" element={<CookiePolicy />} />
               {/* ADD ALL CUSTOM ROUTES ABOVE THE CATCH-ALL "*" ROUTE */}
               <Route path="*" element={<NotFound />} />
             </Routes>
