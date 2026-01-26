@@ -1,4 +1,5 @@
 import { Heart } from "lucide-react";
+import { Link } from "react-router-dom";
 import ScrollReveal from "@/components/ScrollReveal";
 
 const Footer = () => {
@@ -11,7 +12,16 @@ const Footer = () => {
       
       <div className="container mx-auto px-4 sm:px-6 relative z-10">
         <ScrollReveal direction="fade" duration={500}>
-          <div className="text-center">
+          <div className="flex flex-col items-center gap-3">
+            <div className="flex items-center gap-3 text-xs text-muted-foreground">
+              <Link to="/privacy-policy" className="hover:text-primary transition-colors">
+                Privacy Policy
+              </Link>
+              <span>•</span>
+              <Link to="/cookie-policy" className="hover:text-primary transition-colors">
+                Cookie Policy
+              </Link>
+            </div>
             <p className="text-xs sm:text-sm text-muted-foreground flex items-center justify-center gap-1.5 font-medium">
               Made with <Heart className="w-3.5 h-3.5 text-secondary fill-secondary animate-pulse" /> by{' '}
               <a 
