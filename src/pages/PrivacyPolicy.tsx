@@ -11,7 +11,7 @@ const PrivacyPolicy = () => {
       <Helmet>
         <title>Privacy Policy | Semir Kahvedžić</title>
         <meta name="description" content="Privacy Policy for Semir Kahvedžić's portfolio website. Learn how we collect, use, and protect your personal information." />
-        <meta name="robots" content="noindex, follow" />
+        <link rel="canonical" href="https://portfoliosemir.com/privacy-policy" />
       </Helmet>
       <div className="min-h-screen bg-background">
         <Navigation />

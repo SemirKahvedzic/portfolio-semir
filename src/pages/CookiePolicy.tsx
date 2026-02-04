@@ -11,7 +11,7 @@ const CookiePolicy = () => {
       <Helmet>
         <title>Cookie Policy | Semir Kahvedžić</title>
         <meta name="description" content="Cookie Policy for Semir Kahvedžić's portfolio website. Learn about the cookies we use and how to manage your preferences." />
-        <meta name="robots" content="noindex, follow" />
+        <link rel="canonical" href="https://portfoliosemir.com/cookie-policy" />
       </Helmet>
       <div className="min-h-screen bg-background">
         <Navigation />
