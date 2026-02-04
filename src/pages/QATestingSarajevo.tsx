@@ -52,83 +52,76 @@ const QATestingSarajevo = () => {
         <meta name="twitter:description" content="Professional QA testing services in Sarajevo. Manual testing, Playwright automation, API testing, and complete QA solutions." />
         <script type="application/ld+json">
           {JSON.stringify({
-            "@context": "https://schema.org",
-            "@type": "ProfessionalService",
-            "name": "QA Testing Services Sarajevo - Semir Kahvedžić",
-            "description": "Professional QA testing services including manual testing, automation testing with Playwright, API testing, and QA process setup.",
-            "url": "https://portfoliosemir.com/qa-testing-sarajevo",
-            "provider": {
-              "@type": "Person",
-              "name": "Semir Kahvedžić",
-              "jobTitle": "QA Engineer",
-              "url": "https://portfoliosemir.com"
-            },
-            "areaServed": {
-              "@type": "City",
-              "name": "Sarajevo"
-            },
-            "serviceType": ["Manual Testing", "Automation Testing", "API Testing", "Regression Testing", "QA Process Setup"],
-            "offers": {
-              "@type": "Offer",
-              "availability": "https://schema.org/InStock"
-            }
-          })}
+          "@context": "https://schema.org",
+          "@type": "ProfessionalService",
+          "name": "QA Testing Services Sarajevo - Semir Kahvedžić",
+          "description": "Professional QA testing services including manual testing, automation testing with Playwright, API testing, and QA process setup.",
+          "url": "https://portfoliosemir.com/qa-testing-sarajevo",
+          "provider": {
+            "@type": "Person",
+            "name": "Semir Kahvedžić",
+            "jobTitle": "QA Engineer",
+            "url": "https://portfoliosemir.com"
+          },
+          "areaServed": {
+            "@type": "City",
+            "name": "Sarajevo"
+          },
+          "serviceType": ["Manual Testing", "Automation Testing", "API Testing", "Regression Testing", "QA Process Setup"],
+          "offers": {
+            "@type": "Offer",
+            "availability": "https://schema.org/InStock"
+          }
+        })}
         </script>
         <script type="application/ld+json">
           {JSON.stringify({
-            "@context": "https://schema.org",
-            "@type": "FAQPage",
-            "mainEntity": [
-              {
-                "@type": "Question",
-                "name": "What types of QA testing services do you offer?",
-                "acceptedAnswer": {
-                  "@type": "Answer",
-                  "text": "I offer comprehensive QA services including manual testing, automation testing with Playwright, API testing with Postman, regression testing, test case writing, bug reporting, and QA process setup for teams."
-                }
-              },
-              {
-                "@type": "Question",
-                "name": "How much do your QA testing services cost?",
-                "acceptedAnswer": {
-                  "@type": "Answer",
-                  "text": "Pricing depends on project scope, complexity, and duration. I offer flexible engagement models including hourly rates, fixed-price projects, and retainer agreements. Contact me for a personalized quote based on your specific needs."
-                }
-              },
-              {
-                "@type": "Question",
-                "name": "Do you work with clients outside of Sarajevo?",
-                "acceptedAnswer": {
-                  "@type": "Answer",
-                  "text": "Yes! While I'm based in Sarajevo, I work with clients worldwide. I have extensive experience collaborating with remote teams across different time zones and can adapt to your preferred communication methods and work hours."
-                }
-              },
-              {
-                "@type": "Question",
-                "name": "What is your typical turnaround time for testing projects?",
-                "acceptedAnswer": {
-                  "@type": "Answer",
-                  "text": "Turnaround time varies based on project scope. Small testing sprints can be completed within 1-2 weeks, while larger automation projects may take 4-8 weeks. I provide detailed timelines during project planning."
-                }
-              },
-              {
-                "@type": "Question",
-                "name": "What deliverables will I receive?",
-                "acceptedAnswer": {
-                  "@type": "Answer",
-                  "text": "Depending on the service, deliverables include test plans, detailed test cases, comprehensive bug reports with reproduction steps, automation test suites with documentation, CI/CD integration, and final test summary reports."
-                }
-              },
-              {
-                "@type": "Question",
-                "name": "Can you help set up QA processes for my team?",
-                "acceptedAnswer": {
-                  "@type": "Answer",
-                  "text": "Absolutely! I offer QA consulting services including process setup, tool selection and configuration, best practices training, and documentation. I can help establish testing workflows that scale with your team."
-                }
-              }
-            ]
-          })}
+          "@context": "https://schema.org",
+          "@type": "FAQPage",
+          "mainEntity": [{
+            "@type": "Question",
+            "name": "What types of QA testing services do you offer?",
+            "acceptedAnswer": {
+              "@type": "Answer",
+              "text": "I offer comprehensive QA services including manual testing, automation testing with Playwright, API testing with Postman, regression testing, test case writing, bug reporting, and QA process setup for teams."
+            }
+          }, {
+            "@type": "Question",
+            "name": "How much do your QA testing services cost?",
+            "acceptedAnswer": {
+              "@type": "Answer",
+              "text": "Pricing depends on project scope, complexity, and duration. I offer flexible engagement models including hourly rates, fixed-price projects, and retainer agreements. Contact me for a personalized quote based on your specific needs."
+            }
+          }, {
+            "@type": "Question",
+            "name": "Do you work with clients outside of Sarajevo?",
+            "acceptedAnswer": {
+              "@type": "Answer",
+              "text": "Yes! While I'm based in Sarajevo, I work with clients worldwide. I have extensive experience collaborating with remote teams across different time zones and can adapt to your preferred communication methods and work hours."
+            }
+          }, {
+            "@type": "Question",
+            "name": "What is your typical turnaround time for testing projects?",
+            "acceptedAnswer": {
+              "@type": "Answer",
+              "text": "Turnaround time varies based on project scope. Small testing sprints can be completed within 1-2 weeks, while larger automation projects may take 4-8 weeks. I provide detailed timelines during project planning."
+            }
+          }, {
+            "@type": "Question",
+            "name": "What deliverables will I receive?",
+            "acceptedAnswer": {
+              "@type": "Answer",
+              "text": "Depending on the service, deliverables include test plans, detailed test cases, comprehensive bug reports with reproduction steps, automation test suites with documentation, CI/CD integration, and final test summary reports."
+            }
+          }, {
+            "@type": "Question",
+            "name": "Can you help set up QA processes for my team?",
+            "acceptedAnswer": {
+              "@type": "Answer",
+              "text": "Absolutely! I offer QA consulting services including process setup, tool selection and configuration, best practices training, and documentation. I can help establish testing workflows that scale with your team."
+            }
+          }]
+        })}
         </script>
       </Helmet>
 
@@ -349,8 +342,7 @@ const QATestingSarajevo = () => {
                   </Button>
                 </div>
                 
-                <div className="mt-8 flex items-center justify-center gap-2 text-sm text-muted-foreground">
-                  <MapPin className="w-4 h-4" />
+                <div className="mt-8 flex items-center justify-center gap-2 text-sm text-muted-foreground">Sarajevo, Bosnia • Available worldwide remotely<MapPin className="w-4 h-4" />
                   Based in Sarajevo, Bosnia • Available worldwide remotely
                 </div>
               </div>
