@@ -1,4 +1,4 @@
-import { lazy, Suspense } from "react";
+import { lazy, Suspense, useEffect } from "react";
 import { Toaster } from "@/components/ui/toaster";
 import { Toaster as Sonner } from "@/components/ui/sonner";
 import { TooltipProvider } from "@/components/ui/tooltip";
@@ -8,6 +8,22 @@ import { HelmetProvider } from "react-helmet-async";
 import ScrollToTop from "./components/ScrollToTop";
 import ChatToggle from "./components/ChatToggle";
 
+// Global handler for unhandled promise rejections (prevents DOM crashes from GTM/external scripts)
+const useGlobalErrorHandler = () => {
+  useEffect(() => {
+    const handleRejection = (event: PromiseRejectionEvent) => {
+      // Suppress removeChild errors caused by external scripts (GTM, cookie banner, etc.)
+      if (event.reason?.message?.includes('removeChild')) {
+        console.warn('Suppressed external script DOM error:', event.reason);
+        event.preventDefault();
+        return;
+      }
+    };
+
+    window.addEventListener("unhandledrejection", handleRejection);
+    return () => window.removeEventListener("unhandledrejection", handleRejection);
+  }, []);
+};
 // Lazy load pages for code splitting
 const Index = lazy(() => import("./pages/Index"));
 const NotFound = lazy(() => import("./pages/NotFound"));
@@ -22,34 +38,38 @@ const CookiePolicy = lazy(() => import("./pages/CookiePolicy"));
 
 const queryClient = new QueryClient();
 
-const App = () => (
-  <HelmetProvider>
-    <QueryClientProvider client={queryClient}>
-      <TooltipProvider>
-        <Toaster />
-        <Sonner />
-        <BrowserRouter>
-          <ScrollToTop />
-          <Suspense fallback={<div className="min-h-screen bg-background" />}>
-            <Routes>
-              <Route path="/" element={<Index />} />
-              <Route path="/qa-testing-sarajevo" element={<QATestingSarajevo />} />
-              <Route path="/qa-engineer-sarajevo" element={<QAEngineerSarajevo />} />
-              <Route path="/blog" element={<Blog />} />
-              <Route path="/blog/how-i-test-web-apps-qa-engineer-sarajevo" element={<HowITestWebApps />} />
-              <Route path="/blog/playwright-automation-testing-example" element={<PlaywrightAutomationExample />} />
-              <Route path="/blog/manual-testing-checklist-web-apps" element={<ManualTestingChecklist />} />
-              <Route path="/privacy-policy" element={<PrivacyPolicy />} />
-              <Route path="/cookie-policy" element={<CookiePolicy />} />
-              {/* ADD ALL CUSTOM ROUTES ABOVE THE CATCH-ALL "*" ROUTE */}
-              <Route path="*" element={<NotFound />} />
-            </Routes>
-          </Suspense>
-          <ChatToggle />
-        </BrowserRouter>
-      </TooltipProvider>
-    </QueryClientProvider>
-  </HelmetProvider>
-);
+const App = () => {
+  useGlobalErrorHandler();
+
+  return (
+    <HelmetProvider>
+      <QueryClientProvider client={queryClient}>
+        <TooltipProvider>
+          <Toaster />
+          <Sonner />
+          <BrowserRouter>
+            <ScrollToTop />
+            <Suspense fallback={<div className="min-h-screen bg-background" />}>
+              <Routes>
+                <Route path="/" element={<Index />} />
+                <Route path="/qa-testing-sarajevo" element={<QATestingSarajevo />} />
+                <Route path="/qa-engineer-sarajevo" element={<QAEngineerSarajevo />} />
+                <Route path="/blog" element={<Blog />} />
+                <Route path="/blog/how-i-test-web-apps-qa-engineer-sarajevo" element={<HowITestWebApps />} />
+                <Route path="/blog/playwright-automation-testing-example" element={<PlaywrightAutomationExample />} />
+                <Route path="/blog/manual-testing-checklist-web-apps" element={<ManualTestingChecklist />} />
+                <Route path="/privacy-policy" element={<PrivacyPolicy />} />
+                <Route path="/cookie-policy" element={<CookiePolicy />} />
+                {/* ADD ALL CUSTOM ROUTES ABOVE THE CATCH-ALL "*" ROUTE */}
+                <Route path="*" element={<NotFound />} />
+              </Routes>
+            </Suspense>
+            <ChatToggle />
+          </BrowserRouter>
+        </TooltipProvider>
+      </QueryClientProvider>
+    </HelmetProvider>
+  );
+};
 
 export default App;
