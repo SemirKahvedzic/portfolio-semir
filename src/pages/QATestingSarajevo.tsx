@@ -342,7 +342,8 @@ const QATestingSarajevo = () => {
                   </Button>
                 </div>
                 
-                <div className="mt-8 flex items-center justify-center gap-2 text-sm text-muted-foreground">Sarajevo, Bosnia • Available worldwide remotely<MapPin className="w-4 h-4" />
+                <div className="mt-8 flex items-center justify-center gap-2 text-sm text-muted-foreground">
+                  <MapPin className="w-4 h-4" />
                   Based in Sarajevo, Bosnia • Available worldwide remotely
                 </div>
               </div>
