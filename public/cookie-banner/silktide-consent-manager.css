@@ -488,7 +488,7 @@
   border: none;
   background-color: var(--cookieIconBackgroundColor);
   cursor: pointer;
-  box-shadow: 4px 4px 0px #2d2a26;
+  box-shadow: 4px 4px 0px rgba(45, 42, 38, 0.2);
   pointer-events: auto;
   animation: silktide-fadeIn 0.3s ease-in-out forwards;
   transition: transform 0.2s ease, box-shadow 0.2s ease;
