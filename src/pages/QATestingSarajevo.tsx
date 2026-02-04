@@ -342,10 +342,10 @@ const QATestingSarajevo = () => {
                   </Button>
                 </div>
                 
-                <div className="mt-8 inline-flex items-center justify-center gap-2 text-sm text-muted-foreground">
-                  <MapPin className="w-4 h-4 flex-shrink-0" />
-                  <span>Based in Sarajevo, Bosnia • Available worldwide remotely</span>
-                </div>
+                <p className="mt-8 text-sm text-muted-foreground text-center">
+                  <MapPin className="w-4 h-4 inline-block align-middle mr-1" />
+                  <span className="align-middle">Based in Sarajevo, Bosnia • Available worldwide remotely</span>
+                </p>
               </div>
             </ScrollReveal>
           </div>
