@@ -44,7 +44,7 @@ const Navigation = () => {
       if (!ticking) {
         requestAnimationFrame(() => {
           // All sections in order from top to bottom
-          const sections = ['hero', 'skills', 'experience', 'certifications', 'contact'];
+          const sections = ['hero', 'skills', 'experience', 'certifications', 'projects', 'contact'];
           const scrollPosition = window.scrollY + 100;
           const isNearBottom = window.scrollY + window.innerHeight >= document.documentElement.scrollHeight - 50;
           
@@ -128,6 +128,7 @@ const Navigation = () => {
     { label: "🏠 Home", id: "hero", type: "section" },
     { label: "💼 Experience", id: "experience", type: "section" },
     { label: "🏆 Certs", id: "certifications", type: "section" },
+    { label: "🚀 Projects", id: "projects", type: "section" },
     { label: "📝 Blog", id: "/blog", type: "page" },
     { label: "🛠️ Services", id: "/qa-testing-sarajevo", type: "page" },
     { label: "👤 About", id: "/qa-engineer-sarajevo", type: "page" },
