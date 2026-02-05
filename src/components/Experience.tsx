@@ -5,7 +5,7 @@ import ScrollReveal from "@/components/ScrollReveal";
 import roaringtonLogo from "@/assets/roarington-logo-96.webp";
 import ovrlayLogo from "@/assets/ovrlay-logo-new.png";
 import weownLogo from "@/assets/weown-logo-96.webp";
-import gimnazijaLogo from "@/assets/gimnazija-logo.png";
+
 
 const Experience = () => {
   const experiences = [
@@ -126,13 +126,6 @@ const Experience = () => {
     }
   ];
 
-  const education = {
-    title: "High School",
-    institution: "IV Gimnazija",
-    logo: gimnazijaLogo,
-    location: "Sarajevo",
-    period: "2007 - 2011"
-  };
 
   return (
     <section id="experience" className="py-12 sm:py-16 md:py-20 lg:py-28 bg-muted/50 relative overflow-hidden">
@@ -293,37 +286,6 @@ const Experience = () => {
           </div>
         </div>
 
-        {/* Education Section */}
-        <div className="mt-10 sm:mt-12 md:mt-16">
-          <ScrollReveal>
-            <h3 className="text-lg sm:text-xl md:text-2xl font-heading font-bold mb-3 sm:mb-4 md:mb-6 text-center text-foreground">
-              🎓 Education
-            </h3>
-            <div className="relative max-w-md mx-auto group">
-              {/* Offset shadow */}
-              <div className="absolute inset-0 bg-secondary rounded-xl sm:rounded-2xl translate-x-1.5 translate-y-1.5 sm:translate-x-2 sm:translate-y-2 transition-transform group-hover:translate-x-2 group-hover:translate-y-2 sm:group-hover:translate-x-3 sm:group-hover:translate-y-3" />
-              
-              {/* Card */}
-              <div className="relative bg-card border-2 border-foreground/15 rounded-xl sm:rounded-2xl p-4 sm:p-5 md:p-6 transition-transform group-hover:-translate-x-0.5 group-hover:-translate-y-0.5">
-                <h4 className="font-heading font-bold text-foreground text-sm sm:text-base md:text-lg mb-1.5 sm:mb-2">{education.title}</h4>
-                <div className="flex flex-wrap items-center gap-1.5 sm:gap-2 md:gap-3 text-[10px] sm:text-xs md:text-sm text-muted-foreground">
-                  <div className="flex items-center gap-0.5 sm:gap-1">
-                    <Building size={12} className="sm:w-3.5 sm:h-3.5" />
-                    <span className="font-semibold">{education.institution}</span>
-                  </div>
-                  <div className="flex items-center gap-0.5 sm:gap-1">
-                    <MapPin size={12} className="sm:w-3.5 sm:h-3.5" />
-                    <span>{education.location}</span>
-                  </div>
-                  <div className="flex items-center gap-0.5 sm:gap-1">
-                    <Calendar size={12} className="sm:w-3.5 sm:h-3.5" />
-                    <span>{education.period}</span>
-                  </div>
-                </div>
-              </div>
-            </div>
-          </ScrollReveal>
-        </div>
       </div>
     </section>
   );
