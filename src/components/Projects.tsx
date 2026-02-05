@@ -23,7 +23,7 @@ const Projects = () => {
       description: "Full website development and testing for a professional car rental service with booking system.",
       image: projectMiILa,
       alt: "Mi-i-La Rent a Car Sarajevo website - web development and QA testing project",
-      link: "https://www.mi-i-la.com/",
+      link: "https://mi-i-la.ba/",
       company: "Personal"
     },
     {
