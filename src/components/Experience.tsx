@@ -12,6 +12,7 @@ const Experience = () => {
     {
       title: "QA Engineer",
       company: "Roarington by TCCT",
+      companyUrl: "https://roarington.com/",
       logo: roaringtonLogo,
       location: "Sarajevo",
       period: "Mar 2025 - Present",
@@ -24,6 +25,7 @@ const Experience = () => {
     {
       title: "Software Quality Assurance Engineer",
       company: "OVRLAY",
+      companyUrl: "https://www.obsphera.ai/",
       logo: ovrlayLogo,
       location: "Sarajevo",
       period: "Dec 2023 - Mar 2025",
@@ -36,6 +38,7 @@ const Experience = () => {
     {
       title: "Software Quality Assurance Tester",
       company: "WeOWN",
+      companyUrl: undefined,
       logo: weownLogo,
       location: "Sarajevo",
       period: "May 2022 - Dec 2023",
@@ -48,6 +51,7 @@ const Experience = () => {
     {
       title: "Technical Support / Content Editor",
       company: "Roarington by TCCT",
+      companyUrl: "https://roarington.com/",
       logo: roaringtonLogo,
       location: "Sarajevo",
       period: "May 2023 - May 2024",
@@ -184,7 +188,18 @@ const Experience = () => {
                       <div className="flex flex-wrap items-center gap-x-1.5 sm:gap-x-2 md:gap-x-3 gap-y-0.5 text-[10px] sm:text-xs md:text-sm text-muted-foreground">
                         <div className="flex items-center gap-0.5 sm:gap-1">
                           <Building size={10} className="sm:w-3 sm:h-3" />
-                          <span className="font-semibold">{exp.company}</span>
+                          {exp.companyUrl ? (
+                            <a 
+                              href={exp.companyUrl} 
+                              target="_blank" 
+                              rel="noopener noreferrer"
+                              className="font-semibold hover:text-primary transition-colors underline-offset-2 hover:underline"
+                            >
+                              {exp.company}
+                            </a>
+                          ) : (
+                            <span className="font-semibold">{exp.company}</span>
+                          )}
                         </div>
                         <div className="flex items-center gap-0.5 sm:gap-1">
                           <MapPin size={10} className="sm:w-3 sm:h-3" />
