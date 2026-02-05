@@ -6,7 +6,7 @@ import projectBaselMuseum from "@/assets/project-basel-museum.webp";
 import projectObsphera from "@/assets/project-obsphera.webp";
 import projectAutoZuerich from "@/assets/project-auto-zuerich.webp";
 import projectMiILa from "@/assets/project-mi-i-la.webp";
-import projectPortfolio from "@/assets/project-portfolio.webp";
+import projectM2indesign from "@/assets/project-m2indesign.webp";
 
 const Projects = () => {
   const projects = [
@@ -46,10 +46,10 @@ const Projects = () => {
       company: "Personal"
     },
     {
-      title: "Personal Portfolio",
-      description: "This very website - built with React, TypeScript, and Tailwind CSS. Designed and tested by me.",
-      image: projectPortfolio,
-      link: "https://portfolio-semir.lovable.app/",
+      title: "m2indesign - Interior Designer",
+      description: "Website development and testing for a professional interior design studio showcasing elegant projects.",
+      image: projectM2indesign,
+      link: "https://m2indesign.com/",
       company: "Personal"
     }
   ];
