@@ -18,20 +18,6 @@ const Projects = () => {
       company: "Roarington"
     },
     {
-      title: "Auto Zürich Car Show",
-      description: "QA testing for Switzerland's biggest automotive event platform with exhibitor management and visitor experiences.",
-      image: projectAutoZuerich,
-      link: "https://auto-zuerich.ch/",
-      company: "OVRLAY"
-    },
-    {
-      title: "Obsphera AI Platform",
-      description: "Quality assurance for an AI-powered spatial computing platform enabling next-gen augmented reality experiences.",
-      image: projectObsphera,
-      link: "https://www.obsphera.ai/",
-      company: "OVRLAY"
-    },
-    {
       title: "Mi-i-La Rent a Car",
       description: "Full website development and testing for a professional car rental service with booking system.",
       image: projectMiILa,
@@ -44,6 +30,20 @@ const Projects = () => {
       image: projectM2indesign,
       link: "https://m2indesign.com/",
       company: "Personal"
+    },
+    {
+      title: "Auto Zürich Car Show",
+      description: "QA testing for Switzerland's biggest automotive event platform with exhibitor management and visitor experiences.",
+      image: projectAutoZuerich,
+      link: "https://auto-zuerich.ch/",
+      company: "OVRLAY"
+    },
+    {
+      title: "Obsphera AI Platform",
+      description: "Quality assurance for an AI-powered spatial computing platform enabling next-gen augmented reality experiences.",
+      image: projectObsphera,
+      link: "https://www.obsphera.ai/",
+      company: "OVRLAY"
     }
   ];
 
