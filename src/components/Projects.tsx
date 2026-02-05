@@ -81,14 +81,14 @@ const Projects = () => {
                 {/* Card */}
                 <div className="relative bg-card border-2 border-foreground/15 rounded-xl sm:rounded-2xl overflow-hidden h-full flex flex-col transition-transform group-hover:-translate-x-0.5 group-hover:-translate-y-0.5">
                   {/* Image */}
-                  <div className="relative aspect-video overflow-hidden">
+                  <div className="relative aspect-video overflow-hidden border-b-2 border-foreground/10">
                     <img 
                       src={project.image} 
                       alt={project.title}
-                      className="w-full h-full object-cover transition-transform duration-500 group-hover:scale-105"
+                      className="w-full h-full object-cover transition-transform duration-500 group-hover:scale-105 ring-1 ring-inset ring-foreground/5"
                       loading="lazy"
                     />
-                    <div className="absolute inset-0 bg-gradient-to-t from-card/80 to-transparent" />
+                    <div className="absolute inset-0 bg-gradient-to-t from-card/40 to-transparent" />
                     <span className="absolute bottom-2 left-2 sm:bottom-3 sm:left-3 text-[10px] sm:text-xs font-semibold px-2 py-0.5 sm:py-1 bg-primary text-primary-foreground rounded-full">
                       {project.company}
                     </span>
