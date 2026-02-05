@@ -2,7 +2,7 @@ import { ExternalLink } from "lucide-react";
 import { Button } from "@/components/ui/button";
 import ScrollReveal from "@/components/ScrollReveal";
 import projectRoaringtonShowroom from "@/assets/project-roarington-showroom.webp";
-import projectBaselMuseum from "@/assets/project-basel-museum.webp";
+
 import projectObsphera from "@/assets/project-obsphera.webp";
 import projectAutoZuerich from "@/assets/project-auto-zuerich.webp";
 import projectMiILa from "@/assets/project-mi-i-la.webp";
@@ -14,13 +14,6 @@ const Projects = () => {
       title: "Roarington Platform",
       description: "Testing immersive 3D digital showrooms featuring luxury automotive experiences with Digital Twin technology.",
       image: projectRoaringtonShowroom,
-      link: "https://roarington.com/",
-      company: "Roarington"
-    },
-    {
-      title: "Basel Art Museum Digital Experience",
-      description: "QA for an interactive digital museum experience with modern art exhibitions and immersive technology.",
-      image: projectBaselMuseum,
       link: "https://roarington.com/",
       company: "Roarington"
     },
