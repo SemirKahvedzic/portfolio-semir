@@ -13,12 +13,12 @@ const Footer = () => {
       <div className="container mx-auto px-4 sm:px-6 relative z-10">
         <ScrollReveal direction="fade" duration={500}>
           <div className="flex flex-col items-center gap-3">
-            <div className="flex items-center gap-3 text-xs text-muted-foreground">
-              <Link to="/privacy-policy" className="hover:text-primary transition-colors">
+            <div className="flex items-center gap-4 sm:gap-3 text-xs text-muted-foreground">
+              <Link to="/privacy-policy" className="hover:text-primary transition-colors py-2 px-1 -my-2 min-h-[44px] flex items-center">
                 Privacy Policy
               </Link>
               <span>•</span>
-              <Link to="/cookie-policy" className="hover:text-primary transition-colors">
+              <Link to="/cookie-policy" className="hover:text-primary transition-colors py-2 px-1 -my-2 min-h-[44px] flex items-center">
                 Cookie Policy
               </Link>
             </div>
