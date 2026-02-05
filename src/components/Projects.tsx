@@ -4,6 +4,8 @@ import ScrollReveal from "@/components/ScrollReveal";
 import projectRoaringtonShowroom from "@/assets/project-roarington-showroom.webp";
 import projectBaselMuseum from "@/assets/project-basel-museum.webp";
 import projectObsphera from "@/assets/project-obsphera.webp";
+import projectAutoZuerich from "@/assets/project-auto-zuerich.webp";
+import projectMiILa from "@/assets/project-mi-i-la.webp";
 import projectPortfolio from "@/assets/project-portfolio.webp";
 
 const Projects = () => {
@@ -23,11 +25,25 @@ const Projects = () => {
       company: "Roarington"
     },
     {
+      title: "Auto Zürich Car Show",
+      description: "QA testing for Switzerland's biggest automotive event platform with exhibitor management and visitor experiences.",
+      image: projectAutoZuerich,
+      link: "https://auto-zuerich.ch/",
+      company: "OVRLAY"
+    },
+    {
       title: "Obsphera AI Platform",
       description: "Quality assurance for an AI-powered spatial computing platform enabling next-gen augmented reality experiences.",
       image: projectObsphera,
       link: "https://www.obsphera.ai/",
       company: "OVRLAY"
+    },
+    {
+      title: "Mi-i-La Rent a Car",
+      description: "Full website development and testing for a professional car rental service with booking system.",
+      image: projectMiILa,
+      link: "https://www.mi-i-la.com/",
+      company: "Personal"
     },
     {
       title: "Personal Portfolio",
