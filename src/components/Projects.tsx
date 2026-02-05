@@ -11,7 +11,7 @@ import projectM2indesign from "@/assets/project-m2indesign.webp";
 const Projects = () => {
   const projects = [
     {
-      title: "Roarington",
+      title: "Roarington Platform",
       description: "Testing immersive 3D digital showrooms featuring luxury automotive experiences with Digital Twin technology.",
       image: projectRoaringtonShowroom,
       link: "https://roarington.com/",
