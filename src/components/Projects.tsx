@@ -14,6 +14,7 @@ const Projects = () => {
       title: "Roarington Platform",
       description: "Testing immersive 3D digital showrooms featuring luxury automotive experiences with Digital Twin technology.",
       image: projectRoaringtonShowroom,
+      alt: "Roarington 3D digital showroom platform - QA testing project by Semir Kahvedžić",
       link: "https://roarington.com/",
       company: "Roarington"
     },
@@ -21,6 +22,7 @@ const Projects = () => {
       title: "Mi-i-La Rent a Car",
       description: "Full website development and testing for a professional car rental service with booking system.",
       image: projectMiILa,
+      alt: "Mi-i-La Rent a Car Sarajevo website - web development and QA testing project",
       link: "https://www.mi-i-la.com/",
       company: "Personal"
     },
@@ -28,6 +30,7 @@ const Projects = () => {
       title: "m2indesign - Interior Designer",
       description: "Website development and testing for a professional interior design studio showcasing elegant projects.",
       image: projectM2indesign,
+      alt: "m2indesign interior design studio Sarajevo - website development project",
       link: "https://m2indesign.com/",
       company: "Personal"
     },
@@ -35,6 +38,7 @@ const Projects = () => {
       title: "Auto Zürich Car Show",
       description: "QA testing for Switzerland's biggest automotive event platform with exhibitor management and visitor experiences.",
       image: projectAutoZuerich,
+      alt: "Auto Zürich Car Show platform - QA testing for Switzerland automotive event",
       link: "https://auto-zuerich.ch/",
       company: "OVRLAY"
     },
@@ -42,6 +46,7 @@ const Projects = () => {
       title: "Obsphera AI Platform",
       description: "Quality assurance for an AI-powered spatial computing platform enabling next-gen augmented reality experiences.",
       image: projectObsphera,
+      alt: "Obsphera AI spatial computing platform - QA testing for augmented reality",
       link: "https://www.obsphera.ai/",
       company: "OVRLAY"
     }
@@ -64,22 +69,24 @@ const Projects = () => {
           </div>
         </ScrollReveal>
 
-        <div className="grid grid-cols-1 sm:grid-cols-2 gap-4 sm:gap-5 md:gap-6 max-w-5xl mx-auto">
+        <div className="grid grid-cols-1 md:grid-cols-2 gap-4 sm:gap-5 md:gap-6 lg:gap-8 max-w-5xl mx-auto px-1 sm:px-0">
           {projects.map((project, index) => (
             <ScrollReveal key={index} delay={index * 100}>
               <div className="relative group h-full">
                 {/* Offset shadow */}
-                <div className="absolute inset-0 bg-primary rounded-xl sm:rounded-2xl translate-x-1.5 translate-y-1.5 sm:translate-x-2 sm:translate-y-2 transition-transform group-hover:translate-x-2 group-hover:translate-y-2 sm:group-hover:translate-x-3 sm:group-hover:translate-y-3" />
+                <div className="absolute inset-0 bg-primary rounded-2xl translate-x-2 translate-y-2 transition-transform group-hover:translate-x-3 group-hover:translate-y-3" />
                 
                 {/* Card */}
-                <div className="relative bg-card border-2 border-foreground/15 rounded-xl sm:rounded-2xl overflow-hidden h-full flex flex-col transition-transform group-hover:-translate-x-0.5 group-hover:-translate-y-0.5">
+                <div className="relative bg-card border-2 border-foreground/15 rounded-2xl overflow-hidden h-full flex flex-col transition-transform group-hover:-translate-x-0.5 group-hover:-translate-y-0.5">
                   {/* Image */}
                   <div className="relative aspect-video overflow-hidden border-b-2 border-foreground/10">
                     <img 
                       src={project.image} 
-                      alt={project.title}
+                      alt={project.alt}
                       className="w-full h-full object-cover transition-transform duration-500 group-hover:scale-105 ring-1 ring-inset ring-foreground/5"
                       loading="lazy"
+                      width={600}
+                      height={338}
                     />
                     <div className="absolute inset-0 bg-gradient-to-t from-card/40 to-transparent" />
                     <span className="absolute bottom-2 left-2 sm:bottom-3 sm:left-3 text-[10px] sm:text-xs font-semibold px-2 py-0.5 sm:py-1 bg-primary text-primary-foreground rounded-full">
@@ -88,21 +95,21 @@ const Projects = () => {
                   </div>
                   
                   {/* Content */}
-                  <div className="p-3 sm:p-4 md:p-5 flex-1 flex flex-col">
-                    <h3 className="font-heading font-bold text-foreground text-sm sm:text-base md:text-lg mb-1.5 sm:mb-2 leading-tight">
+                  <div className="p-4 sm:p-5 md:p-6 flex-1 flex flex-col">
+                    <h3 className="font-heading font-bold text-foreground text-base sm:text-lg md:text-xl mb-2 leading-tight">
                       {project.title}
                     </h3>
-                    <p className="text-[10px] sm:text-xs md:text-sm text-muted-foreground mb-3 sm:mb-4 flex-1 leading-relaxed">
+                    <p className="text-xs sm:text-sm md:text-base text-muted-foreground mb-4 sm:mb-5 flex-1 leading-relaxed">
                       {project.description}
                     </p>
                     <Button 
                       variant="outline" 
-                      size="sm"
-                      className="w-full justify-center gap-1.5 sm:gap-2 text-xs sm:text-sm border-2 border-foreground/15 hover:border-primary hover:bg-primary/10 rounded-full"
+                      size="default"
+                      className="w-full justify-center gap-2 text-sm sm:text-base border-2 border-foreground/15 hover:border-primary hover:bg-primary/10 rounded-full py-2.5"
                       asChild
                     >
                       <a href={project.link} target="_blank" rel="noopener noreferrer">
-                        View Project <ExternalLink size={12} className="sm:w-3.5 sm:h-3.5" />
+                        View Project <ExternalLink size={16} />
                       </a>
                     </Button>
                   </div>
