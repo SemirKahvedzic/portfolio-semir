@@ -105,7 +105,7 @@ const Projects = () => {
                     <Button 
                       variant="outline" 
                       size="default"
-                      className="w-full justify-center gap-2 text-sm sm:text-base border-2 border-foreground/15 hover:border-primary hover:bg-primary/10 rounded-full py-2.5"
+                      className="w-full justify-center gap-2 text-sm sm:text-base border-2 border-foreground/20 dark:border-foreground/30 hover:border-primary hover:bg-primary/10 dark:hover:bg-primary/20 rounded-full py-2.5 dark:text-foreground"
                       asChild
                     >
                       <a href={project.link} target="_blank" rel="noopener noreferrer">
