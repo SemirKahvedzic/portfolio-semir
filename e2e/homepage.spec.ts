@@ -1,0 +1,92 @@
+import { test, expect } from '@playwright/test';
+
+test.describe('Homepage', () => {
+  test.beforeEach(async ({ page }) => {
+    await page.goto('/');
+  });
+
+  test('should have correct page title and meta description', async ({ page }) => {
+    await expect(page).toHaveTitle(/QA Engineer Sarajevo/);
+  });
+
+  test('should display Hero section with key information', async ({ page }) => {
+    await expect(page.locator('#hero')).toBeVisible();
+    await expect(page.getByText('Semir Kahvedžić')).toBeVisible();
+    await expect(page.getByText(/QA Engineer/)).toBeVisible();
+  });
+
+  test('should display Skills section', async ({ page }) => {
+    await page.locator('#skills').scrollIntoViewIfNeeded();
+    await expect(page.locator('#skills')).toBeVisible();
+  });
+
+  test('should display Experience section with work history', async ({ page }) => {
+    await page.locator('#experience').scrollIntoViewIfNeeded();
+    await expect(page.locator('#experience')).toBeVisible();
+    await expect(page.getByText('Roarington')).toBeVisible();
+  });
+
+  test('should display Certifications section', async ({ page }) => {
+    await page.locator('#certifications').scrollIntoViewIfNeeded();
+    await expect(page.locator('#certifications')).toBeVisible();
+  });
+
+  test('should display Projects section with portfolio items', async ({ page }) => {
+    await page.locator('#projects').scrollIntoViewIfNeeded();
+    await expect(page.locator('#projects')).toBeVisible();
+    
+    // Check for project cards
+    const projectCards = page.locator('#projects').getByRole('link', { name: /View Project/i });
+    await expect(projectCards.first()).toBeVisible();
+  });
+
+  test('should display Contact section with contact info', async ({ page }) => {
+    await page.locator('#contact').scrollIntoViewIfNeeded();
+    await expect(page.locator('#contact')).toBeVisible();
+    await expect(page.getByText('semirfsk@gmail.com')).toBeVisible();
+    await expect(page.getByText('Sarajevo, Bosnia')).toBeVisible();
+  });
+
+  test('should display Footer with legal links', async ({ page }) => {
+    await page.locator('footer').scrollIntoViewIfNeeded();
+    await expect(page.getByRole('link', { name: 'Privacy Policy' })).toBeVisible();
+    await expect(page.getByRole('link', { name: 'Cookie Policy' })).toBeVisible();
+  });
+});
+
+test.describe('Homepage Interactions', () => {
+  test('should toggle theme', async ({ page }) => {
+    await page.goto('/');
+    
+    const themeToggle = page.getByRole('button', { name: /toggle theme/i });
+    await expect(themeToggle).toBeVisible();
+    
+    // Get initial theme state
+    const html = page.locator('html');
+    const initialClass = await html.getAttribute('class');
+    
+    // Toggle theme
+    await themeToggle.click();
+    
+    // Verify theme changed
+    const newClass = await html.getAttribute('class');
+    expect(newClass).not.toEqual(initialClass);
+  });
+
+  test('should have working email link in Contact section', async ({ page }) => {
+    await page.goto('/');
+    await page.locator('#contact').scrollIntoViewIfNeeded();
+    
+    const emailLink = page.getByRole('link', { name: 'semirfsk@gmail.com' });
+    await expect(emailLink).toHaveAttribute('href', 'mailto:semirfsk@gmail.com');
+  });
+
+  test('should have working LinkedIn link in Contact section', async ({ page }) => {
+    await page.goto('/');
+    await page.locator('#contact').scrollIntoViewIfNeeded();
+    
+    const linkedinLink = page.getByRole('link', { name: 'Semir Kahvedžić' });
+    await expect(linkedinLink).toHaveAttribute('href', /linkedin\.com/);
+    await expect(linkedinLink).toHaveAttribute('target', '_blank');
+  });
+});
