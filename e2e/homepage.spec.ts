@@ -1,8 +1,10 @@
 import { test, expect } from '@playwright/test';
+import { dismissCookieBanner } from './fixtures';
 
 test.describe('Homepage', () => {
   test.beforeEach(async ({ page }) => {
     await page.goto('/');
+    await dismissCookieBanner(page);
   });
 
   test('should have correct page title and meta description', async ({ page }) => {
