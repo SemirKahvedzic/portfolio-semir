@@ -1,8 +1,10 @@
 import { test, expect } from '@playwright/test';
+import { dismissCookieBanner } from './fixtures';
 
 test.describe('Navigation', () => {
   test.beforeEach(async ({ page }) => {
     await page.goto('/');
+    await dismissCookieBanner(page);
   });
 
   test('should display navigation bar', async ({ page }) => {
@@ -60,6 +62,7 @@ test.describe('Mobile Navigation', () => {
 
   test('should open and close mobile menu', async ({ page }) => {
     await page.goto('/');
+    await dismissCookieBanner(page);
     
     // Open mobile menu
     await page.getByRole('button', { name: 'Open menu' }).click();
@@ -72,6 +75,7 @@ test.describe('Mobile Navigation', () => {
 
   test('should navigate via mobile menu', async ({ page }) => {
     await page.goto('/');
+    await dismissCookieBanner(page);
     
     // Open menu and click Blog
     await page.getByRole('button', { name: 'Open menu' }).click();

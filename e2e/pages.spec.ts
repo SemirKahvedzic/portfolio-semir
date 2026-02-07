@@ -1,8 +1,10 @@
 import { test, expect } from '@playwright/test';
+import { dismissCookieBanner } from './fixtures';
 
 test.describe('Services Page (QA Testing Sarajevo)', () => {
   test.beforeEach(async ({ page }) => {
     await page.goto('/qa-testing-sarajevo');
+    await dismissCookieBanner(page);
   });
 
   test('should display services page content', async ({ page }) => {
@@ -20,6 +22,7 @@ test.describe('Services Page (QA Testing Sarajevo)', () => {
 test.describe('About Page (QA Engineer Sarajevo)', () => {
   test.beforeEach(async ({ page }) => {
     await page.goto('/qa-engineer-sarajevo');
+    await dismissCookieBanner(page);
   });
 
   test('should display about page content', async ({ page }) => {

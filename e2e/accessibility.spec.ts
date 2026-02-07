@@ -1,8 +1,10 @@
 import { test, expect } from '@playwright/test';
+import { dismissCookieBanner } from './fixtures';
 
 test.describe('Accessibility', () => {
   test('should have no missing alt attributes on images', async ({ page }) => {
     await page.goto('/');
+    await dismissCookieBanner(page);
     
     const images = page.locator('img');
     const count = await images.count();
@@ -19,6 +21,7 @@ test.describe('Accessibility', () => {
 
   test('should have proper heading hierarchy', async ({ page }) => {
     await page.goto('/');
+    await dismissCookieBanner(page);
     
     // Should have exactly one h1
     const h1Count = await page.locator('h1').count();
@@ -27,6 +30,7 @@ test.describe('Accessibility', () => {
 
   test('should have accessible navigation', async ({ page }) => {
     await page.goto('/');
+    await dismissCookieBanner(page);
     
     // Navigation should be present
     await expect(page.locator('nav')).toBeVisible();
@@ -47,6 +51,7 @@ test.describe('Accessibility', () => {
 
   test('should have sufficient color contrast in theme toggle', async ({ page }) => {
     await page.goto('/');
+    await dismissCookieBanner(page);
     
     // Theme toggle should be visible and accessible
     const themeToggle = page.getByRole('button', { name: /toggle theme/i });
@@ -56,6 +61,7 @@ test.describe('Accessibility', () => {
 
   test('should support keyboard navigation', async ({ page }) => {
     await page.goto('/');
+    await dismissCookieBanner(page);
     
     // Tab through interactive elements
     await page.keyboard.press('Tab');
