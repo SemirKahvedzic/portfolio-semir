@@ -2,10 +2,12 @@ import { test, expect } from '@playwright/test';
 import { dismissCookieBanner } from './fixtures';
 
 test.describe('Accessibility', () => {
-  test('should have no missing alt attributes on images', async ({ page }) => {
+  test.beforeEach(async ({ page }) => {
     await page.goto('/');
     await dismissCookieBanner(page);
-    
+  });
+
+  test('should have no missing alt attributes on images', async ({ page }) => {
     const images = page.locator('img');
     const count = await images.count();
     
@@ -20,18 +22,12 @@ test.describe('Accessibility', () => {
   });
 
   test('should have proper heading hierarchy', async ({ page }) => {
-    await page.goto('/');
-    await dismissCookieBanner(page);
-    
     // Should have exactly one h1
     const h1Count = await page.locator('h1').count();
     expect(h1Count).toBeGreaterThanOrEqual(1);
   });
 
   test('should have accessible navigation', async ({ page }) => {
-    await page.goto('/');
-    await dismissCookieBanner(page);
-    
     // Navigation should be present
     await expect(page.locator('nav')).toBeVisible();
     
@@ -50,19 +46,13 @@ test.describe('Accessibility', () => {
   });
 
   test('should have sufficient color contrast in theme toggle', async ({ page }) => {
-    await page.goto('/');
-    await dismissCookieBanner(page);
-    
     // Theme toggle should be visible and accessible
-    const themeToggle = page.getByRole('button', { name: /toggle theme/i });
+    const themeToggle = page.getByRole('button', { name: /toggle theme|switch to dark|switch to light/i });
     await expect(themeToggle).toBeVisible();
     await expect(themeToggle).toBeEnabled();
   });
 
   test('should support keyboard navigation', async ({ page }) => {
-    await page.goto('/');
-    await dismissCookieBanner(page);
-    
     // Tab through interactive elements
     await page.keyboard.press('Tab');
     
@@ -85,6 +75,7 @@ test.describe('Responsive Design', () => {
     test(`should render correctly on ${viewport.name} (${viewport.width}x${viewport.height})`, async ({ page }) => {
       await page.setViewportSize({ width: viewport.width, height: viewport.height });
       await page.goto('/');
+      await dismissCookieBanner(page);
       
       // Navigation should be visible
       await expect(page.locator('nav')).toBeVisible();

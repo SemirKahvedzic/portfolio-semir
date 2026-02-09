@@ -26,7 +26,7 @@ test.describe('Homepage', () => {
   test('should display Experience section with work history', async ({ page }) => {
     await page.locator('#experience').scrollIntoViewIfNeeded();
     await expect(page.locator('#experience')).toBeVisible();
-    await expect(page.getByText('Roarington')).toBeVisible();
+    await expect(page.locator('#experience').getByText('Roarington').first()).toBeVisible();
   });
 
   test('should display Certifications section', async ({ page }) => {
@@ -46,8 +46,8 @@ test.describe('Homepage', () => {
   test('should display Contact section with contact info', async ({ page }) => {
     await page.locator('#contact').scrollIntoViewIfNeeded();
     await expect(page.locator('#contact')).toBeVisible();
-    await expect(page.getByText('semirfsk@gmail.com')).toBeVisible();
-    await expect(page.getByText('Sarajevo, Bosnia')).toBeVisible();
+    await expect(page.locator('#contact').getByText('semirfsk@gmail.com')).toBeVisible();
+    await expect(page.locator('#contact').getByText('Sarajevo, Bosnia')).toBeVisible();
   });
 
   test('should display Footer with legal links', async ({ page }) => {
@@ -58,10 +58,13 @@ test.describe('Homepage', () => {
 });
 
 test.describe('Homepage Interactions', () => {
-  test('should toggle theme', async ({ page }) => {
+  test.beforeEach(async ({ page }) => {
     await page.goto('/');
-    
-    const themeToggle = page.getByRole('button', { name: /toggle theme/i });
+    await dismissCookieBanner(page);
+  });
+
+  test('should toggle theme', async ({ page }) => {
+    const themeToggle = page.getByRole('button', { name: /toggle theme|switch to dark|switch to light/i });
     await expect(themeToggle).toBeVisible();
     
     // Get initial theme state
@@ -77,15 +80,13 @@ test.describe('Homepage Interactions', () => {
   });
 
   test('should have working email link in Contact section', async ({ page }) => {
-    await page.goto('/');
     await page.locator('#contact').scrollIntoViewIfNeeded();
     
-    const emailLink = page.getByRole('link', { name: 'semirfsk@gmail.com' });
+    const emailLink = page.locator('#contact').getByRole('link', { name: 'semirfsk@gmail.com' });
     await expect(emailLink).toHaveAttribute('href', 'mailto:semirfsk@gmail.com');
   });
 
   test('should have working LinkedIn link in Contact section', async ({ page }) => {
-    await page.goto('/');
     await page.locator('#contact').scrollIntoViewIfNeeded();
     
     // Scope to #contact to avoid matching Footer link
