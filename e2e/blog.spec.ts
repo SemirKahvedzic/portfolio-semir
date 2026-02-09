@@ -34,21 +34,25 @@ test.describe('Blog Page', () => {
 test.describe('Blog Post Pages', () => {
   test('should display How I Test Web Apps post', async ({ page }) => {
     await page.goto('/blog/how-i-test-web-apps-qa-engineer-sarajevo');
+    await dismissCookieBanner(page);
     await expect(page.getByRole('heading', { level: 1 })).toBeVisible();
   });
 
   test('should display Playwright Automation post', async ({ page }) => {
     await page.goto('/blog/playwright-automation-testing-example');
+    await dismissCookieBanner(page);
     await expect(page.getByRole('heading', { level: 1 })).toBeVisible();
   });
 
   test('should display Manual Testing Checklist post', async ({ page }) => {
     await page.goto('/blog/manual-testing-checklist-web-apps');
+    await dismissCookieBanner(page);
     await expect(page.getByRole('heading', { level: 1 })).toBeVisible();
   });
 
   test('should show related posts navigation', async ({ page }) => {
     await page.goto('/blog/how-i-test-web-apps-qa-engineer-sarajevo');
+    await dismissCookieBanner(page);
     
     // Scroll to find related posts if they exist
     await page.evaluate(() => window.scrollTo(0, document.body.scrollHeight));
