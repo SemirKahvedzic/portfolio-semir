@@ -12,9 +12,10 @@ test.describe('Homepage', () => {
   });
 
   test('should display Hero section with key information', async ({ page }) => {
-    await expect(page.locator('#hero')).toBeVisible();
-    await expect(page.getByText('Semir Kahvedžić')).toBeVisible();
-    await expect(page.getByText(/QA Engineer/)).toBeVisible();
+    const hero = page.locator('#hero');
+    await expect(hero).toBeVisible();
+    await expect(hero.getByRole('heading', { name: /Semir/ })).toBeVisible();
+    await expect(hero.getByText(/QA Engineer/)).toBeVisible();
   });
 
   test('should display Skills section', async ({ page }) => {
@@ -87,7 +88,8 @@ test.describe('Homepage Interactions', () => {
     await page.goto('/');
     await page.locator('#contact').scrollIntoViewIfNeeded();
     
-    const linkedinLink = page.getByRole('link', { name: 'Semir Kahvedžić' });
+    // Scope to #contact to avoid matching Footer link
+    const linkedinLink = page.locator('#contact').getByRole('link', { name: 'Semir Kahvedžić' });
     await expect(linkedinLink).toHaveAttribute('href', /linkedin\.com/);
     await expect(linkedinLink).toHaveAttribute('target', '_blank');
   });
