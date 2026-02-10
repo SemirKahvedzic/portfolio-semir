@@ -9,6 +9,22 @@ import Footer from "@/components/Footer";
 const Blog = () => {
   const posts = [
     {
+      slug: "sonarqube-code-quality-testing-guide",
+      title: "SonarQube Code Quality Testing Guide for QA Teams",
+      excerpt: "Learn how to use SonarQube for static code analysis, quality gates, and continuous inspection to catch bugs before production.",
+      date: "February 10, 2026",
+      readTime: "11 min read",
+      tags: ["SonarQube", "Code Quality", "Static Analysis"]
+    },
+    {
+      slug: "zap-pentesting-guide-qa-engineers",
+      title: "OWASP ZAP Pentesting Guide for QA Engineers",
+      excerpt: "Learn how to use OWASP ZAP for web application penetration testing with setup, scanning techniques, and CI/CD integration.",
+      date: "February 5, 2026",
+      readTime: "10 min read",
+      tags: ["OWASP ZAP", "Pentesting", "Security"]
+    },
+    {
       slug: "how-i-test-web-apps-qa-engineer-sarajevo",
       title: "How I Test Web Apps as a QA Engineer in Sarajevo",
       excerpt: "A behind-the-scenes look at my QA testing workflow, tools, and methodologies I use to ensure web applications meet the highest quality standards.",
@@ -31,22 +47,6 @@ const Blog = () => {
       date: "January 10, 2026",
       readTime: "10 min read",
       tags: ["Manual Testing", "Checklist", "QA Workflow"]
-    },
-    {
-      slug: "zap-pentesting-guide-qa-engineers",
-      title: "OWASP ZAP Pentesting Guide for QA Engineers",
-      excerpt: "Learn how to use OWASP ZAP for web application penetration testing with setup, scanning techniques, and CI/CD integration.",
-      date: "February 5, 2026",
-      readTime: "10 min read",
-      tags: ["OWASP ZAP", "Pentesting", "Security"]
-    },
-    {
-      slug: "sonarqube-code-quality-testing-guide",
-      title: "SonarQube Code Quality Testing Guide for QA Teams",
-      excerpt: "Learn how to use SonarQube for static code analysis, quality gates, and continuous inspection to catch bugs before production.",
-      date: "February 10, 2026",
-      readTime: "11 min read",
-      tags: ["SonarQube", "Code Quality", "Static Analysis"]
     }
   ];
 
