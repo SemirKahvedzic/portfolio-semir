@@ -39,10 +39,10 @@ const allPosts: RelatedPost[] = [
   },
   {
     slug: "zap-pentesting-guide-qa-engineers",
-    title: "OWASP ZAP Pentesting Guide for QA Engineers",
-    excerpt: "Learn how to use OWASP ZAP for web application penetration testing.",
+    title: "ZAP Pentesting Guide for QA Engineers",
+    excerpt: "Learn how to use ZAP for web application penetration testing.",
     date: "February 5, 2026",
-    tags: ["OWASP ZAP", "Pentesting"]
+    tags: ["ZAP", "Pentesting"]
   },
   {
     slug: "sonarqube-code-quality-testing-guide",

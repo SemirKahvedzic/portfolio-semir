@@ -18,11 +18,11 @@ const Blog = () => {
     },
     {
       slug: "zap-pentesting-guide-qa-engineers",
-      title: "OWASP ZAP Pentesting Guide for QA Engineers",
-      excerpt: "Learn how to use OWASP ZAP for web application penetration testing with setup, scanning techniques, and CI/CD integration.",
+      title: "ZAP Pentesting Guide for QA Engineers",
+      excerpt: "Learn how to use ZAP for web application penetration testing with setup, scanning techniques, and CI/CD integration.",
       date: "February 5, 2026",
       readTime: "10 min read",
-      tags: ["OWASP ZAP", "Pentesting", "Security"]
+      tags: ["ZAP", "Pentesting", "Security"]
     },
     {
       slug: "how-i-test-web-apps-qa-engineer-sarajevo",
