@@ -36,6 +36,20 @@ const allPosts: RelatedPost[] = [
     excerpt: "A comprehensive manual testing checklist covering all essential testing areas.",
     date: "January 10, 2026",
     tags: ["Manual Testing", "Checklist"]
+  },
+  {
+    slug: "zap-pentesting-guide-qa-engineers",
+    title: "OWASP ZAP Pentesting Guide for QA Engineers",
+    excerpt: "Learn how to use OWASP ZAP for web application penetration testing.",
+    date: "February 5, 2026",
+    tags: ["OWASP ZAP", "Pentesting"]
+  },
+  {
+    slug: "sonarqube-code-quality-testing-guide",
+    title: "SonarQube Code Quality Testing Guide for QA Teams",
+    excerpt: "Use SonarQube for static code analysis and quality gates.",
+    date: "February 10, 2026",
+    tags: ["SonarQube", "Code Quality"]
   }
 ];
 
