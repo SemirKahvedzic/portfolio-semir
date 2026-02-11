@@ -53,8 +53,13 @@ const allPosts: RelatedPost[] = [
   }
 ];
 
+const parseDate = (dateStr: string) => new Date(dateStr);
+
 const RelatedPosts = ({ currentSlug }: RelatedPostsProps) => {
-  const relatedPosts = allPosts.filter(post => post.slug !== currentSlug);
+  const relatedPosts = allPosts
+    .filter(post => post.slug !== currentSlug)
+    .sort((a, b) => parseDate(b.date).getTime() - parseDate(a.date).getTime())
+    .slice(0, 3);
 
   return (
     <section className="py-12 md:py-16 bg-muted/30">
