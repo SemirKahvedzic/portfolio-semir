@@ -103,7 +103,7 @@ const Blog = () => {
               </Link>
               
               <h1 className="text-3xl sm:text-4xl md:text-5xl lg:text-6xl font-heading font-bold mb-6 text-foreground">
-                📝 QA Testing <span className="gradient-text">Blog</span>
+                📝 QA Testing <span className="gradient-text">Blog & Tutorials</span>
               </h1>
               
               <p className="text-lg md:text-xl text-muted-foreground max-w-3xl">
