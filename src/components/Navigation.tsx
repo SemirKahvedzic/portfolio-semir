@@ -3,6 +3,9 @@ import { useLocation, useNavigate } from "react-router-dom";
 import { Button } from "@/components/ui/button";
 import { Menu, X, Sparkles } from "lucide-react";
 import ThemeToggle from "@/components/ThemeToggle";
+import LanguageSwitcher from "@/components/LanguageSwitcher";
+import { useTranslation } from "react-i18next";
+import { useLanguage } from "@/hooks/useLanguage";
 
 const Navigation = () => {
   const [isScrolled, setIsScrolled] = useState(false);
@@ -10,12 +13,15 @@ const Navigation = () => {
   const [activeSection, setActiveSection] = useState<string | null>("hero");
   const location = useLocation();
   const navigate = useNavigate();
-  const isHomePage = location.pathname === "/";
+  const { t } = useTranslation();
+  const { lang, localePath, getBasePath } = useLanguage();
 
-  // Scroll effect for navbar background (applies on ALL pages)
+  const basePath = getBasePath(location.pathname);
+  const isHomePage = basePath === "/";
+
+  // Scroll effect for navbar background
   useEffect(() => {
     let ticking = false;
-    
     const handleScroll = () => {
       if (!ticking) {
         requestAnimationFrame(() => {
@@ -25,69 +31,56 @@ const Navigation = () => {
         ticking = true;
       }
     };
-
     window.addEventListener('scroll', handleScroll, { passive: true });
     handleScroll();
     return () => window.removeEventListener('scroll', handleScroll);
   }, []);
 
-  // Active section tracking (only on homepage) + URL hash update
+  // Active section tracking (only on homepage)
   useEffect(() => {
     if (!isHomePage) {
       setActiveSection(null);
       return;
     }
-
     let ticking = false;
-    
     const handleSectionScroll = () => {
       if (!ticking) {
         requestAnimationFrame(() => {
-          // All sections in order from top to bottom
           const sections = ['hero', 'skills', 'experience', 'certifications', 'projects', 'contact'];
           const scrollPosition = window.scrollY + 100;
           const isNearBottom = window.scrollY + window.innerHeight >= document.documentElement.scrollHeight - 50;
-          
           let newSection: string;
-          
           if (isNearBottom) {
             newSection = 'contact';
           } else {
             newSection = 'hero';
-            
             for (const sectionId of sections) {
               const section = document.getElementById(sectionId);
               if (section) {
                 const rect = section.getBoundingClientRect();
                 const offsetTop = rect.top + window.scrollY;
-                
                 if (scrollPosition >= offsetTop) {
                   newSection = sectionId;
                 }
               }
             }
           }
-          
           setActiveSection(newSection);
-          
-          // Update URL hash without triggering scroll
           const currentHash = window.location.hash.replace('#', '');
           if (currentHash !== newSection) {
-            window.history.replaceState(null, '', `#${newSection}`);
+            window.history.replaceState(null, '', `${location.pathname}#${newSection}`);
           }
-          
           ticking = false;
         });
         ticking = true;
       }
     };
-
     window.addEventListener('scroll', handleSectionScroll, { passive: true });
     handleSectionScroll();
     return () => window.removeEventListener('scroll', handleSectionScroll);
-  }, [isHomePage]);
+  }, [isHomePage, location.pathname]);
 
-  // Close mobile menu when scrolling + toggle body class for hiding floating elements
+  // Close mobile menu when scrolling
   useEffect(() => {
     if (isMobileMenuOpen) {
       document.body.classList.add('mobile-menu-open');
@@ -113,36 +106,24 @@ const Navigation = () => {
     }
   }, [isHomePage, location.hash]);
 
-  const scrollToSection = (sectionId: string) => {
-    setIsMobileMenuOpen(false);
-    
-    if (!isHomePage) {
-      navigate(`/#${sectionId}`);
-    } else {
-      setActiveSection(sectionId);
-      document.getElementById(sectionId)?.scrollIntoView({ behavior: 'smooth' });
-    }
-  };
-
   const navItems = [
-    { label: "🏠 Home", id: "hero", type: "section" },
-    { label: "💼 Experience", id: "experience", type: "section" },
-    { label: "🏆 Certs", id: "certifications", type: "section" },
-    { label: "🚀 Projects", id: "projects", type: "section" },
-    { label: "📝 Blog", id: "/blog", type: "page" },
-    { label: "🛠️ Services", id: "/qa-testing-sarajevo", type: "page" },
-    { label: "👤 About", id: "/qa-engineer-sarajevo", type: "page" },
-    { label: "📬 Contact", id: "contact", type: "section" }
+    { label: t("nav.home"), id: "hero", type: "section" },
+    { label: t("nav.experience"), id: "experience", type: "section" },
+    { label: t("nav.certs"), id: "certifications", type: "section" },
+    { label: t("nav.projects"), id: "projects", type: "section" },
+    { label: t("nav.blog"), id: "/blog", type: "page" },
+    { label: t("nav.services"), id: "/qa-testing-sarajevo", type: "page" },
+    { label: t("nav.about"), id: "/qa-engineer-sarajevo", type: "page" },
+    { label: t("nav.contact"), id: "contact", type: "section" }
   ];
 
   const handleNavClick = (item: { id: string; type: string }) => {
     setIsMobileMenuOpen(false);
-    
     if (item.type === "page") {
-      navigate(item.id);
+      navigate(localePath(item.id));
     } else {
       if (!isHomePage) {
-        navigate(`/#${item.id}`);
+        navigate(localePath("/") + `#${item.id}`);
       } else {
         setActiveSection(item.id);
         document.getElementById(item.id)?.scrollIntoView({ behavior: 'smooth' });
@@ -152,7 +133,7 @@ const Navigation = () => {
 
   const isNavActive = (item: { id: string; type: string }) => {
     if (item.type === "page") {
-      return location.pathname === item.id;
+      return basePath === item.id;
     }
     return activeSection === item.id;
   };
@@ -166,7 +147,7 @@ const Navigation = () => {
       }`}>
         <div className="container mx-auto px-4 sm:px-6">
           <div className="flex items-center justify-between h-14 sm:h-16">
-            {/* Logo / Name - Fun style */}
+            {/* Logo */}
             <button 
               onClick={() => handleNavClick({ id: "hero", type: "section" })}
               className="font-heading font-bold text-xl text-foreground hover:text-primary transition-colors flex items-center gap-2"
@@ -176,7 +157,7 @@ const Navigation = () => {
               </span>
             </button>
 
-            {/* Desktop Navigation - Pill style */}
+            {/* Desktop Navigation */}
             <div className="hidden lg:flex items-center gap-1 bg-card/80 backdrop-blur-sm rounded-full p-1.5 border-2 border-foreground/10 shadow-sm">
               {navItems.map((item) => (
                 <button
@@ -193,8 +174,9 @@ const Navigation = () => {
               ))}
             </div>
 
-            {/* CTA Button & Theme Toggle - Desktop */}
+            {/* CTA + Theme + Language - Desktop */}
             <div className="hidden lg:flex items-center gap-2">
+              <LanguageSwitcher />
               <ThemeToggle />
               <a 
                 href="https://cal.com/semir-kahvedzic-kmfakz" 
@@ -203,13 +185,14 @@ const Navigation = () => {
               >
                 <Button className="font-heading font-bold rounded-full border-2 border-foreground/20 shadow-cartoon hover:shadow-lg hover:-translate-y-0.5 transition-all">
                   <Sparkles className="w-4 h-4" />
-                  Book a Call
+                  {t("nav.bookCall")}
                 </Button>
               </a>
             </div>
 
-            {/* Mobile/Tablet Controls */}
+            {/* Mobile Controls */}
             <div className="flex items-center gap-2 lg:hidden">
+              <LanguageSwitcher />
               <ThemeToggle />
               <Button
                 variant="ghost"
@@ -228,13 +211,10 @@ const Navigation = () => {
       {/* Fullscreen Mobile Navigation Overlay */}
       {isMobileMenuOpen && (
         <div className="fixed inset-0 z-40 lg:hidden">
-          {/* Backdrop with blur */}
           <div 
             className="absolute inset-0 bg-background/95 backdrop-blur-lg"
             onClick={() => setIsMobileMenuOpen(false)}
           />
-          
-          {/* Menu content */}
           <div className="relative z-10 flex flex-col items-center justify-center min-h-screen p-4 sm:p-6 animate-fade-in">
             <div className="flex flex-col items-center gap-2 sm:gap-3 w-full max-w-sm">
               {navItems.map((item, index) => (
@@ -264,7 +244,7 @@ const Navigation = () => {
                     onClick={() => setIsMobileMenuOpen(false)}
                   >
                     <Sparkles className="w-4 h-4 sm:w-5 sm:h-5" />
-                    Book a Call
+                    {t("nav.bookCall")}
                   </Button>
                 </a>
               </div>
