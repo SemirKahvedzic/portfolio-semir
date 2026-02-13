@@ -8,20 +8,23 @@ import { HelmetProvider } from "react-helmet-async";
 import ScrollToTop from "./components/ScrollToTop";
 import ChatToggle from "./components/ChatToggle";
 
+// Global handler for unhandled promise rejections (prevents DOM crashes from GTM/external scripts)
 const useGlobalErrorHandler = () => {
   useEffect(() => {
     const handleRejection = (event: PromiseRejectionEvent) => {
+      // Suppress removeChild errors caused by external scripts (GTM, cookie banner, etc.)
       if (event.reason?.message?.includes('removeChild')) {
         console.warn('Suppressed external script DOM error:', event.reason);
         event.preventDefault();
         return;
       }
     };
+
     window.addEventListener("unhandledrejection", handleRejection);
     return () => window.removeEventListener("unhandledrejection", handleRejection);
   }, []);
 };
-
+// Lazy load pages for code splitting
 const Index = lazy(() => import("./pages/Index"));
 const NotFound = lazy(() => import("./pages/NotFound"));
 const QATestingSarajevo = lazy(() => import("./pages/QATestingSarajevo"));
@@ -37,21 +40,6 @@ const CookiePolicy = lazy(() => import("./pages/CookiePolicy"));
 
 const queryClient = new QueryClient();
 
-// Route definitions shared between EN and BS
-const routeDefinitions = [
-  { path: "", element: <Index /> },
-  { path: "qa-testing-sarajevo", element: <QATestingSarajevo /> },
-  { path: "qa-engineer-sarajevo", element: <QAEngineerSarajevo /> },
-  { path: "blog", element: <Blog /> },
-  { path: "blog/how-i-test-web-apps-qa-engineer-sarajevo", element: <HowITestWebApps /> },
-  { path: "blog/playwright-automation-testing-example", element: <PlaywrightAutomationExample /> },
-  { path: "blog/manual-testing-checklist-web-apps", element: <ManualTestingChecklist /> },
-  { path: "blog/zap-pentesting-guide-qa-engineers", element: <ZapPentestingGuide /> },
-  { path: "blog/sonarqube-code-quality-testing-guide", element: <SonarQubeCodeTesting /> },
-  { path: "privacy-policy", element: <PrivacyPolicy /> },
-  { path: "cookie-policy", element: <CookiePolicy /> },
-];
-
 const App = () => {
   useGlobalErrorHandler();
 
@@ -65,15 +53,17 @@ const App = () => {
             <ScrollToTop />
             <Suspense fallback={<div className="min-h-screen bg-background" />}>
               <Routes>
-                {/* English routes */}
-                {routeDefinitions.map((r) => (
-                  <Route key={`en-${r.path}`} path={`/${r.path}`} element={r.element} />
-                ))}
-                {/* Bosnian routes with /bs prefix */}
-                {routeDefinitions.map((r) => (
-                  <Route key={`bs-${r.path}`} path={`/bs/${r.path}`} element={r.element} />
-                ))}
-                <Route path="/bs" element={<Index />} />
+                <Route path="/" element={<Index />} />
+                <Route path="/qa-testing-sarajevo" element={<QATestingSarajevo />} />
+                <Route path="/qa-engineer-sarajevo" element={<QAEngineerSarajevo />} />
+                <Route path="/blog" element={<Blog />} />
+                <Route path="/blog/how-i-test-web-apps-qa-engineer-sarajevo" element={<HowITestWebApps />} />
+                <Route path="/blog/playwright-automation-testing-example" element={<PlaywrightAutomationExample />} />
+                <Route path="/blog/manual-testing-checklist-web-apps" element={<ManualTestingChecklist />} />
+                <Route path="/blog/zap-pentesting-guide-qa-engineers" element={<ZapPentestingGuide />} />
+                <Route path="/blog/sonarqube-code-quality-testing-guide" element={<SonarQubeCodeTesting />} />
+                <Route path="/privacy-policy" element={<PrivacyPolicy />} />
+                <Route path="/cookie-policy" element={<CookiePolicy />} />
                 {/* ADD ALL CUSTOM ROUTES ABOVE THE CATCH-ALL "*" ROUTE */}
                 <Route path="*" element={<NotFound />} />
               </Routes>
