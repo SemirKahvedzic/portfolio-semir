@@ -87,9 +87,19 @@ const Blog = () => {
             }))
           })}
         </script>
+        <script type="application/ld+json">
+          {JSON.stringify({
+            "@context": "https://schema.org",
+            "@type": "BreadcrumbList",
+            "itemListElement": [
+              { "@type": "ListItem", "position": 1, "name": "Home", "item": "https://portfoliosemir.com/" },
+              { "@type": "ListItem", "position": 2, "name": "Blog" }
+            ]
+          })}
+        </script>
       </Helmet>
 
-      <div className="min-h-screen bg-background">
+      <main className="min-h-screen bg-background">
         <Navigation />
         
         {/* Hero Section */}
@@ -168,7 +178,7 @@ const Blog = () => {
         </section>
 
         <Footer />
-      </div>
+      </main>
     </>
   );
 };

@@ -33,14 +33,36 @@ const PlaywrightAutomationExample = () => {
               "jobTitle": "QA Engineer",
               "url": "https://portfoliosemir.com/qa-engineer-sarajevo"
             },
+            "publisher": {
+              "@type": "Person",
+              "name": "Semir Kahvedžić",
+              "url": "https://portfoliosemir.com"
+            },
             "datePublished": "2026-01-15",
+            "dateModified": "2026-01-15",
             "url": "https://portfoliosemir.com/blog/playwright-automation-testing-example",
-            "keywords": ["Playwright", "automation testing", "TypeScript", "test framework", "CI/CD"]
+            "image": "https://portfoliosemir.com/og-image.png",
+            "keywords": ["Playwright", "automation testing", "TypeScript", "test framework", "CI/CD"],
+            "mainEntityOfPage": {
+              "@type": "WebPage",
+              "@id": "https://portfoliosemir.com/blog/playwright-automation-testing-example"
+            }
+          })}
+        </script>
+        <script type="application/ld+json">
+          {JSON.stringify({
+            "@context": "https://schema.org",
+            "@type": "BreadcrumbList",
+            "itemListElement": [
+              { "@type": "ListItem", "position": 1, "name": "Home", "item": "https://portfoliosemir.com/" },
+              { "@type": "ListItem", "position": 2, "name": "Blog", "item": "https://portfoliosemir.com/blog" },
+              { "@type": "ListItem", "position": 3, "name": "Playwright Automation Testing Example" }
+            ]
           })}
         </script>
       </Helmet>
 
-      <div className="min-h-screen bg-background">
+      <main className="min-h-screen bg-background">
         <Navigation />
         
         {/* Hero Section */}
@@ -273,7 +295,7 @@ jobs:
         <RelatedPosts currentSlug="playwright-automation-testing-example" />
 
         <Footer />
-      </div>
+      </main>
     </>
   );
 };
