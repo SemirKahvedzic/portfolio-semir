@@ -112,14 +112,36 @@ const ManualTestingChecklist = () => {
               "jobTitle": "QA Engineer",
               "url": "https://portfoliosemir.com/qa-engineer-sarajevo"
             },
+            "publisher": {
+              "@type": "Person",
+              "name": "Semir Kahvedžić",
+              "url": "https://portfoliosemir.com"
+            },
             "datePublished": "2026-01-10",
+            "dateModified": "2026-01-10",
             "url": "https://portfoliosemir.com/blog/manual-testing-checklist-web-apps",
-            "keywords": ["manual testing", "testing checklist", "QA workflow", "web apps", "software testing"]
+            "image": "https://portfoliosemir.com/og-image.png",
+            "keywords": ["manual testing", "testing checklist", "QA workflow", "web apps", "software testing"],
+            "mainEntityOfPage": {
+              "@type": "WebPage",
+              "@id": "https://portfoliosemir.com/blog/manual-testing-checklist-web-apps"
+            }
+          })}
+        </script>
+        <script type="application/ld+json">
+          {JSON.stringify({
+            "@context": "https://schema.org",
+            "@type": "BreadcrumbList",
+            "itemListElement": [
+              { "@type": "ListItem", "position": 1, "name": "Home", "item": "https://portfoliosemir.com/" },
+              { "@type": "ListItem", "position": 2, "name": "Blog", "item": "https://portfoliosemir.com/blog" },
+              { "@type": "ListItem", "position": 3, "name": "Manual Testing Checklist for Web Apps" }
+            ]
           })}
         </script>
       </Helmet>
 
-      <div className="min-h-screen bg-background">
+      <main className="min-h-screen bg-background">
         <Navigation />
         
         {/* Hero Section */}
@@ -247,7 +269,7 @@ const ManualTestingChecklist = () => {
         <RelatedPosts currentSlug="manual-testing-checklist-web-apps" />
 
         <Footer />
-      </div>
+      </main>
     </>
   );
 };

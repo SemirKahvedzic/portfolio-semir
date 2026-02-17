@@ -15,7 +15,7 @@ const Index = () => {
         <meta name="description" content="QA Engineer in Sarajevo with 4+ years in manual testing, Playwright automation, security & API testing. Available for freelance and full-time roles." />
         <link rel="canonical" href="https://portfoliosemir.com/" />
       </Helmet>
-      <div className="min-h-screen bg-background">
+      <main className="min-h-screen bg-background">
       <Navigation />
       <Hero />
       <Skills />
@@ -23,7 +23,7 @@ const Index = () => {
       <Projects />
       <Contact />
       <Footer />
-      </div>
+      </main>
     </>
   );
 };

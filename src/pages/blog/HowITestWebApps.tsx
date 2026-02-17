@@ -33,14 +33,36 @@ const HowITestWebApps = () => {
               "jobTitle": "QA Engineer",
               "url": "https://portfoliosemir.com/qa-engineer-sarajevo"
             },
+            "publisher": {
+              "@type": "Person",
+              "name": "Semir Kahvedžić",
+              "url": "https://portfoliosemir.com"
+            },
             "datePublished": "2026-01-20",
+            "dateModified": "2026-01-20",
             "url": "https://portfoliosemir.com/blog/how-i-test-web-apps-qa-engineer-sarajevo",
-            "keywords": ["QA testing", "web apps", "software testing", "Sarajevo", "quality assurance"]
+            "image": "https://portfoliosemir.com/og-image.png",
+            "keywords": ["QA testing", "web apps", "software testing", "Sarajevo", "quality assurance"],
+            "mainEntityOfPage": {
+              "@type": "WebPage",
+              "@id": "https://portfoliosemir.com/blog/how-i-test-web-apps-qa-engineer-sarajevo"
+            }
+          })}
+        </script>
+        <script type="application/ld+json">
+          {JSON.stringify({
+            "@context": "https://schema.org",
+            "@type": "BreadcrumbList",
+            "itemListElement": [
+              { "@type": "ListItem", "position": 1, "name": "Home", "item": "https://portfoliosemir.com/" },
+              { "@type": "ListItem", "position": 2, "name": "Blog", "item": "https://portfoliosemir.com/blog" },
+              { "@type": "ListItem", "position": 3, "name": "How I Test Web Apps" }
+            ]
           })}
         </script>
       </Helmet>
 
-      <div className="min-h-screen bg-background">
+      <main className="min-h-screen bg-background">
         <Navigation />
         
         {/* Hero Section */}
@@ -194,7 +216,7 @@ const HowITestWebApps = () => {
         <RelatedPosts currentSlug="how-i-test-web-apps-qa-engineer-sarajevo" />
 
         <Footer />
-      </div>
+      </main>
     </>
   );
 };

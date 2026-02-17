@@ -33,14 +33,36 @@ const SonarQubeCodeTesting = () => {
               "jobTitle": "QA Engineer",
               "url": "https://portfoliosemir.com/qa-engineer-sarajevo"
             },
+            "publisher": {
+              "@type": "Person",
+              "name": "Semir Kahvedžić",
+              "url": "https://portfoliosemir.com"
+            },
             "datePublished": "2026-02-10",
+            "dateModified": "2026-02-10",
             "url": "https://portfoliosemir.com/blog/sonarqube-code-quality-testing-guide",
-            "keywords": ["SonarQube", "code quality", "static analysis", "code testing", "QA Engineer"]
+            "image": "https://portfoliosemir.com/og-image.png",
+            "keywords": ["SonarQube", "code quality", "static analysis", "code testing", "QA Engineer"],
+            "mainEntityOfPage": {
+              "@type": "WebPage",
+              "@id": "https://portfoliosemir.com/blog/sonarqube-code-quality-testing-guide"
+            }
+          })}
+        </script>
+        <script type="application/ld+json">
+          {JSON.stringify({
+            "@context": "https://schema.org",
+            "@type": "BreadcrumbList",
+            "itemListElement": [
+              { "@type": "ListItem", "position": 1, "name": "Home", "item": "https://portfoliosemir.com/" },
+              { "@type": "ListItem", "position": 2, "name": "Blog", "item": "https://portfoliosemir.com/blog" },
+              { "@type": "ListItem", "position": 3, "name": "SonarQube Code Quality Testing Guide" }
+            ]
           })}
         </script>
       </Helmet>
 
-      <div className="min-h-screen bg-background">
+      <main className="min-h-screen bg-background">
         <Navigation />
         
         {/* Hero Section */}
@@ -236,7 +258,7 @@ jobs:
         <RelatedPosts currentSlug="sonarqube-code-quality-testing-guide" />
 
         <Footer />
-      </div>
+      </main>
     </>
   );
 };

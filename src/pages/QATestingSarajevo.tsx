@@ -125,7 +125,7 @@ const QATestingSarajevo = () => {
         </script>
       </Helmet>
 
-      <div className="min-h-screen bg-background">
+      <main className="min-h-screen bg-background">
         <Navigation />
         
         {/* Hero Section */}
@@ -352,7 +352,7 @@ const QATestingSarajevo = () => {
         </section>
 
         <Footer />
-      </div>
+      </main>
     </>;
 };
 export default QATestingSarajevo;
