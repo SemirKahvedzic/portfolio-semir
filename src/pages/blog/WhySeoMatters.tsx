@@ -111,7 +111,7 @@ const WhySeoMatters = () => {
             <div className="max-w-3xl mx-auto prose prose-lg dark:prose-invert">
               <ScrollReveal>
                 <p className="lead text-xl text-muted-foreground mb-8">
-                  You can build the most beautiful, feature-rich website in the world — but if no one can find it on Google, 
+                  You can build the most beautiful, feature-rich website in the world - but if no one can find it on Google, 
                   it might as well not exist. As a <Link to="/qa-engineer-sarajevo" className="text-primary hover:underline">QA Engineer and web developer</Link>, 
                   I've seen firsthand how SEO transforms a website from invisible to indispensable. Here's why SEO matters 
                   and how you can get it right.
@@ -137,7 +137,7 @@ const WhySeoMatters = () => {
                 </p>
                 <div className="bg-card border-2 border-foreground/10 rounded-xl p-6 mb-6">
                   <ul className="space-y-3 text-muted-foreground">
-                    <li><strong>Semantic HTML:</strong> Use proper tags like <code>&lt;main&gt;</code>, <code>&lt;article&gt;</code>, <code>&lt;nav&gt;</code>, and <code>&lt;header&gt;</code> — search engines understand structure</li>
+                    <li><strong>Semantic HTML:</strong> Use proper tags like <code>&lt;main&gt;</code>, <code>&lt;article&gt;</code>, <code>&lt;nav&gt;</code>, and <code>&lt;header&gt;</code> - search engines understand structure</li>
                     <li><strong>Meta Tags:</strong> Unique <code>&lt;title&gt;</code> (under 60 chars) and <code>&lt;meta description&gt;</code> (under 160 chars) for every page</li>
                     <li><strong>Canonical URLs:</strong> Prevent duplicate content issues with <code>&lt;link rel="canonical"&gt;</code></li>
                     <li><strong>XML Sitemap:</strong> Submit a sitemap to Google Search Console so all pages get discovered</li>
@@ -147,7 +147,7 @@ const WhySeoMatters = () => {
 
                 <h2 className="text-2xl font-heading font-bold mt-12 mb-4 text-foreground">3. Structured Data (JSON-LD)</h2>
                 <p className="text-muted-foreground mb-4">
-                  Structured data helps Google understand your content and can unlock rich snippets in search results — 
+                  Structured data helps Google understand your content and can unlock rich snippets in search results - 
                   like star ratings, FAQs, breadcrumbs, and article metadata.
                 </p>
                 <div className="bg-card border-2 border-foreground/10 rounded-xl p-6 mb-6">
@@ -182,9 +182,9 @@ const WhySeoMatters = () => {
                 </p>
                 <div className="bg-card border-2 border-foreground/10 rounded-xl p-6 mb-6">
                   <ul className="space-y-3 text-muted-foreground">
-                    <li><strong>LCP (Largest Contentful Paint):</strong> Should be under 2.5 seconds — optimize images, use lazy loading</li>
-                    <li><strong>INP (Interaction to Next Paint):</strong> Should be under 200ms — minimize JavaScript blocking</li>
-                    <li><strong>CLS (Cumulative Layout Shift):</strong> Should be under 0.1 — set explicit image dimensions, avoid layout shifts</li>
+                    <li><strong>LCP (Largest Contentful Paint):</strong> Should be under 2.5 seconds - optimize images, use lazy loading</li>
+                    <li><strong>INP (Interaction to Next Paint):</strong> Should be under 200ms - minimize JavaScript blocking</li>
+                    <li><strong>CLS (Cumulative Layout Shift):</strong> Should be under 0.1 - set explicit image dimensions, avoid layout shifts</li>
                   </ul>
                 </div>
                 <p className="text-muted-foreground mb-6">
@@ -205,7 +205,7 @@ const WhySeoMatters = () => {
                   <li><strong>Descriptive URLs:</strong> Use <code>/blog/why-seo-matters</code> not <code>/blog/post-123</code></li>
                   <li><strong>Image alt text:</strong> Every image needs a descriptive alt attribute for accessibility and SEO</li>
                   <li><strong>Internal linking:</strong> Link between your own pages to help Google discover content and spread authority</li>
-                  <li><strong>Mobile-first design:</strong> Google uses mobile-first indexing — your site must work perfectly on mobile</li>
+                  <li><strong>Mobile-first design:</strong> Google uses mobile-first indexing - your site must work perfectly on mobile</li>
                   <li><strong>Content quality:</strong> Write for humans first, search engines second. Solve real problems.</li>
                 </ul>
 
@@ -218,7 +218,7 @@ const WhySeoMatters = () => {
                   <li><strong>Missing meta descriptions:</strong> Google may generate one, but it won't be optimized for clicks</li>
                   <li><strong>Blocking CSS/JS in robots.txt:</strong> Search engines need to render your pages fully</li>
                   <li><strong>Ignoring mobile UX:</strong> Over 60% of searches happen on mobile devices</li>
-                  <li><strong>Slow page speed:</strong> Users bounce after 3 seconds of loading — and Google notices</li>
+                  <li><strong>Slow page speed:</strong> Users bounce after 3 seconds of loading - and Google notices</li>
                   <li><strong>No HTTPS:</strong> Google penalizes non-secure sites in rankings</li>
                 </ul>
 
@@ -231,7 +231,7 @@ const WhySeoMatters = () => {
                     <li><strong>Google Search Console:</strong> Monitor indexing, see search queries, submit sitemaps</li>
                     <li><strong>PageSpeed Insights:</strong> Measure Core Web Vitals and get optimization suggestions</li>
                     <li><strong>Rich Results Test:</strong> Validate your structured data markup</li>
-                    <li><strong>Lighthouse:</strong> Built into Chrome DevTools — audit SEO, performance, and accessibility</li>
+                    <li><strong>Lighthouse:</strong> Built into Chrome DevTools - audit SEO, performance, and accessibility</li>
                     <li><strong>Screaming Frog:</strong> Crawl your site to find broken links, missing tags, and duplicates</li>
                   </ul>
                 </div>
@@ -256,7 +256,7 @@ const WhySeoMatters = () => {
 
                 <h2 className="text-2xl font-heading font-bold mt-12 mb-4 text-foreground">Conclusion</h2>
                 <p className="text-muted-foreground mb-8">
-                  SEO isn't optional — it's a fundamental part of building a successful website. By investing in technical SEO, 
+                  SEO isn't optional - it's a fundamental part of building a successful website. By investing in technical SEO, 
                   creating quality content, and monitoring your performance, you ensure your site reaches the people who need it. 
                   Whether you're building a portfolio, a blog, or a SaaS product, SEO should be part of your development process 
                   from day one. Combine it with{" "}
