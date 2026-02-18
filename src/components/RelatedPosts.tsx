@@ -17,6 +17,13 @@ interface RelatedPostsProps {
 
 const allPosts: RelatedPost[] = [
   {
+    slug: "why-seo-matters-for-your-website",
+    title: "Why SEO Matters: A Developer's Guide to SEO",
+    excerpt: "Learn why SEO is critical and how to optimize your website for search engines.",
+    date: "February 18, 2026",
+    tags: ["SEO", "Web Development"]
+  },
+  {
     slug: "how-i-test-web-apps-qa-engineer-sarajevo",
     title: "How I Test Web Apps as a QA Engineer in Sarajevo",
     excerpt: "A behind-the-scenes look at my QA testing workflow, tools, and methodologies.",

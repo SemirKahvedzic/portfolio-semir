@@ -35,6 +35,7 @@ const PlaywrightAutomationExample = lazy(() => import("./pages/blog/PlaywrightAu
 const ManualTestingChecklist = lazy(() => import("./pages/blog/ManualTestingChecklist"));
 const ZapPentestingGuide = lazy(() => import("./pages/blog/ZapPentestingGuide"));
 const SonarQubeCodeTesting = lazy(() => import("./pages/blog/SonarQubeCodeTesting"));
+const WhySeoMatters = lazy(() => import("./pages/blog/WhySeoMatters"));
 const PrivacyPolicy = lazy(() => import("./pages/PrivacyPolicy"));
 const CookiePolicy = lazy(() => import("./pages/CookiePolicy"));
 
@@ -62,6 +63,7 @@ const App = () => {
                 <Route path="/blog/manual-testing-checklist-web-apps" element={<ManualTestingChecklist />} />
                 <Route path="/blog/zap-pentesting-guide-qa-engineers" element={<ZapPentestingGuide />} />
                 <Route path="/blog/sonarqube-code-quality-testing-guide" element={<SonarQubeCodeTesting />} />
+                <Route path="/blog/why-seo-matters-for-your-website" element={<WhySeoMatters />} />
                 <Route path="/privacy-policy" element={<PrivacyPolicy />} />
                 <Route path="/cookie-policy" element={<CookiePolicy />} />
                 {/* ADD ALL CUSTOM ROUTES ABOVE THE CATCH-ALL "*" ROUTE */}

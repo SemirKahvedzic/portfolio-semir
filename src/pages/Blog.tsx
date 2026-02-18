@@ -9,6 +9,14 @@ import Footer from "@/components/Footer";
 const Blog = () => {
   const posts = [
     {
+      slug: "why-seo-matters-for-your-website",
+      title: "Why SEO Matters: A Developer's Guide to Search Engine Optimization",
+      excerpt: "Learn why SEO is critical for your website's success. Practical tips on technical SEO, structured data, Core Web Vitals, and boosting organic traffic.",
+      date: "February 18, 2026",
+      readTime: "9 min read",
+      tags: ["SEO", "Web Development", "Technical SEO"]
+    },
+    {
       slug: "sonarqube-code-quality-testing-guide",
       title: "SonarQube Code Quality Testing Guide for QA Teams",
       excerpt: "Learn how to use SonarQube for static code analysis, quality gates, and continuous inspection to catch bugs before production.",
