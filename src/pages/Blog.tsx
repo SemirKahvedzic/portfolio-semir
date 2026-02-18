@@ -9,6 +9,14 @@ import Footer from "@/components/Footer";
 const Blog = () => {
   const posts = [
     {
+      slug: "performance-testing-guide-tools-workflow",
+      title: "Performance Testing Guide: Tools, Workflow & Best Practices",
+      excerpt: "Complete guide to performance testing - learn load testing, stress testing, and benchmarking with tools like k6, JMeter, and Lighthouse.",
+      date: "February 18, 2026",
+      readTime: "10 min read",
+      tags: ["Performance Testing", "Load Testing", "QA Tools"]
+    },
+    {
       slug: "why-seo-matters-for-your-website",
       title: "Why SEO Matters: A Developer's Guide to Search Engine Optimization",
       excerpt: "Learn why SEO is critical for your website's success. Practical tips on technical SEO, structured data, Core Web Vitals, and boosting organic traffic.",

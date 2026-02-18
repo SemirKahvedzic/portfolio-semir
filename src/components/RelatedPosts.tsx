@@ -17,6 +17,13 @@ interface RelatedPostsProps {
 
 const allPosts: RelatedPost[] = [
   {
+    slug: "performance-testing-guide-tools-workflow",
+    title: "Performance Testing Guide: Tools, Workflow & Best Practices",
+    excerpt: "Complete guide to load testing, stress testing, and benchmarking with k6, JMeter, and Lighthouse.",
+    date: "February 18, 2026",
+    tags: ["Performance Testing", "Load Testing"]
+  },
+  {
     slug: "why-seo-matters-for-your-website",
     title: "Why SEO Matters: A Developer's Guide to SEO",
     excerpt: "Learn why SEO is critical and how to optimize your website for search engines.",
