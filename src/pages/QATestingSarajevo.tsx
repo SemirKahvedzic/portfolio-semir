@@ -123,6 +123,16 @@ const QATestingSarajevo = () => {
           }]
         })}
         </script>
+        <script type="application/ld+json">
+          {JSON.stringify({
+            "@context": "https://schema.org",
+            "@type": "BreadcrumbList",
+            "itemListElement": [
+              { "@type": "ListItem", "position": 1, "name": "Home", "item": "https://portfoliosemir.com/" },
+              { "@type": "ListItem", "position": 2, "name": "QA Testing Services" }
+            ]
+          })}
+        </script>
       </Helmet>
 
       <main className="min-h-screen bg-background">
