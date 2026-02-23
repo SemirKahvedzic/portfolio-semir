@@ -167,7 +167,7 @@ const ConsentModeV2Guide = () => {
                   </p>
                   <div className="bg-foreground/5 border-2 border-foreground/10 rounded-xl p-4 mb-6 overflow-x-auto">
                     <pre className="text-sm text-foreground font-mono whitespace-pre">
-{`// Default consent — deny everything until user interacts
+{`// Default consent - deny everything until user interacts
 gtag('consent', 'default', {
   'analytics_storage': 'denied',
   'ad_storage': 'denied',
@@ -215,7 +215,7 @@ gtag('consent', 'update', {
                     </li>
                   </ul>
                   <p className="text-muted-foreground leading-relaxed">
-                    When consent is denied, GA4 still sends cookieless pings. Google uses these for <strong>behavioral modeling</strong> — 
+                    When consent is denied, GA4 still sends cookieless pings. Google uses these for <strong>behavioral modeling</strong> - 
                     estimating metrics like sessions and conversions without identifying individual users.
                   </p>
                 </section>
@@ -234,7 +234,7 @@ gtag('consent', 'update', {
                     <div className="bg-muted/50 border-2 border-foreground/10 rounded-xl p-5">
                       <h4 className="font-heading font-bold text-foreground mb-2">✅ Consent Granted</h4>
                       <p className="text-sm text-muted-foreground">
-                        Full tracking with cookies. All data collected normally — sessions, events, conversions, user properties.
+                        Full tracking with cookies. All data collected normally - sessions, events, conversions, user properties.
                       </p>
                     </div>
                     <div className="bg-muted/50 border-2 border-foreground/10 rounded-xl p-5">
@@ -245,7 +245,7 @@ gtag('consent', 'update', {
                     </div>
                   </div>
                   <p className="text-muted-foreground mb-4 leading-relaxed">
-                    The modeling feature requires a minimum threshold of traffic — Google needs enough consented data to build accurate models. 
+                    The modeling feature requires a minimum threshold of traffic - Google needs enough consented data to build accurate models. 
                     For smaller sites, you may see data gaps if most users deny consent.
                   </p>
                   <div className="bg-primary/10 border-2 border-primary/20 rounded-xl p-5 mb-4">
@@ -265,7 +265,7 @@ gtag('consent', 'update', {
                     🔍 Google Search Console & Consent Mode
                   </h2>
                   <p className="text-muted-foreground mb-4 leading-relaxed">
-                    Search Console itself doesn't rely on cookies — it uses Googlebot to crawl your site. However, Consent Mode 
+                    Search Console itself doesn't rely on cookies - it uses Googlebot to crawl your site. However, Consent Mode 
                     indirectly affects Search Console in important ways:
                   </p>
                   <ul className="space-y-3 text-muted-foreground mb-4">
@@ -301,7 +301,7 @@ gtag('consent', 'update', {
                   <h3 className="text-xl font-heading font-bold mb-3 text-foreground">1. GTM Preview Mode</h3>
                   <p className="text-muted-foreground mb-4 leading-relaxed">
                     Use GTM's <strong>Preview mode</strong> (Tag Assistant) to inspect consent state changes in real-time. 
-                    Look for the "Consent" tab in each event — it shows which consent types are granted or denied.
+                    Look for the "Consent" tab in each event - it shows which consent types are granted or denied.
                   </p>
 
                   <h3 className="text-xl font-heading font-bold mb-3 text-foreground">2. Browser DevTools</h3>
@@ -346,7 +346,7 @@ gcs=G101  → analytics denied, ads granted`}
                     <li className="flex items-start gap-2">
                       <span className="text-primary font-bold mt-0.5">3.</span>
                       <span><strong>Not handling the "reject" action:</strong> When users explicitly reject cookies, your CMP must 
-                      call <code className="bg-muted px-2 py-0.5 rounded text-sm">gtag('consent', 'update', ...)</code> with 'denied' values — not just ignore the action.</span>
+                      call <code className="bg-muted px-2 py-0.5 rounded text-sm">gtag('consent', 'update', ...)</code> with 'denied' values - not just ignore the action.</span>
                     </li>
                     <li className="flex items-start gap-2">
                       <span className="text-primary font-bold mt-0.5">4.</span>
