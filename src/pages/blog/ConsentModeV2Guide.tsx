@@ -105,7 +105,7 @@ const ConsentModeV2Guide = () => {
               <ScrollReveal>
                 <p className="text-lg text-muted-foreground mb-8 leading-relaxed">
                   With stricter privacy regulations like GDPR and ePrivacy, websites must handle user consent properly before tracking. 
-                  Google's <strong>Consent Mode v2</strong> bridges the gap between privacy compliance and data collection — allowing 
+                  Google's <strong>Consent Mode v2</strong> bridges the gap between privacy compliance and data collection - allowing 
                   Google Tag Manager, Analytics 4, and Search Console to work together seamlessly while respecting user choices.
                 </p>
               </ScrollReveal>
@@ -126,24 +126,24 @@ const ConsentModeV2Guide = () => {
                     <ul className="space-y-2 text-muted-foreground">
                       <li className="flex items-start gap-2">
                         <span className="text-primary font-bold mt-0.5">•</span>
-                        <span><strong>analytics_storage</strong> — Controls cookies for analytics (e.g., Google Analytics)</span>
+                        <span><strong>analytics_storage</strong> - Controls cookies for analytics (e.g., Google Analytics)</span>
                       </li>
                       <li className="flex items-start gap-2">
                         <span className="text-primary font-bold mt-0.5">•</span>
-                        <span><strong>ad_storage</strong> — Controls cookies for advertising purposes</span>
+                        <span><strong>ad_storage</strong> - Controls cookies for advertising purposes</span>
                       </li>
                       <li className="flex items-start gap-2">
                         <span className="text-primary font-bold mt-0.5">•</span>
-                        <span><strong>ad_user_data</strong> — Controls sending user data to Google for ads (new in v2)</span>
+                        <span><strong>ad_user_data</strong> - Controls sending user data to Google for ads (new in v2)</span>
                       </li>
                       <li className="flex items-start gap-2">
                         <span className="text-primary font-bold mt-0.5">•</span>
-                        <span><strong>ad_personalization</strong> — Controls personalized advertising (new in v2)</span>
+                        <span><strong>ad_personalization</strong> - Controls personalized advertising (new in v2)</span>
                       </li>
                     </ul>
                   </div>
                   <p className="text-muted-foreground leading-relaxed">
-                    The two new parameters — <code className="bg-muted px-2 py-0.5 rounded text-sm">ad_user_data</code> and <code className="bg-muted px-2 py-0.5 rounded text-sm">ad_personalization</code> — 
+                    The two new parameters - <code className="bg-muted px-2 py-0.5 rounded text-sm">ad_user_data</code> and <code className="bg-muted px-2 py-0.5 rounded text-sm">ad_personalization</code> - 
                     are what make it "v2." They're <strong>required</strong> for any site serving users in the EEA (European Economic Area) 
                     that uses Google Ads or sends audience data to Google.
                   </p>
@@ -400,7 +400,7 @@ gcs=G101  → analytics denied, ads granted`}
                     Need Help with Privacy Compliance?
                   </h2>
                   <p className="text-muted-foreground mb-6 max-w-xl mx-auto">
-                    I help businesses implement Consent Mode v2 correctly — ensuring compliance without losing valuable analytics data.
+                    I help businesses implement Consent Mode v2 correctly - ensuring compliance without losing valuable analytics data.
                   </p>
                   <div className="flex flex-wrap justify-center gap-3">
                     <Button asChild>
