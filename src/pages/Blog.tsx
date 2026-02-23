@@ -11,6 +11,14 @@ import Footer from "@/components/Footer";
 const Blog = () => {
   const posts = [
     {
+      slug: "consent-mode-v2-gtm-analytics-guide",
+      title: "Consent Mode v2: GTM, Google Analytics & Search Console Guide",
+      excerpt: "Complete guide to implementing Google Consent Mode v2 with Google Tag Manager, Analytics 4, and Search Console for GDPR compliance.",
+      date: "February 23, 2026",
+      readTime: "11 min read",
+      tags: ["Consent Mode", "GTM", "Google Analytics"]
+    },
+    {
       slug: "performance-testing-guide-tools-workflow",
       title: "Performance Testing Guide: Tools, Workflow & Best Practices",
       excerpt: "Complete guide to performance testing - learn load testing, stress testing, and benchmarking with tools like k6, JMeter, and Lighthouse.",

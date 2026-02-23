@@ -17,6 +17,13 @@ interface RelatedPostsProps {
 
 const allPosts: RelatedPost[] = [
   {
+    slug: "consent-mode-v2-gtm-analytics-guide",
+    title: "Consent Mode v2: GTM, Google Analytics & Search Console Guide",
+    excerpt: "Implement Consent Mode v2 with GTM, GA4, and Search Console for privacy compliance.",
+    date: "February 23, 2026",
+    tags: ["Consent Mode", "GTM"]
+  },
+  {
     slug: "performance-testing-guide-tools-workflow",
     title: "Performance Testing Guide: Tools, Workflow & Best Practices",
     excerpt: "Complete guide to load testing, stress testing, and benchmarking with k6, JMeter, and Lighthouse.",
