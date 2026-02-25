@@ -11,6 +11,14 @@ import Footer from "@/components/Footer";
 const Blog = () => {
   const posts = [
     {
+      slug: "ai-testing-qa-engineer-guide-2026",
+      title: "AI Testing in 2026: How AI Helps QA Engineers (And What Happens If You Ignore It)",
+      excerpt: "Learn how AI is transforming QA testing - from AI-powered test generation to self-healing locators. What happens if QA engineers don't adapt?",
+      date: "February 25, 2026",
+      readTime: "10 min read",
+      tags: ["AI Testing", "QA Engineering", "Automation"]
+    },
+    {
       slug: "consent-mode-v2-gtm-analytics-guide",
       title: "Consent Mode v2: GTM, Google Analytics & Search Console Guide",
       excerpt: "Complete guide to implementing Google Consent Mode v2 with Google Tag Manager, Analytics 4, and Search Console for GDPR compliance.",

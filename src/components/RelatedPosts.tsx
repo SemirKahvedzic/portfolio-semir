@@ -17,6 +17,13 @@ interface RelatedPostsProps {
 
 const allPosts: RelatedPost[] = [
   {
+    slug: "ai-testing-qa-engineer-guide-2026",
+    title: "AI Testing in 2026: How AI Helps QA Engineers",
+    excerpt: "How AI is transforming QA testing - from test generation to self-healing locators.",
+    date: "February 25, 2026",
+    tags: ["AI Testing", "QA Engineering"]
+  },
+  {
     slug: "consent-mode-v2-gtm-analytics-guide",
     title: "Consent Mode v2: GTM, Google Analytics & Search Console Guide",
     excerpt: "Implement Consent Mode v2 with GTM, GA4, and Search Console for privacy compliance.",
