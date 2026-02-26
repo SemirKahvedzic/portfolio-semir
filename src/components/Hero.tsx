@@ -47,14 +47,14 @@ const Hero = () => {
                   </div>
                   {/* Back - Fun message */}
                   <div 
-                    className="absolute inset-0 rounded-2xl sm:rounded-3xl overflow-hidden border-3 sm:border-4 border-foreground/20 bg-gradient-to-br from-primary to-secondary flex flex-col items-center justify-center p-3 sm:p-4 text-center"
+                    className="absolute inset-0 rounded-2xl sm:rounded-3xl overflow-hidden border-3 sm:border-4 border-foreground/20 bg-card flex flex-col items-center justify-center p-3 sm:p-4 text-center"
                     style={{ backfaceVisibility: 'hidden', transform: 'rotateY(180deg)' }}
                   >
                     <span className="text-2xl sm:text-3xl md:text-4xl lg:text-5xl mb-1 sm:mb-2">💥</span>
-                    <p className="text-primary-foreground font-heading font-bold text-xs sm:text-sm md:text-base lg:text-lg leading-tight">
+                    <p className="font-heading font-bold text-xs sm:text-sm md:text-base lg:text-lg leading-tight gradient-text">
                       I break things<br />professionally!
                     </p>
-                    <span className="text-primary-foreground/70 text-[10px] sm:text-xs mt-1">click to flip back</span>
+                    <span className="text-muted-foreground text-[10px] sm:text-xs mt-1">click to flip back</span>
                   </div>
                 </div>
               </div>
