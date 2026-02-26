@@ -1,3 +1,4 @@
+import { useState } from "react";
 import { Button } from "@/components/ui/button";
 import { Badge } from "@/components/ui/badge";
 import { ArrowDown, Mail, Linkedin, MapPin, Sparkles, Briefcase, TestTube } from "lucide-react";
@@ -5,6 +6,7 @@ import { Link } from "react-router-dom";
 import MemphisShapes from "@/components/MemphisShapes";
 import profileHero from "@/assets/profile-hero-320.webp";
 const Hero = () => {
+  const [isFlipped, setIsFlipped] = useState(false);
   const scrollToSection = (sectionId: string) => {
     document.getElementById(sectionId)?.scrollIntoView({
       behavior: 'smooth'
@@ -24,8 +26,37 @@ const Hero = () => {
             <div className="relative">
               {/* Fun offset shadow box */}
               <div className="absolute inset-0 bg-primary rounded-2xl sm:rounded-3xl translate-x-2 translate-y-2 sm:translate-x-3 sm:translate-y-3" />
-              <div className="relative w-32 h-32 sm:w-44 sm:h-44 md:w-56 md:h-56 lg:w-72 lg:h-72 rounded-2xl sm:rounded-3xl overflow-hidden border-3 sm:border-4 border-foreground/20 bg-card">
-                <img src={profileHero} alt="Semir Kahvedzic - QA Engineer" className="w-full h-full object-cover" width="288" height="288" loading="eager" fetchPriority="high" />
+              <div 
+                className="relative w-32 h-32 sm:w-44 sm:h-44 md:w-56 md:h-56 lg:w-72 lg:h-72 cursor-pointer"
+                style={{ perspective: '800px' }}
+                onClick={() => setIsFlipped(!isFlipped)}
+              >
+                <div 
+                  className="relative w-full h-full transition-transform duration-700 ease-in-out"
+                  style={{ 
+                    transformStyle: 'preserve-3d',
+                    transform: isFlipped ? 'rotateY(180deg)' : 'rotateY(0deg)'
+                  }}
+                >
+                  {/* Front - Photo */}
+                  <div 
+                    className="absolute inset-0 rounded-2xl sm:rounded-3xl overflow-hidden border-3 sm:border-4 border-foreground/20 bg-card"
+                    style={{ backfaceVisibility: 'hidden' }}
+                  >
+                    <img src={profileHero} alt="Semir Kahvedzic - QA Engineer" className="w-full h-full object-cover" width="288" height="288" loading="eager" fetchPriority="high" />
+                  </div>
+                  {/* Back - Fun message */}
+                  <div 
+                    className="absolute inset-0 rounded-2xl sm:rounded-3xl overflow-hidden border-3 sm:border-4 border-foreground/20 bg-gradient-to-br from-primary to-secondary flex flex-col items-center justify-center p-3 sm:p-4 text-center"
+                    style={{ backfaceVisibility: 'hidden', transform: 'rotateY(180deg)' }}
+                  >
+                    <span className="text-2xl sm:text-3xl md:text-4xl lg:text-5xl mb-1 sm:mb-2">💥</span>
+                    <p className="text-primary-foreground font-heading font-bold text-xs sm:text-sm md:text-base lg:text-lg leading-tight">
+                      I break things<br />professionally!
+                    </p>
+                    <span className="text-primary-foreground/70 text-[10px] sm:text-xs mt-1">click to flip back</span>
+                  </div>
+                </div>
               </div>
               {/* Decorative shapes - hidden on mobile */}
               <div className="absolute -top-3 -right-3 sm:-top-4 sm:-right-4 w-6 h-6 sm:w-8 sm:h-8 bg-accent rounded-full animate-float hidden sm:block" style={{
