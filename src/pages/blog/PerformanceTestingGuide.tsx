@@ -88,8 +88,7 @@ const PerformanceTestingGuide = () => {
               <div className="flex flex-wrap items-center gap-3 sm:gap-4 text-sm sm:text-base text-muted-foreground">
                 <span className="flex items-center gap-1.5 sm:gap-2">
                   <User className="w-4 h-4" />
-                  <Link to="/qa-engineer-sarajevo" className="hidden xs:inline hover:text-primary transition-colors">Semir Kahvedžić</Link>
-                  <Link to="/qa-engineer-sarajevo" className="xs:hidden hover:text-primary transition-colors">S. Kahvedžić</Link>
+                  <Link to="/qa-engineer-sarajevo" className="hover:text-primary transition-colors">Semir Kahvedžić</Link>
                 </span>
                 <span className="flex items-center gap-1.5 sm:gap-2">
                   <Calendar className="w-4 h-4" />
