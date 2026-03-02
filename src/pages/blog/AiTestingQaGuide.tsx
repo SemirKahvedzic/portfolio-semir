@@ -69,7 +69,7 @@ const AiTestingQaGuide = () => {
               </h1>
 
               <div className="flex flex-wrap items-center gap-4 text-sm text-muted-foreground">
-                <span className="flex items-center gap-1"><User className="w-4 h-4" />Semir Kahvedžić</span>
+                <span className="flex items-center gap-1"><User className="w-4 h-4" /><Link to="/qa-engineer-sarajevo" className="hover:text-primary transition-colors">Semir Kahvedžić</Link></span>
                 <span className="flex items-center gap-1"><Calendar className="w-4 h-4" />February 25, 2026</span>
                 <span className="flex items-center gap-1"><Clock className="w-4 h-4" />10 min read</span>
               </div>
