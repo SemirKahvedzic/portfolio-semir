@@ -1,7 +1,7 @@
 import { useState } from "react";
 import { Helmet } from "react-helmet-async";
 import { Link } from "react-router-dom";
-import { ArrowLeft, Calendar, Clock, ArrowRight, ChevronLeft, ChevronRight } from "lucide-react";
+import { ArrowLeft, Calendar, Clock, ArrowRight, ChevronLeft, ChevronRight, User } from "lucide-react";
 import { Button } from "@/components/ui/button";
 import { Badge } from "@/components/ui/badge";
 import ScrollReveal from "@/components/ScrollReveal";
@@ -196,6 +196,14 @@ const Blog = () => {
                         
                         <div className="flex flex-col sm:flex-row sm:items-center sm:justify-between gap-2 sm:gap-4">
                           <div className="flex items-center gap-3 sm:gap-4 text-xs sm:text-sm text-muted-foreground">
+                            <Link 
+                              to="/qa-engineer-sarajevo" 
+                              className="flex items-center gap-1 hover:text-primary transition-colors"
+                              onClick={(e) => e.stopPropagation()}
+                            >
+                              <User className="w-3 h-3 sm:w-4 sm:h-4" />
+                              Semir Kahvedžić
+                            </Link>
                             <span className="flex items-center gap-1">
                               <Calendar className="w-3 h-3 sm:w-4 sm:h-4" />
                               <span className="hidden sm:inline">{post.date}</span>
