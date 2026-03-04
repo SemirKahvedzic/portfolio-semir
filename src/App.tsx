@@ -42,7 +42,6 @@ const AiTestingQaGuide = lazy(() => import("./pages/blog/AiTestingQaGuide"));
 const MobileAppTestingGuide = lazy(() => import("./pages/blog/MobileAppTestingGuide"));
 const PrivacyPolicy = lazy(() => import("./pages/PrivacyPolicy"));
 const CookiePolicy = lazy(() => import("./pages/CookiePolicy"));
-const QAReport = lazy(() => import("./pages/QAReport"));
 
 const queryClient = new QueryClient();
 
@@ -75,7 +74,6 @@ const App = () => {
                 <Route path="/blog/mobile-app-testing-guide" element={<MobileAppTestingGuide />} />
                 <Route path="/privacy-policy" element={<PrivacyPolicy />} />
                 <Route path="/cookie-policy" element={<CookiePolicy />} />
-                <Route path="/qa-report" element={<QAReport />} />
                 {/* ADD ALL CUSTOM ROUTES ABOVE THE CATCH-ALL "*" ROUTE */}
                 <Route path="*" element={<NotFound />} />
               </Routes>
