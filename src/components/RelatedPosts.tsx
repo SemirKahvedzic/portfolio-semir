@@ -17,6 +17,13 @@ interface RelatedPostsProps {
 
 const allPosts: RelatedPost[] = [
   {
+    slug: "mobile-app-testing-guide",
+    title: "Mobile App Testing Guide: Strategies, Tools & Workflows",
+    excerpt: "Complete guide to mobile testing with Appium, BrowserStack, and CI/CD integration.",
+    date: "March 4, 2026",
+    tags: ["Mobile Testing", "Appium"]
+  },
+  {
     slug: "ai-testing-qa-engineer-guide-2026",
     title: "AI Testing in 2026: How AI Helps QA Engineers",
     excerpt: "How AI is transforming QA testing - from test generation to self-healing locators.",
