@@ -11,6 +11,14 @@ import Footer from "@/components/Footer";
 const Blog = () => {
   const posts = [
     {
+      slug: "mobile-app-testing-guide",
+      title: "Mobile App Testing Guide: Strategies, Tools & Real-World Workflows",
+      excerpt: "Complete guide to mobile app testing - from Appium and BrowserStack to real device testing, responsive checks, and CI/CD integration for Android and iOS.",
+      date: "March 4, 2026",
+      readTime: "11 min read",
+      tags: ["Mobile Testing", "Appium", "BrowserStack"]
+    },
+    {
       slug: "ai-testing-qa-engineer-guide-2026",
       title: "AI Testing in 2026: How AI Helps QA Engineers (And What Happens If You Ignore It)",
       excerpt: "Learn how AI is transforming QA testing - from AI-powered test generation to self-healing locators. What happens if QA engineers don't adapt?",
