@@ -17,6 +17,13 @@ interface RelatedPostsProps {
 
 const allPosts: RelatedPost[] = [
   {
+    slug: "k6-load-testing-guide",
+    title: "k6 Load Testing Guide: Scripts, Thresholds & CI/CD",
+    excerpt: "Write k6 scripts, set thresholds, and integrate load testing into CI/CD.",
+    date: "March 7, 2026",
+    tags: ["k6", "Load Testing"]
+  },
+  {
     slug: "mobile-app-testing-guide",
     title: "Mobile App Testing Guide: Strategies, Tools & Workflows",
     excerpt: "Complete guide to mobile testing with Appium, BrowserStack, and CI/CD integration.",

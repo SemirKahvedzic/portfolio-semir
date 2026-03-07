@@ -11,6 +11,14 @@ import Footer from "@/components/Footer";
 const Blog = () => {
   const posts = [
     {
+      slug: "k6-load-testing-guide",
+      title: "k6 Load Testing Guide: Scripts, Thresholds & CI/CD",
+      excerpt: "Learn how to use k6 for load testing - write test scripts, set thresholds, analyze results, and integrate into CI/CD pipelines.",
+      date: "March 7, 2026",
+      readTime: "10 min read",
+      tags: ["k6", "Load Testing", "Performance"]
+    },
+    {
       slug: "mobile-app-testing-guide",
       title: "Mobile App Testing Guide: Strategies, Tools & Real-World Workflows",
       excerpt: "Complete guide to mobile app testing - from Appium and BrowserStack to real device testing, responsive checks, and CI/CD integration for Android and iOS.",
