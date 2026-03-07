@@ -40,6 +40,7 @@ const PerformanceTestingGuide = lazy(() => import("./pages/blog/PerformanceTesti
 const ConsentModeV2Guide = lazy(() => import("./pages/blog/ConsentModeV2Guide"));
 const AiTestingQaGuide = lazy(() => import("./pages/blog/AiTestingQaGuide"));
 const MobileAppTestingGuide = lazy(() => import("./pages/blog/MobileAppTestingGuide"));
+const K6LoadTestingGuide = lazy(() => import("./pages/blog/K6LoadTestingGuide"));
 const PrivacyPolicy = lazy(() => import("./pages/PrivacyPolicy"));
 const CookiePolicy = lazy(() => import("./pages/CookiePolicy"));
 
