@@ -2,7 +2,7 @@ import { ExternalLink } from "lucide-react";
 import { Button } from "@/components/ui/button";
 import ScrollReveal from "@/components/ScrollReveal";
 import projectRoaringtonShowroom from "@/assets/project-roarington-showroom.webp";
-
+import projectCodeEleven from "@/assets/project-code-eleven.webp";
 import projectObsphera from "@/assets/project-obsphera.webp";
 import projectAutoZuerich from "@/assets/project-auto-zuerich.webp";
 import projectMiILa from "@/assets/project-mi-i-la.webp";
