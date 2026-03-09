@@ -12,7 +12,7 @@ const Projects = () => {
   const projects = [
     {
       title: "Code Eleven Studio",
-      description: "Co-founded a creative software studio building premium digital products with technical excellence and impeccable design.",
+      description: "A creative software studio building premium digital products with technical excellence and impeccable design.",
       image: projectCodeEleven,
       alt: "Code Eleven creative software studio - premium digital products and web development",
       link: "https://code-eleven.dev/projects",
