@@ -2,7 +2,7 @@ import { ExternalLink } from "lucide-react";
 import { Button } from "@/components/ui/button";
 import ScrollReveal from "@/components/ScrollReveal";
 import projectRoaringtonShowroom from "@/assets/project-roarington-showroom.webp";
-
+import projectCodeEleven from "@/assets/project-code-eleven.webp";
 import projectObsphera from "@/assets/project-obsphera.webp";
 import projectAutoZuerich from "@/assets/project-auto-zuerich.webp";
 import projectMiILa from "@/assets/project-mi-i-la.webp";
@@ -17,6 +17,14 @@ const Projects = () => {
       alt: "Roarington 3D digital showroom platform - QA testing project by Semir Kahvedžić",
       link: "https://roarington.com/",
       company: "Roarington"
+    },
+    {
+      title: "Code Eleven Studio",
+      description: "Co-founded a creative software studio building premium digital products with technical excellence and impeccable design.",
+      image: projectCodeEleven,
+      alt: "Code Eleven creative software studio - premium digital products and web development",
+      link: "https://code-eleven.dev/projects",
+      company: "Code Eleven"
     },
     {
       title: "Mi-i-La Rent a Car",
