@@ -19,6 +19,14 @@ const Projects = () => {
       company: "Roarington"
     },
     {
+      title: "Code Eleven Studio",
+      description: "Co-founded a creative software studio building premium digital products with technical excellence and impeccable design.",
+      image: projectCodeEleven,
+      alt: "Code Eleven creative software studio - premium digital products and web development",
+      link: "https://code-eleven.dev/projects",
+      company: "Code Eleven"
+    },
+    {
       title: "Mi-i-La Rent a Car",
       description: "Full website development and testing for a professional car rental service with booking system.",
       image: projectMiILa,
