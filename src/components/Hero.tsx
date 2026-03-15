@@ -1,7 +1,7 @@
 import { useState } from "react";
 import { Button } from "@/components/ui/button";
 import { Badge } from "@/components/ui/badge";
-import { ArrowDown, Mail, Linkedin, MapPin, Sparkles, Briefcase, TestTube } from "lucide-react";
+import { ArrowDown, Mail, Linkedin, MapPin, Sparkles, Briefcase, TestTube, FileText } from "lucide-react";
 import { Link } from "react-router-dom";
 import MemphisShapes from "@/components/MemphisShapes";
 import profileHero from "@/assets/profile-hero-320.webp";
