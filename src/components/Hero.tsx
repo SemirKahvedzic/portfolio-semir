@@ -111,6 +111,10 @@ const Hero = () => {
                 <Briefcase size={14} className="text-accent" />
                 Hire QA Engineer
               </Link>
+              <a href="https://semir-cv.netlify.app/" target="_blank" rel="noopener noreferrer" className="flex items-center gap-1.5 bg-secondary/20 border-2 border-secondary/30 rounded-full px-3 py-1.5 text-xs sm:text-sm font-medium text-foreground hover:bg-secondary/30 transition-all">
+                <FileText size={14} className="text-secondary" />
+                View CV
+              </a>
             </div>
 
             {/* Contact Info - Fun pill style - Stack on mobile */}
