@@ -11,6 +11,14 @@ import Footer from "@/components/Footer";
 const Blog = () => {
   const posts = [
     {
+      slug: "building-code-eleven-studio",
+      title: "Building Code Eleven: A Creative Software Studio",
+      excerpt: "How we built Code Eleven Studio - a creative software company focused on premium digital products, full-stack development, and technical excellence.",
+      date: "March 20, 2026",
+      readTime: "9 min read",
+      tags: ["Software Studio", "Entrepreneurship", "Full-Stack"]
+    },
+    {
       slug: "k6-load-testing-guide",
       title: "k6 Load Testing Guide: Scripts, Thresholds & CI/CD",
       excerpt: "Learn how to use k6 for load testing - write test scripts, set thresholds, analyze results, and integrate into CI/CD pipelines.",

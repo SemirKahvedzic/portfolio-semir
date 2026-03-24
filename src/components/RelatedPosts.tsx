@@ -17,6 +17,13 @@ interface RelatedPostsProps {
 
 const allPosts: RelatedPost[] = [
   {
+    slug: "building-code-eleven-studio",
+    title: "Building Code Eleven: A Creative Software Studio",
+    excerpt: "How we built Code Eleven - a creative software studio for premium digital products.",
+    date: "March 20, 2026",
+    tags: ["Software Studio", "Full-Stack"]
+  },
+  {
     slug: "k6-load-testing-guide",
     title: "k6 Load Testing Guide: Scripts, Thresholds & CI/CD",
     excerpt: "Write k6 scripts, set thresholds, and integrate load testing into CI/CD.",
