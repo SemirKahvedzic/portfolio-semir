@@ -11,6 +11,14 @@ import Footer from "@/components/Footer";
 const Blog = () => {
   const posts = [
     {
+      slug: "qa-engineer-career-path-salary-guide-2026",
+      title: "QA Engineer Career Path & Salary Guide 2026",
+      excerpt: "From junior to lead QA — explore career paths, salary benchmarks, must-have skills, certifications, and actionable tips to grow your QA career in 2026.",
+      date: "March 25, 2026",
+      readTime: "11 min read",
+      tags: ["QA Career", "Salary Guide", "Career Growth"]
+    },
+    {
       slug: "building-code-eleven-studio",
       title: "Building Code Eleven: A Creative Software Studio",
       excerpt: "How we built Code Eleven Studio - a creative software company focused on premium digital products, full-stack development, and technical excellence.",
