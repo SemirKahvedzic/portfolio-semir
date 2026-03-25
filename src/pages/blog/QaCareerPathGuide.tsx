@@ -10,7 +10,7 @@ import RelatedPosts from "@/components/RelatedPosts";
 
 const QaCareerPathGuide = () => {
   const postTitle = "QA Engineer Career Path & Salary Guide 2026";
-  const postDescription = "From junior to lead QA engineer — explore career paths, salary benchmarks, must-have skills, certifications, and actionable tips to grow your QA career in 2026.";
+  const postDescription = "From junior to lead QA engineer - explore career paths, salary benchmarks, must-have skills, certifications, and actionable tips to grow your QA career in 2026.";
   const postSlug = "qa-engineer-career-path-salary-guide-2026";
   const postDate = "March 25, 2026";
   const postDateISO = "2026-03-25";
@@ -49,7 +49,7 @@ const QaCareerPathGuide = () => {
   const certifications = [
     { name: "ISTQB Foundation Level", description: "Industry-standard certification covering testing fundamentals, techniques, and management." },
     { name: "ISTQB Advanced Level", description: "Deep dive into test management, test automation, or technical test analysis." },
-    { name: "AWS Certified Cloud Practitioner", description: "Understand cloud infrastructure — increasingly required for QA in cloud-native teams." },
+    { name: "AWS Certified Cloud Practitioner", description: "Understand cloud infrastructure, increasingly required for QA in cloud-native teams." },
     { name: "Certified Selenium Professional", description: "Validate your automation skills with Selenium WebDriver expertise." },
     { name: "API Testing Certifications (Postman)", description: "Demonstrate proficiency in API testing, a top skill for modern QA roles." }
   ];
@@ -142,7 +142,7 @@ const QaCareerPathGuide = () => {
               <ScrollReveal>
                 <div className="mb-10">
                   <p className="text-lg text-muted-foreground leading-relaxed mb-6">
-                    The QA engineering field is booming. Companies are realizing that shipping fast without quality is a recipe for disaster — and they need skilled QA professionals more than ever. But what does a QA career actually look like? What should you learn? And how much can you earn?
+                    The QA engineering field is booming. Companies are realizing that shipping fast without quality is a recipe for disaster, and they need skilled QA professionals more than ever. But what does a QA career actually look like? What should you learn? And how much can you earn?
                   </p>
                   <p className="text-lg text-muted-foreground leading-relaxed">
                     Whether you're just starting out or looking to level up, this guide breaks down the entire QA career path with real salary data, must-have skills, and actionable advice for 2026.
@@ -209,11 +209,11 @@ const QaCareerPathGuide = () => {
 
                   <div className="grid sm:grid-cols-2 gap-4">
                     {[
-                      { skill: "Test Automation", detail: "Playwright, Cypress, or Selenium — pick one and master it", pct: "87%" },
+                      { skill: "Test Automation", detail: "Playwright, Cypress, or Selenium - pick one and master it", pct: "87%" },
                       { skill: "API Testing", detail: "Postman, REST Assured, or k6 for load + API", pct: "79%" },
-                      { skill: "CI/CD Integration", detail: "GitHub Actions, Jenkins, GitLab CI — automate everything", pct: "72%" },
+                      { skill: "CI/CD Integration", detail: "GitHub Actions, Jenkins, GitLab CI - automate everything", pct: "72%" },
                       { skill: "SQL & Database Testing", detail: "Write queries, validate data integrity, spot issues", pct: "68%" },
-                      { skill: "Performance Testing", detail: "k6, JMeter, Lighthouse — understand bottlenecks", pct: "54%" },
+                      { skill: "Performance Testing", detail: "k6, JMeter, Lighthouse - understand bottlenecks", pct: "54%" },
                       { skill: "AI-Assisted Testing", detail: "AI test generation, self-healing locators, smart analysis", pct: "41%" },
                       { skill: "Security Testing Basics", detail: "OWASP Top 10, ZAP scanning, auth testing", pct: "38%" },
                       { skill: "Mobile Testing", detail: "Appium, BrowserStack, responsive testing", pct: "35%" }
@@ -237,7 +237,7 @@ const QaCareerPathGuide = () => {
                     🛤️ QA Career Paths: Beyond "Just Testing"
                   </h2>
                   <p className="text-muted-foreground mb-6">
-                    QA isn't a dead end — it's a launchpad. Here are the most common career directions:
+                    QA isn't a dead end - it's a launchpad. Here are the most common career directions:
                   </p>
 
                   <div className="space-y-4">
@@ -265,7 +265,7 @@ const QaCareerPathGuide = () => {
                     📜 Certifications Worth Getting
                   </h2>
                   <p className="text-muted-foreground mb-6">
-                    Certifications aren't mandatory, but they signal commitment and can help you stand out — especially when breaking into a new niche.
+                    Certifications aren't mandatory, but they signal commitment and can help you stand out, especially when breaking into a new niche.
                   </p>
 
                   <div className="space-y-3">
@@ -293,9 +293,9 @@ const QaCareerPathGuide = () => {
                     {[
                       { tip: "Know your market value", detail: "Use Glassdoor, Levels.fyi, and LinkedIn Salary Insights. Remote roles from US/EU companies often pay 2-3x local rates." },
                       { tip: "Quantify your impact", detail: "\"I reduced regression time by 60% with automation\" beats \"I wrote test scripts.\" Always tie your work to business outcomes." },
-                      { tip: "Negotiate the whole package", detail: "Salary, equity, remote flexibility, learning budget, conference tickets — everything is negotiable." },
+                      { tip: "Negotiate the whole package", detail: "Salary, equity, remote flexibility, learning budget, conference tickets - everything is negotiable." },
                       { tip: "Build a public portfolio", detail: "Blog about testing, share frameworks on GitHub, present at meetups. Visibility = leverage." },
-                      { tip: "Don't accept the first offer", detail: "Counter-offer with data. Most companies expect negotiation — the first offer is rarely the final one." }
+                      { tip: "Don't accept the first offer", detail: "Counter-offer with data. Most companies expect negotiation, the first offer is rarely the final one." }
                     ].map((item, i) => (
                       <div key={i} className="flex items-start gap-3">
                         <span className="bg-primary text-primary-foreground rounded-full w-7 h-7 flex items-center justify-center text-sm font-bold flex-shrink-0 mt-0.5">{i + 1}</span>
@@ -323,7 +323,7 @@ const QaCareerPathGuide = () => {
                     {[
                       "Post about real-world testing challenges and how you solved them",
                       "Share code snippets, test framework setups, and tool comparisons",
-                      "Engage with QA communities — comment on posts, join groups",
+                      "Engage with QA communities - comment on posts, join groups",
                       "Write long-form articles about your testing philosophy",
                       "Showcase projects and open-source contributions in your Featured section",
                       "Use a clear headline: 'QA Engineer | Test Automation | Playwright' > 'Testing stuff'"
