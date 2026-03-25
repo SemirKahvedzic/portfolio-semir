@@ -336,6 +336,37 @@ const QaCareerPathGuide = () => {
                 </div>
               </ScrollReveal>
 
+              {/* Expand Beyond QA */}
+              <ScrollReveal>
+                <div className="mb-12">
+                  <h2 className="text-2xl md:text-3xl font-heading font-bold mb-4 text-foreground">
+                    🌍 Don't Just Be a QA - Be a Well-Rounded Engineer
+                  </h2>
+                  <p className="text-muted-foreground mb-4">
+                    One of the biggest mistakes QA engineers make is staying in their lane. The best QA professionals I've met are curious about everything, not just testing. Personally, I've invested time exploring cybersecurity, SEO, web performance, and even building products from scratch - and it's made me a significantly better QA engineer.
+                  </p>
+                  <p className="text-muted-foreground mb-4">
+                    When you understand how security vulnerabilities work, you write better security test cases. When you understand SEO, you catch issues that other testers miss entirely - broken meta tags, missing structured data, poor Core Web Vitals. When you build your own projects, you develop empathy for developers and a deeper understanding of the systems you're testing.
+                  </p>
+                  <p className="text-muted-foreground mb-6">
+                    My advice: dedicate 20% of your learning time to topics outside of traditional QA. Read about DevOps, explore penetration testing tools, learn how search engines crawl websites, or try building a side project. The cross-pollination of skills is what separates good QA engineers from truly exceptional ones.
+                  </p>
+                  <div className="grid sm:grid-cols-3 gap-3">
+                    {[
+                      { emoji: "🔒", area: "Cybersecurity", benefit: "Better security testing, threat modeling, and vulnerability awareness" },
+                      { emoji: "🔍", area: "SEO & Web Performance", benefit: "Catch technical SEO bugs, validate Core Web Vitals, audit structured data" },
+                      { emoji: "🛠️", area: "Building Products", benefit: "Deeper system understanding, developer empathy, and full-stack thinking" }
+                    ].map((item, i) => (
+                      <div key={i} className="bg-card border-2 border-foreground/10 rounded-xl p-4 text-center">
+                        <span className="text-2xl mb-2 block">{item.emoji}</span>
+                        <h4 className="font-heading font-bold text-foreground text-sm mb-1">{item.area}</h4>
+                        <p className="text-xs text-muted-foreground">{item.benefit}</p>
+                      </div>
+                    ))}
+                  </div>
+                </div>
+              </ScrollReveal>
+
               {/* Action Plan */}
               <ScrollReveal>
                 <div className="mb-12">
