@@ -17,6 +17,13 @@ interface RelatedPostsProps {
 
 const allPosts: RelatedPost[] = [
   {
+    slug: "qa-engineer-career-path-salary-guide-2026",
+    title: "QA Engineer Career Path & Salary Guide 2026",
+    excerpt: "Career paths, salary benchmarks, and actionable tips to grow your QA career.",
+    date: "March 25, 2026",
+    tags: ["QA Career", "Salary Guide"]
+  },
+  {
     slug: "building-code-eleven-studio",
     title: "Building Code Eleven: A Creative Software Studio",
     excerpt: "How we built Code Eleven - a creative software studio for premium digital products.",
