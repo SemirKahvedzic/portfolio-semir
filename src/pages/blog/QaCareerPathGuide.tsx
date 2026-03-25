@@ -175,7 +175,6 @@ const QaCareerPathGuide = () => {
                                 <div className="flex items-center gap-2">
                                   <Badge variant="outline" className="text-xs">{level.experience}</Badge>
                                   <Badge className="bg-primary/20 text-primary border-primary/30 text-xs">
-                                    <DollarSign className="w-3 h-3 mr-0.5" />
                                     {level.salaryRange}
                                   </Badge>
                                 </div>
