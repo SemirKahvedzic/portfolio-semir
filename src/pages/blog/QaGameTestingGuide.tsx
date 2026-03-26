@@ -355,10 +355,10 @@ const QaGameTestingGuide = () => {
                 </div>
               </ScrollReveal>
 
-              {/* Section 7: My Takeaway */}
+              {/* Section 8: My Takeaway */}
               <ScrollReveal>
                 <h2 className="text-2xl md:text-3xl font-heading font-bold mb-4 text-foreground">
-                  7. My Takeaway
+                  8. My Takeaway
                 </h2>
                 <p className="text-muted-foreground mb-4 leading-relaxed">
                   Working on Roarington's 3D showrooms, museum experiences, and old-timer racing simulations pushed me to think differently about quality. Testing a virtual car showroom isn't just about "does the button work" - it's about whether the lighting feels realistic, the camera movement is smooth, the 3D models load without pop-in, and the experience feels immersive across different devices.
