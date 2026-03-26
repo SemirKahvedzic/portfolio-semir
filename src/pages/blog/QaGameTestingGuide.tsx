@@ -9,8 +9,8 @@ import Footer from "@/components/Footer";
 import RelatedPosts from "@/components/RelatedPosts";
 
 const QaGameTestingGuide = () => {
-  const postTitle = "QA Game Testing - What I Learned Testing Games Across Platforms";
-  const postDescription = "A personal take on QA game testing - from Unity and Unreal workflows to console, PC, and mobile platform differences, and how traditional QA skills translate to game testing.";
+  const postTitle = "QA Game Testing - What I Learned Testing 3D Experiences Across Platforms";
+  const postDescription = "A personal take on QA game testing - from testing 3D showrooms, museums, and old-timer racing for Roarington to Unity, Unreal, and cross-platform challenges.";
   const postSlug = "qa-game-testing-guide";
   const postDate = "March 26, 2026";
   const postDateISO = "2026-03-26";
