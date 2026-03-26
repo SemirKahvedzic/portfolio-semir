@@ -140,10 +140,13 @@ const QaGameTestingGuide = () => {
               <ScrollReveal>
                 <div className="bg-card border-2 border-foreground/10 rounded-2xl p-6 md:p-8 mb-8">
                   <p className="text-lg text-muted-foreground leading-relaxed mb-4">
-                    Game testing is one of those areas that sounds fun until you realize how deep the rabbit hole goes. I've spent most of my career testing web apps, APIs, and enterprise software, but when I started exploring game QA, I found that many core principles transfer directly - and some things are completely different.
+                    Most of my 3D and game testing experience comes from working with <strong className="text-foreground">Roarington</strong> - a platform where I test interactive 3D showrooms, virtual museum experiences, and old-timer racing simulations. It's a completely different world from web app QA, but the core discipline stays the same.
+                  </p>
+                  <p className="text-lg text-muted-foreground leading-relaxed mb-4">
+                    Testing a virtual showroom where users explore classic cars in 3D, or a museum walkthrough with interactive exhibits, requires you to think about camera behavior, lighting accuracy, physics interactions, asset loading, and performance across devices - things you never worry about when testing a checkout flow.
                   </p>
                   <p className="text-lg text-muted-foreground leading-relaxed">
-                    This post covers what I've learned about QA in the gaming industry, how different platforms create unique challenges, and why game testing is more than just "playing games all day."
+                    This post covers what I've learned from testing these 3D experiences, how different platforms create unique challenges, and why game/3D testing is more than just "playing around."
                   </p>
                 </div>
               </ScrollReveal>
