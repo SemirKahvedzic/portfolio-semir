@@ -12,8 +12,8 @@ const Blog = () => {
   const posts = [
     {
       slug: "qa-game-testing-guide",
-      title: "QA Game Testing - What I Learned Testing Games Across Platforms",
-      excerpt: "A personal take on QA game testing - from Unity and Unreal workflows to console, PC, and mobile platform differences, and how traditional QA skills translate.",
+      title: "QA Game Testing - What I Learned Testing 3D Experiences Across Platforms",
+      excerpt: "A personal take on QA game testing - from testing 3D showrooms, museums, and old-timer racing for Roarington to cross-platform challenges and how traditional QA skills translate.",
       date: "March 26, 2026",
       readTime: "10 min read",
       tags: ["Game Testing", "QA Engineering", "Cross-Platform"]
