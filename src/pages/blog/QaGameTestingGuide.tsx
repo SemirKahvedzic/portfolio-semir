@@ -330,10 +330,10 @@ const QaGameTestingGuide = () => {
                 </p>
               </ScrollReveal>
 
-              {/* Section 6: Skills Transfer */}
+              {/* Section 7: Skills Transfer */}
               <ScrollReveal>
                 <h2 className="text-2xl md:text-3xl font-heading font-bold mb-4 text-foreground">
-                  6. How Traditional QA Skills Transfer to Game Testing
+                  7. How Traditional QA Skills Transfer to Game Testing
                 </h2>
                 <p className="text-muted-foreground mb-4 leading-relaxed">
                   If you come from web or enterprise QA like I did, you already have a strong foundation. Here's what translates directly:
