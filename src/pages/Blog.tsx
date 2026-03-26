@@ -11,6 +11,14 @@ import Footer from "@/components/Footer";
 const Blog = () => {
   const posts = [
     {
+      slug: "qa-game-testing-guide",
+      title: "QA Game Testing - What I Learned Testing Games Across Platforms",
+      excerpt: "A personal take on QA game testing - from Unity and Unreal workflows to console, PC, and mobile platform differences, and how traditional QA skills translate.",
+      date: "March 26, 2026",
+      readTime: "10 min read",
+      tags: ["Game Testing", "QA Engineering", "Cross-Platform"]
+    },
+    {
       slug: "qa-engineer-career-path-salary-guide-2026",
       title: "QA Engineer Career Path & Salary Guide 2026",
       excerpt: "From junior to lead QA - explore career paths, salary benchmarks, must-have skills, certifications, and actionable tips to grow your QA career in 2026.",
