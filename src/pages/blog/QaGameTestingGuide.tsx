@@ -322,10 +322,13 @@ const QaGameTestingGuide = () => {
                   7. My Takeaway
                 </h2>
                 <p className="text-muted-foreground mb-4 leading-relaxed">
-                  Game testing pushed me to think differently about quality. It's not just about "does it work" - it's about "does it feel right." The technical complexity of testing across multiple platforms, engines, and hardware configurations adds layers that traditional QA doesn't always cover.
+                  Working on Roarington's 3D showrooms, museum experiences, and old-timer racing simulations pushed me to think differently about quality. Testing a virtual car showroom isn't just about "does the button work" - it's about whether the lighting feels realistic, the camera movement is smooth, the 3D models load without pop-in, and the experience feels immersive across different devices.
+                </p>
+                <p className="text-muted-foreground mb-4 leading-relaxed">
+                  The technical complexity of testing across multiple platforms, engines, and hardware configurations adds layers that traditional web QA doesn't cover. But the structured thinking, bug reporting discipline, and automation mindset I built in traditional QA made the transition smoother than expected.
                 </p>
                 <p className="text-muted-foreground mb-8 leading-relaxed">
-                  If you're a QA engineer looking to expand your horizons, game testing is worth exploring. The industry needs people who bring structured testing discipline to a field that's often driven by ad-hoc playtesting. Your existing skills are more valuable than you think.
+                  If you're a QA engineer looking to expand your horizons, 3D and game testing is worth exploring. The industry needs people who bring structured testing discipline to a field that's often driven by ad-hoc playtesting. Your existing skills are more valuable than you think.
                 </p>
               </ScrollReveal>
 
