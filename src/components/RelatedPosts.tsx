@@ -18,8 +18,8 @@ interface RelatedPostsProps {
 const allPosts: RelatedPost[] = [
   {
     slug: "qa-game-testing-guide",
-    title: "QA Game Testing - What I Learned Testing Games Across Platforms",
-    excerpt: "From Unity and Unreal to console, PC, and mobile - how traditional QA skills translate to game testing.",
+    title: "QA Game Testing - What I Learned Testing 3D Experiences Across Platforms",
+    excerpt: "From testing 3D showrooms and old-timer racing for Roarington to cross-platform QA challenges.",
     date: "March 26, 2026",
     tags: ["Game Testing", "Cross-Platform"]
   },
