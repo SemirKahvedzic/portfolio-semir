@@ -261,10 +261,49 @@ const QaGameTestingGuide = () => {
                 </div>
               </ScrollReveal>
 
-              {/* Section 5: Bug Reporting in Games */}
+              {/* Section 5: Digital Twins & Animation Testing */}
               <ScrollReveal>
                 <h2 className="text-2xl md:text-3xl font-heading font-bold mb-4 text-foreground">
-                  5. Bug Reporting in Games - What's Different
+                  5. Digital Twins and Animation Testing
+                </h2>
+                <p className="text-muted-foreground mb-4 leading-relaxed">
+                  One of the most interesting areas I've worked on is testing <strong className="text-foreground">digital twins</strong> - virtual replicas of real-world objects like cars, showroom spaces, and museum exhibits. At Roarington, this means every 3D model needs to behave exactly like its real counterpart, and every animation needs to feel natural.
+                </p>
+                <p className="text-muted-foreground mb-6 leading-relaxed">
+                  This is where QA gets really specific. You're not just checking if something "works" - you're verifying that a door opens at the right angle, wipers move at the correct speed, and wheels rotate proportionally to the car's velocity. Small details matter because users notice when something feels off.
+                </p>
+
+                <h3 className="text-xl font-heading font-bold mb-3 text-foreground">What I Test in Digital Twin Animations</h3>
+                <div className="grid sm:grid-cols-2 gap-4 mb-6">
+                  {[
+                    { emoji: "🚪", name: "Door animations", details: "Opening angle, speed, pivot point accuracy, collision with nearby objects" },
+                    { emoji: "🌧️", name: "Wipers", details: "Sweep arc, speed modes (intermittent, normal, fast), sync between left and right" },
+                    { emoji: "🛞", name: "Wheel rotation", details: "Rotation speed matching vehicle velocity, steering angle response, suspension travel" },
+                    { emoji: "💡", name: "Lights & indicators", details: "Headlights, brake lights, turn signals - correct timing, color, and reflection behavior" },
+                    { emoji: "🪞", name: "Mirrors & reflections", details: "Real-time reflections accuracy, environment mapping, distortion at angles" },
+                    { emoji: "🎨", name: "Material fidelity", details: "Paint finish, chrome reflections, leather textures - matching real-world references" }
+                  ].map((item, i) => (
+                    <div key={i} className="bg-card border-2 border-foreground/10 rounded-xl p-4">
+                      <div className="flex items-center gap-2 mb-2">
+                        <span className="text-lg">{item.emoji}</span>
+                        <h4 className="font-heading font-bold text-foreground text-sm">{item.name}</h4>
+                      </div>
+                      <p className="text-xs text-muted-foreground">{item.details}</p>
+                    </div>
+                  ))}
+                </div>
+
+                <div className="bg-primary/5 border-2 border-primary/20 rounded-xl p-5 mb-8">
+                  <p className="text-sm text-muted-foreground leading-relaxed">
+                    <strong className="text-foreground">Pro tip:</strong> When testing digital twin animations, always compare against reference videos or real-world footage. A door that opens too fast or a wheel that spins at the wrong rate breaks immersion instantly - even if the code technically works without errors.
+                  </p>
+                </div>
+              </ScrollReveal>
+
+              {/* Section 6: Bug Reporting in Games */}
+              <ScrollReveal>
+                <h2 className="text-2xl md:text-3xl font-heading font-bold mb-4 text-foreground">
+                  6. Bug Reporting in Games - What's Different
                 </h2>
                 <p className="text-muted-foreground mb-4 leading-relaxed">
                   Bug reports in game QA need more context than typical web bugs. A good game bug report includes:
@@ -291,10 +330,10 @@ const QaGameTestingGuide = () => {
                 </p>
               </ScrollReveal>
 
-              {/* Section 6: Skills Transfer */}
+              {/* Section 7: Skills Transfer */}
               <ScrollReveal>
                 <h2 className="text-2xl md:text-3xl font-heading font-bold mb-4 text-foreground">
-                  6. How Traditional QA Skills Transfer to Game Testing
+                  7. How Traditional QA Skills Transfer to Game Testing
                 </h2>
                 <p className="text-muted-foreground mb-4 leading-relaxed">
                   If you come from web or enterprise QA like I did, you already have a strong foundation. Here's what translates directly:
@@ -316,10 +355,10 @@ const QaGameTestingGuide = () => {
                 </div>
               </ScrollReveal>
 
-              {/* Section 7: My Takeaway */}
+              {/* Section 8: My Takeaway */}
               <ScrollReveal>
                 <h2 className="text-2xl md:text-3xl font-heading font-bold mb-4 text-foreground">
-                  7. My Takeaway
+                  8. My Takeaway
                 </h2>
                 <p className="text-muted-foreground mb-4 leading-relaxed">
                   Working on Roarington's 3D showrooms, museum experiences, and old-timer racing simulations pushed me to think differently about quality. Testing a virtual car showroom isn't just about "does the button work" - it's about whether the lighting feels realistic, the camera movement is smooth, the 3D models load without pop-in, and the experience feels immersive across different devices.
