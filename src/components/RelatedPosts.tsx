@@ -17,6 +17,13 @@ interface RelatedPostsProps {
 
 const allPosts: RelatedPost[] = [
   {
+    slug: "qa-game-testing-guide",
+    title: "QA Game Testing - What I Learned Testing Games Across Platforms",
+    excerpt: "From Unity and Unreal to console, PC, and mobile - how traditional QA skills translate to game testing.",
+    date: "March 26, 2026",
+    tags: ["Game Testing", "Cross-Platform"]
+  },
+  {
     slug: "qa-engineer-career-path-salary-guide-2026",
     title: "QA Engineer Career Path & Salary Guide 2026",
     excerpt: "Career paths, salary benchmarks, and actionable tips to grow your QA career.",
