@@ -103,7 +103,8 @@ const QaPositionsGuide = () => {
         "Automate API test suites with Postman or code"
       ],
       skills: ["Postman, Insomnia, or REST clients", "JSON/XML schema validation", "HTTP methods and status codes", "Database querying (SQL)", "Programming for API automation"],
-      seniority: "Mid-level"
+      seniority: "Mid-level",
+      experience: "2-4 years"
     },
     {
       title: "QA Game Tester",
