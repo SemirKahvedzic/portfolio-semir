@@ -28,7 +28,8 @@ const QaPositionsGuide = () => {
         "Collaborate with developers on issue resolution"
       ],
       skills: ["Attention to detail", "Bug tracking tools (Jira, Bugzilla)", "Test case writing", "Basic SQL", "Communication skills"],
-      seniority: "Entry-level to Mid-level"
+      seniority: "Entry-level to Mid-level",
+      experience: "0-2 years"
     },
     {
       title: "QA Automation Engineer",
