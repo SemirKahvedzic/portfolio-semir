@@ -58,7 +58,8 @@ const QaPositionsGuide = () => {
         "Recommend infrastructure and code optimizations"
       ],
       skills: ["k6, JMeter, or Gatling", "APM tools (Grafana, Datadog)", "Server monitoring", "Database performance tuning", "Network protocols (HTTP, WebSocket)"],
-      seniority: "Mid-level to Senior"
+      seniority: "Mid-level to Senior",
+      experience: "3-6 years"
     },
     {
       title: "Security QA Engineer (Pentester)",
