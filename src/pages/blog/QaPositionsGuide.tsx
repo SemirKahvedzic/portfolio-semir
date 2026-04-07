@@ -88,7 +88,8 @@ const QaPositionsGuide = () => {
         "Automate mobile tests with Appium or Detox"
       ],
       skills: ["Appium, Detox, or Espresso/XCUITest", "BrowserStack / Sauce Labs", "iOS & Android ecosystems", "Mobile-specific testing patterns", "Network condition testing"],
-      seniority: "Mid-level"
+      seniority: "Mid-level",
+      experience: "2-5 years"
     },
     {
       title: "API QA Engineer",
