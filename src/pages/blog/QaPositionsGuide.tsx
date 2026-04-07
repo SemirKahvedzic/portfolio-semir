@@ -297,6 +297,7 @@ const QaPositionsGuide = () => {
                             {index + 1}. {position.title}
                           </h2>
                           <Badge variant="outline" className="mt-1 text-xs">{position.seniority}</Badge>
+                          <Badge variant="secondary" className="mt-1 ml-1 text-xs">⏱ {position.experience}</Badge>
                         </div>
                       </div>
 
