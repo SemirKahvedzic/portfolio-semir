@@ -133,7 +133,8 @@ const QaPositionsGuide = () => {
         "Drive process improvements and best practices"
       ],
       skills: ["Leadership and mentoring", "Test management tools (TestRail, Zephyr)", "Risk assessment", "Agile/Scrum methodology", "Stakeholder communication"],
-      seniority: "Senior"
+      seniority: "Senior",
+      experience: "5-8 years"
     },
     {
       title: "SDET (Software Development Engineer in Test)",
