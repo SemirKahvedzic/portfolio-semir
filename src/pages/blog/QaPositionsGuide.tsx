@@ -43,7 +43,8 @@ const QaPositionsGuide = () => {
         "Evaluate and adopt new testing tools"
       ],
       skills: ["Programming (TypeScript, Python, Java)", "Playwright, Cypress, or Selenium", "CI/CD (GitHub Actions, Jenkins)", "API testing", "Git version control"],
-      seniority: "Mid-level to Senior"
+      seniority: "Mid-level to Senior",
+      experience: "2-5 years"
     },
     {
       title: "Performance QA Engineer",
