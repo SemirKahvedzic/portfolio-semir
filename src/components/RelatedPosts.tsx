@@ -17,6 +17,13 @@ interface RelatedPostsProps {
 
 const allPosts: RelatedPost[] = [
   {
+    slug: "qa-positions-explained-complete-guide",
+    title: "All QA Positions Explained: A Complete Guide to Quality Assurance Roles",
+    excerpt: "Explore every QA position from Manual Tester to QA Director with skills and career paths.",
+    date: "April 7, 2026",
+    tags: ["QA Roles", "Career Guide"]
+  },
+  {
     slug: "qa-game-testing-guide",
     title: "QA Game Testing - What I Learned Testing 3D Experiences Across Platforms",
     excerpt: "From testing 3D showrooms and old-timer racing for Roarington to cross-platform QA challenges.",

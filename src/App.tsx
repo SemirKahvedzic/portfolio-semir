@@ -44,6 +44,7 @@ const K6LoadTestingGuide = lazy(() => import("./pages/blog/K6LoadTestingGuide"))
 const BuildingCodeElevenStudio = lazy(() => import("./pages/blog/BuildingCodeElevenStudio"));
 const QaCareerPathGuide = lazy(() => import("./pages/blog/QaCareerPathGuide"));
 const QaGameTestingGuide = lazy(() => import("./pages/blog/QaGameTestingGuide"));
+const QaPositionsGuide = lazy(() => import("./pages/blog/QaPositionsGuide"));
 const PrivacyPolicy = lazy(() => import("./pages/PrivacyPolicy"));
 const CookiePolicy = lazy(() => import("./pages/CookiePolicy"));
 
@@ -80,6 +81,7 @@ const App = () => {
                 <Route path="/blog/building-code-eleven-studio" element={<BuildingCodeElevenStudio />} />
                 <Route path="/blog/qa-engineer-career-path-salary-guide-2026" element={<QaCareerPathGuide />} />
                 <Route path="/blog/qa-game-testing-guide" element={<QaGameTestingGuide />} />
+                <Route path="/blog/qa-positions-explained-complete-guide" element={<QaPositionsGuide />} />
                 <Route path="/privacy-policy" element={<PrivacyPolicy />} />
                 <Route path="/cookie-policy" element={<CookiePolicy />} />
                 {/* ADD ALL CUSTOM ROUTES ABOVE THE CATCH-ALL "*" ROUTE */}

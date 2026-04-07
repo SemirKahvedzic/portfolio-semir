@@ -11,6 +11,14 @@ import Footer from "@/components/Footer";
 const Blog = () => {
   const posts = [
     {
+      slug: "qa-positions-explained-complete-guide",
+      title: "All QA Positions Explained: A Complete Guide to Quality Assurance Roles",
+      excerpt: "Explore every QA position from Manual Tester to QA Director. Learn what each role does, required skills, and how to choose the right QA career path.",
+      date: "April 7, 2026",
+      readTime: "12 min read",
+      tags: ["QA Roles", "Career Guide", "Testing Careers"]
+    },
+    {
       slug: "qa-game-testing-guide",
       title: "QA Game Testing - What I Learned Testing 3D Experiences Across Platforms",
       excerpt: "A personal take on QA game testing - from testing 3D showrooms, museums, and old-timer racing for Roarington to cross-platform challenges and how traditional QA skills translate.",
