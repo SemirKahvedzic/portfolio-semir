@@ -163,7 +163,8 @@ const QaPositionsGuide = () => {
         "Drive organizational quality culture"
       ],
       skills: ["People management and hiring", "Strategic planning", "Budget management", "Executive communication", "Industry trends and innovation"],
-      seniority: "Director / VP level"
+      seniority: "Director / VP level",
+      experience: "8+ years"
     }
   ];
 
