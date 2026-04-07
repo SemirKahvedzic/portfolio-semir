@@ -81,6 +81,7 @@ const App = () => {
                 <Route path="/blog/building-code-eleven-studio" element={<BuildingCodeElevenStudio />} />
                 <Route path="/blog/qa-engineer-career-path-salary-guide-2026" element={<QaCareerPathGuide />} />
                 <Route path="/blog/qa-game-testing-guide" element={<QaGameTestingGuide />} />
+                <Route path="/blog/qa-positions-explained-complete-guide" element={<QaPositionsGuide />} />
                 <Route path="/privacy-policy" element={<PrivacyPolicy />} />
                 <Route path="/cookie-policy" element={<CookiePolicy />} />
                 {/* ADD ALL CUSTOM ROUTES ABOVE THE CATCH-ALL "*" ROUTE */}
