@@ -255,6 +255,34 @@ const QaPositionsGuide = () => {
                 </div>
               </ScrollReveal>
 
+              {/* Experience Overview */}
+              <ScrollReveal>
+                <div className="mb-12">
+                  <h2 className="text-2xl md:text-3xl font-heading font-bold mb-6 text-foreground">
+                    📊 Experience Requirements at a Glance
+                  </h2>
+                  <div className="bg-card border-2 border-foreground/10 rounded-2xl p-6 md:p-8">
+                    <p className="text-muted-foreground mb-6 leading-relaxed">
+                      Every QA role has a different entry point. Some positions you can land straight out of a bootcamp or university, while others require years of hands-on testing experience. Here's a general breakdown - keep in mind these ranges vary by company, region, and industry.
+                    </p>
+                    <div className="grid sm:grid-cols-2 gap-3">
+                      {qaPositions.map((pos) => (
+                        <div key={pos.title} className="flex items-center justify-between gap-2 p-3 rounded-xl bg-muted/50">
+                          <div className="flex items-center gap-2">
+                            <pos.icon className="w-4 h-4 text-primary" />
+                            <span className="text-sm font-medium text-foreground">{pos.title}</span>
+                          </div>
+                          <Badge variant="secondary" className="text-xs whitespace-nowrap">{pos.experience}</Badge>
+                        </div>
+                      ))}
+                    </div>
+                    <p className="text-sm text-muted-foreground mt-4">
+                      These are typical ranges. Strong portfolios, certifications, or open-source contributions can help you break into roles earlier. Conversely, some specialized roles like Security QA may require domain-specific experience beyond general QA years.
+                    </p>
+                  </div>
+                </div>
+              </ScrollReveal>
+
               {/* Positions */}
               {qaPositions.map((position, index) => (
                 <ScrollReveal key={position.title} delay={index * 50}>
