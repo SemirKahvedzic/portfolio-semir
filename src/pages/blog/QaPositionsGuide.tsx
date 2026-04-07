@@ -237,7 +237,7 @@ const QaPositionsGuide = () => {
               <ScrollReveal>
                 <div className="bg-card border-2 border-foreground/10 rounded-2xl p-6 md:p-8 mb-12">
                   <p className="text-lg text-muted-foreground leading-relaxed mb-4">
-                    Quality Assurance isn't just one job — it's an entire ecosystem of specialized roles. Whether you're starting your career or looking to pivot within QA, understanding the landscape of positions helps you find your perfect fit.
+                    Quality Assurance isn't just one job - it's an entire ecosystem of specialized roles. Whether you're starting your career or looking to pivot within QA, understanding the landscape of positions helps you find your perfect fit.
                   </p>
                   <p className="text-lg text-muted-foreground leading-relaxed">
                     In this guide, I'll break down <strong className="text-foreground">every major QA position</strong>, what each role does, the skills you need, and where it fits on the seniority ladder. Let's explore the full spectrum of QA careers.
