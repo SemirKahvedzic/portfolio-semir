@@ -118,7 +118,8 @@ const QaPositionsGuide = () => {
         "Report visual glitches and gameplay issues"
       ],
       skills: ["Unity / Unreal Engine familiarity", "Cross-platform testing", "3D rendering concepts", "Performance profiling", "Attention to visual detail"],
-      seniority: "Entry-level to Senior"
+      seniority: "Entry-level to Senior",
+      experience: "0-5 years"
     },
     {
       title: "QA Lead / Test Lead",
