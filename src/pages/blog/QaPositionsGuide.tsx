@@ -148,7 +148,8 @@ const QaPositionsGuide = () => {
         "Implement custom testing solutions"
       ],
       skills: ["Strong programming (Java, Python, TypeScript)", "Software architecture patterns", "Test framework design", "DevOps and infrastructure", "Code review and clean code"],
-      seniority: "Senior"
+      seniority: "Senior",
+      experience: "4-7 years"
     },
     {
       title: "QA Manager / QA Director",
