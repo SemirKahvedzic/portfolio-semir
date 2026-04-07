@@ -28,7 +28,8 @@ const QaPositionsGuide = () => {
         "Collaborate with developers on issue resolution"
       ],
       skills: ["Attention to detail", "Bug tracking tools (Jira, Bugzilla)", "Test case writing", "Basic SQL", "Communication skills"],
-      seniority: "Entry-level to Mid-level"
+      seniority: "Entry-level to Mid-level",
+      experience: "0-2 years"
     },
     {
       title: "QA Automation Engineer",
@@ -42,7 +43,8 @@ const QaPositionsGuide = () => {
         "Evaluate and adopt new testing tools"
       ],
       skills: ["Programming (TypeScript, Python, Java)", "Playwright, Cypress, or Selenium", "CI/CD (GitHub Actions, Jenkins)", "API testing", "Git version control"],
-      seniority: "Mid-level to Senior"
+      seniority: "Mid-level to Senior",
+      experience: "2-5 years"
     },
     {
       title: "Performance QA Engineer",
@@ -56,7 +58,8 @@ const QaPositionsGuide = () => {
         "Recommend infrastructure and code optimizations"
       ],
       skills: ["k6, JMeter, or Gatling", "APM tools (Grafana, Datadog)", "Server monitoring", "Database performance tuning", "Network protocols (HTTP, WebSocket)"],
-      seniority: "Mid-level to Senior"
+      seniority: "Mid-level to Senior",
+      experience: "3-6 years"
     },
     {
       title: "Security QA Engineer (Pentester)",
@@ -70,7 +73,8 @@ const QaPositionsGuide = () => {
         "Document findings and recommend remediation"
       ],
       skills: ["OWASP Top 10", "ZAP, Burp Suite", "Security protocols (OAuth, JWT)", "Network security fundamentals", "Compliance standards (GDPR, SOC 2)"],
-      seniority: "Mid-level to Senior"
+      seniority: "Mid-level to Senior",
+      experience: "3-7 years"
     },
     {
       title: "Mobile QA Engineer",
@@ -84,7 +88,8 @@ const QaPositionsGuide = () => {
         "Automate mobile tests with Appium or Detox"
       ],
       skills: ["Appium, Detox, or Espresso/XCUITest", "BrowserStack / Sauce Labs", "iOS & Android ecosystems", "Mobile-specific testing patterns", "Network condition testing"],
-      seniority: "Mid-level"
+      seniority: "Mid-level",
+      experience: "2-5 years"
     },
     {
       title: "API QA Engineer",
@@ -98,7 +103,8 @@ const QaPositionsGuide = () => {
         "Automate API test suites with Postman or code"
       ],
       skills: ["Postman, Insomnia, or REST clients", "JSON/XML schema validation", "HTTP methods and status codes", "Database querying (SQL)", "Programming for API automation"],
-      seniority: "Mid-level"
+      seniority: "Mid-level",
+      experience: "2-4 years"
     },
     {
       title: "QA Game Tester",
@@ -112,7 +118,8 @@ const QaPositionsGuide = () => {
         "Report visual glitches and gameplay issues"
       ],
       skills: ["Unity / Unreal Engine familiarity", "Cross-platform testing", "3D rendering concepts", "Performance profiling", "Attention to visual detail"],
-      seniority: "Entry-level to Senior"
+      seniority: "Entry-level to Senior",
+      experience: "0-5 years"
     },
     {
       title: "QA Lead / Test Lead",
@@ -126,7 +133,8 @@ const QaPositionsGuide = () => {
         "Drive process improvements and best practices"
       ],
       skills: ["Leadership and mentoring", "Test management tools (TestRail, Zephyr)", "Risk assessment", "Agile/Scrum methodology", "Stakeholder communication"],
-      seniority: "Senior"
+      seniority: "Senior",
+      experience: "5-8 years"
     },
     {
       title: "SDET (Software Development Engineer in Test)",
@@ -140,7 +148,8 @@ const QaPositionsGuide = () => {
         "Implement custom testing solutions"
       ],
       skills: ["Strong programming (Java, Python, TypeScript)", "Software architecture patterns", "Test framework design", "DevOps and infrastructure", "Code review and clean code"],
-      seniority: "Senior"
+      seniority: "Senior",
+      experience: "4-7 years"
     },
     {
       title: "QA Manager / QA Director",
@@ -154,7 +163,8 @@ const QaPositionsGuide = () => {
         "Drive organizational quality culture"
       ],
       skills: ["People management and hiring", "Strategic planning", "Budget management", "Executive communication", "Industry trends and innovation"],
-      seniority: "Director / VP level"
+      seniority: "Director / VP level",
+      experience: "8+ years"
     }
   ];
 
@@ -245,6 +255,34 @@ const QaPositionsGuide = () => {
                 </div>
               </ScrollReveal>
 
+              {/* Experience Overview */}
+              <ScrollReveal>
+                <div className="mb-12">
+                  <h2 className="text-2xl md:text-3xl font-heading font-bold mb-6 text-foreground">
+                    📊 Experience Requirements at a Glance
+                  </h2>
+                  <div className="bg-card border-2 border-foreground/10 rounded-2xl p-6 md:p-8">
+                    <p className="text-muted-foreground mb-6 leading-relaxed">
+                      Every QA role has a different entry point. Some positions you can land straight out of a bootcamp or university, while others require years of hands-on testing experience. Here's a general breakdown - keep in mind these ranges vary by company, region, and industry.
+                    </p>
+                    <div className="grid sm:grid-cols-2 gap-3">
+                      {qaPositions.map((pos) => (
+                        <div key={pos.title} className="flex items-center justify-between gap-2 p-3 rounded-xl bg-muted/50">
+                          <div className="flex items-center gap-2">
+                            <pos.icon className="w-4 h-4 text-primary" />
+                            <span className="text-sm font-medium text-foreground">{pos.title}</span>
+                          </div>
+                          <Badge variant="secondary" className="text-xs whitespace-nowrap">{pos.experience}</Badge>
+                        </div>
+                      ))}
+                    </div>
+                    <p className="text-sm text-muted-foreground mt-4">
+                      These are typical ranges. Strong portfolios, certifications, or open-source contributions can help you break into roles earlier. Conversely, some specialized roles like Security QA may require domain-specific experience beyond general QA years.
+                    </p>
+                  </div>
+                </div>
+              </ScrollReveal>
+
               {/* Positions */}
               {qaPositions.map((position, index) => (
                 <ScrollReveal key={position.title} delay={index * 50}>
@@ -259,6 +297,7 @@ const QaPositionsGuide = () => {
                             {index + 1}. {position.title}
                           </h2>
                           <Badge variant="outline" className="mt-1 text-xs">{position.seniority}</Badge>
+                          <Badge variant="secondary" className="mt-1 ml-1 text-xs">⏱ {position.experience}</Badge>
                         </div>
                       </div>
 
