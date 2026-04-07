@@ -73,7 +73,8 @@ const QaPositionsGuide = () => {
         "Document findings and recommend remediation"
       ],
       skills: ["OWASP Top 10", "ZAP, Burp Suite", "Security protocols (OAuth, JWT)", "Network security fundamentals", "Compliance standards (GDPR, SOC 2)"],
-      seniority: "Mid-level to Senior"
+      seniority: "Mid-level to Senior",
+      experience: "3-7 years"
     },
     {
       title: "Mobile QA Engineer",
