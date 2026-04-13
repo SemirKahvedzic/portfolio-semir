@@ -7,7 +7,7 @@ import ScrollReveal from "@/components/ScrollReveal";
 import Navigation from "@/components/Navigation";
 import Footer from "@/components/Footer";
 import RelatedPosts from "@/components/RelatedPosts";
-import humanSkillsImage from "@/assets/human-skills-tech-skills.png";
+import humanSkillsImage from "@/assets/human-skills-tech-skills.webp";
 
 const HumanSkillsTechPost = () => {
   const postTitle = "Human Skills Are the New Tech Skills in 2026";
