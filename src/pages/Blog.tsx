@@ -11,6 +11,14 @@ import Footer from "@/components/Footer";
 const Blog = () => {
   const posts = [
     {
+      slug: "human-skills-are-the-new-tech-skills",
+      title: "Human Skills Are the New Tech Skills in 2026",
+      excerpt: "Why critical thinking, communication, and empathy matter more than coding in the age of AI. The real advantage is how well you think.",
+      date: "April 13, 2026",
+      readTime: "6 min read",
+      tags: ["Human Skills", "AI & Future", "Career Growth"]
+    },
+    {
       slug: "qa-positions-explained-complete-guide",
       title: "All QA Positions Explained: A Complete Guide to Quality Assurance Roles",
       excerpt: "Explore every QA position from Manual Tester to QA Director. Learn what each role does, required skills, and how to choose the right QA career path.",
