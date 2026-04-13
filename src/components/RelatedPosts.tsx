@@ -17,6 +17,13 @@ interface RelatedPostsProps {
 
 const allPosts: RelatedPost[] = [
   {
+    slug: "human-skills-are-the-new-tech-skills",
+    title: "Human Skills Are the New Tech Skills in 2026",
+    excerpt: "Why critical thinking and communication matter more than coding in the age of AI.",
+    date: "April 13, 2026",
+    tags: ["Human Skills", "AI & Future"]
+  },
+  {
     slug: "qa-positions-explained-complete-guide",
     title: "All QA Positions Explained: A Complete Guide to Quality Assurance Roles",
     excerpt: "Explore every QA position from Manual Tester to QA Director with skills and career paths.",
