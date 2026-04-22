@@ -169,13 +169,6 @@
   to   { transform: rotate(360deg); }
 }
 
-/* ── Custom cursor (desktop only) ────────────────────────── */
-@media (hover: hover) and (pointer: fine) {
-  body.custom-cursor,
-  body.custom-cursor * {
-    cursor: none !important;
-  }
-}
 
 /* ── Typewriter blinking caret ───────────────────────────── */
 @keyframes blink {

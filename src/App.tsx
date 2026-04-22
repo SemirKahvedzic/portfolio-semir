@@ -6,7 +6,6 @@ import { QueryClient, QueryClientProvider } from "@tanstack/react-query";
 import { BrowserRouter, Routes, Route } from "react-router-dom";
 import { HelmetProvider } from "react-helmet-async";
 import ScrollToTop from "./components/ScrollToTop";
-import CursorEffect from "./components/CursorEffect";
 import ScrollProgress from "./components/ScrollProgress";
 import AuroraBackground from "./components/AuroraBackground";
 import AudioGuide from "./components/AudioGuide";
@@ -65,7 +64,6 @@ const App = () => {
           <Toaster />
           <Sonner />
           <AuroraBackground />
-          <CursorEffect />
           <ScrollProgress />
           <BrowserRouter>
             <ScrollToTop />
