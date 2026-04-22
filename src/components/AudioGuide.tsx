@@ -47,11 +47,29 @@ const MESSAGES: Record<string, string> = {
 
   "/blog/k6-load-testing-guide":
     "Getting started with k6 for load and performance testing. Shows how to write k6 scripts, configure thresholds and checks, analyse the results, and plug k6 into a CI/CD pipeline for continuous performance validation.",
+
+  "/blog/building-code-eleven-studio":
+    "This one's a bit personal - the story behind building Code Eleven Studio, a creative software company focused on premium digital products. Covers the thinking, the stack choices, and what it actually takes to go from idea to a real software studio.",
+
+  "/blog/qa-engineer-career-path-salary-guide-2026":
+    "Thinking about where your QA career is heading? This guide breaks down every level from junior to QA lead - what skills you need at each stage, realistic salary ranges for 2026, and the certifications worth pursuing. A solid roadmap whether you're just starting or looking to level up.",
+
+  "/blog/qa-game-testing-guide":
+    "QA for games and 3D experiences is a different beast. This article draws from real experience testing 3D showrooms and automotive platforms at Roarington - covering platform differences, performance profiling, cross-device testing, and the unique bugs that only show up in interactive 3D environments.",
+
+  "/blog/qa-positions-explained-complete-guide":
+    "Confused about all the different QA job titles out there? This guide breaks down every major QA role - manual tester, automation engineer, performance tester, security tester, QA lead, and more. Clear descriptions, required skills, and seniority levels so you know exactly what each position actually involves.",
+
+  "/blog/human-skills-are-the-new-tech-skills":
+    "Here's a take worth sitting with: in 2026, critical thinking, clear communication, and genuine empathy are becoming more valuable than raw coding ability. With AI handling more of the implementation work, the engineers who stand out are the ones who can think deeply, collaborate well, and ask the right questions.",
 };
 
-const getMsg = (path: string) =>
-  MESSAGES[path] ??
-  "You're exploring Semir's QA portfolio. Feel free to browse around and reach out if you'd like to collaborate.";
+const getMsg = (path: string) => {
+  if (MESSAGES[path]) return MESSAGES[path];
+  // Blog posts without a specific message get a generic blog intro
+  if (path.startsWith("/blog/")) return "You're reading one of Semir's blog articles. Scroll through at your own pace - and check the blog index for more articles on QA, automation, security testing, and software quality.";
+  return "You're exploring Semir's QA portfolio. Feel free to browse around and reach out if you'd like to collaborate.";
+};
 
 // ── Session-storage helpers (first visit per session only) ─────
 const ssKey      = (p: string) => `ag_v_${p}`;
