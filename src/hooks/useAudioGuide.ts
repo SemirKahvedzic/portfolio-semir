@@ -300,6 +300,27 @@ export const useAudioGuide = () => {
     if ("speechSynthesis" in window) setIsSupported(true);
   }, []);
 
+  // ── Auto-start music on first user interaction ────────────
+  useEffect(() => {
+    const musicStarted = { value: false };
+    const onFirstInteraction = () => {
+      if (musicStarted.value) return;
+      musicStarted.value = true;
+      startMusic();
+      ["pointerdown", "keydown", "scroll"].forEach((e) =>
+        window.removeEventListener(e, onFirstInteraction)
+      );
+    };
+    ["pointerdown", "keydown", "scroll"].forEach((e) =>
+      window.addEventListener(e, onFirstInteraction, { once: false, passive: true })
+    );
+    return () => {
+      ["pointerdown", "keydown", "scroll"].forEach((e) =>
+        window.removeEventListener(e, onFirstInteraction)
+      );
+    };
+  }, [startMusic]);
+
   // ── Auto-start on page load / page change ─────────────────
   useEffect(() => {
     if (!isSupported) return;
