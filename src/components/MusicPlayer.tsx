@@ -8,7 +8,7 @@ const getAudioCtx = () => {
 };
 
 const MusicPlayer = () => {
-  const [playing, setPlaying] = useState(false);
+  const [playing, setPlaying] = useState(true);
   const audioRef = useRef<HTMLAudioElement | null>(null);
   const ctxRef   = useRef<AudioContext | null>(null);
   const gainRef  = useRef<GainNode | null>(null);
