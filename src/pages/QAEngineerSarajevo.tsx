@@ -146,8 +146,8 @@ const QAEngineerSarajevo = () => {
                 QA Engineer in Sarajevo - <span className="gradient-text">Semir Kahvedžić</span>
               </h1>
               
-              <p className="text-lg md:text-xl text-muted-foreground max-w-3xl mb-8">
-                Software Quality Assurance Engineer with 4+ years of experience in manual testing, 
+              <p className="text-sm sm:text-base md:text-lg lg:text-xl text-muted-foreground max-w-3xl mb-6 sm:mb-8">
+                Software Quality Assurance Engineer with 4+ years of experience in manual testing,
                 automation testing (Playwright), and security testing. Based in Sarajevo, available 
                 for full-time, contract, and remote positions.
               </p>

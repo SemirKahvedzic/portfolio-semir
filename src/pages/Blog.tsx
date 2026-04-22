@@ -216,8 +216,8 @@ const Blog = () => {
                 📝 QA Testing <span className="gradient-text">Blog</span>
               </h1>
               
-              <p className="text-lg md:text-xl text-muted-foreground max-w-3xl">
-                Practical tips, tutorials, and insights on software testing, automation, 
+              <p className="text-base sm:text-lg md:text-xl text-muted-foreground max-w-3xl">
+                Practical tips, tutorials, and insights on software testing, automation,
                 and quality assurance from my experience as a QA Engineer in Sarajevo.
               </p>
             </ScrollReveal>
@@ -227,14 +227,14 @@ const Blog = () => {
         {/* Blog Posts */}
         <section className="py-16 md:py-24 bg-background">
           <div className="container mx-auto px-4 sm:px-6">
-            <div className="max-w-4xl mx-auto space-y-8">
+            <div className="max-w-4xl mx-auto space-y-5 sm:space-y-8">
               {paginatedPosts.map((post, index) => (
                 <ScrollReveal key={post.slug} delay={index * 100} direction="up">
                   <Link to={`/blog/${post.slug}`} className="block group">
                     <article className="relative">
                       <div className="absolute inset-0 bg-primary rounded-2xl translate-x-2 translate-y-2 transition-transform group-hover:translate-x-3 group-hover:translate-y-3" />
-                      <div className="relative bg-card border-2 border-foreground/15 rounded-2xl p-6 md:p-8 transition-shadow group-hover:shadow-lg">
-                        <div className="flex flex-wrap gap-2 mb-4">
+                      <div className="relative bg-card border-2 border-foreground/15 rounded-2xl p-4 sm:p-6 md:p-8 transition-shadow group-hover:shadow-lg">
+                        <div className="flex flex-wrap gap-2 mb-3 sm:mb-4">
                           {post.tags.map(tag => (
                             <Badge key={tag} variant="secondary" className="text-xs">
                               {tag}
@@ -242,7 +242,7 @@ const Blog = () => {
                           ))}
                         </div>
                         
-                        <h2 className="text-xl md:text-2xl font-heading font-bold mb-3 text-foreground group-hover:text-primary transition-colors">
+                        <h2 className="text-base sm:text-xl md:text-2xl font-heading font-bold mb-2 sm:mb-3 text-foreground group-hover:text-primary transition-colors">
                           {post.title}
                         </h2>
                         

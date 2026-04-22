@@ -154,9 +154,9 @@ const QATestingSarajevo = () => {
                 QA Testing Services in <span className="gradient-text">Sarajevo</span>
               </h1>
               
-              <p className="text-lg md:text-xl text-muted-foreground max-w-3xl mb-8">
-                QA Engineer based in Sarajevo, available for freelance QA testing projects. 
-                I help startups and businesses deliver bug-free software with comprehensive 
+              <p className="text-sm sm:text-base md:text-lg lg:text-xl text-muted-foreground max-w-3xl mb-6 sm:mb-8">
+                QA Engineer based in Sarajevo, available for freelance QA testing projects.
+                I help startups and businesses deliver bug-free software with comprehensive
                 manual testing, automation testing (Playwright), and quality assurance consulting.
               </p>
               

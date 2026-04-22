@@ -2,148 +2,127 @@
 @tailwind components;
 @tailwind utilities;
 
-/* Retro 90s Memphis Design System - Sunset Vibes */
+/* ── Design System: Midnight Glass ───────────────────────── */
 
 @layer base {
   :root {
-    /* Sunset Vibes palette - Warm & Playful */
-    --background: 35 100% 97%;
-    --foreground: 20 80% 20%;
+    /* Light mode */
+    --background: 240 10% 97%;
+    --foreground: 240 10% 10%;
 
-    /* Card system - Creamy warm */
-    --card: 40 100% 99%;
-    --card-foreground: 20 80% 20%;
+    --card: 0 0% 100%;
+    --card-foreground: 240 10% 10%;
 
-    /* Interactive elements */
-    --popover: 40 100% 99%;
-    --popover-foreground: 20 80% 20%;
+    --popover: 0 0% 100%;
+    --popover-foreground: 240 10% 10%;
 
-    /* Brand colors - Hot Coral */
-    --primary: 12 90% 60%;
-    --primary-foreground: 20 80% 15%;
-    --primary-glow: 12 100% 70%;
+    --primary: 263 70% 54%;            /* violet-600 #7C3AED */
+    --primary-foreground: 0 0% 100%;
+    --primary-glow: 263 70% 64%;
 
-    /* Secondary palette - Warm Pink */
-    --secondary: 350 80% 65%;
-    --secondary-foreground: 20 80% 15%;
+    --secondary: 186 94% 40%;          /* cyan-600 #0891B2 */
+    --secondary-foreground: 0 0% 100%;
 
-    /* Muted elements - Soft peachy */
-    --muted: 30 60% 92%;
-    --muted-foreground: 20 40% 45%;
+    --muted: 240 5% 91%;
+    --muted-foreground: 240 4% 46%;
 
-    /* Accent colors - Sunny Yellow */
-    --accent: 45 100% 55%;
-    --accent-foreground: 20 80% 20%;
+    --accent: 38 92% 48%;              /* amber-500 #F59E0B */
+    --accent-foreground: 0 0% 100%;
 
-    /* Tertiary - Coral Pink */
-    --tertiary: 5 85% 65%;
-    --tertiary-foreground: 20 80% 15%;
+    --tertiary: 322 75% 55%;
+    --tertiary-foreground: 0 0% 100%;
 
-    /* Status colors */
     --destructive: 0 84% 60%;
-    --destructive-foreground: 40 100% 99%;
-    --success: 145 70% 45%;
-    --success-foreground: 40 100% 99%;
+    --destructive-foreground: 0 0% 100%;
+    --success: 142 76% 36%;
+    --success-foreground: 0 0% 100%;
 
-    /* UI elements */
-    --border: 20 30% 80%;
-    --input: 30 40% 95%;
-    --ring: 12 90% 60%;
+    --border: 240 6% 87%;
+    --input: 240 5% 96%;
+    --ring: 263 70% 54%;
+    --radius: 0.75rem;
 
-    /* Design tokens - More rounded for cartoon feel */
-    --radius: 1rem;
+    --gradient-primary: linear-gradient(135deg, #8B5CF6, #06B6D4);
+    --gradient-secondary: linear-gradient(180deg, hsl(240 10% 97%), hsl(240 5% 93%));
+    --gradient-hero: radial-gradient(ellipse 100% 70% at 50% 0%, rgba(139,92,246,0.09), transparent 60%);
+    --gradient-fun: linear-gradient(135deg, rgba(139,92,246,0.12), rgba(6,182,212,0.12));
 
-    /* Memphis-style patterns and gradients */
-    --gradient-primary: linear-gradient(135deg, hsl(12 90% 60%), hsl(350 80% 65%));
-    --gradient-secondary: linear-gradient(180deg, hsl(35 100% 97%), hsl(40 100% 94%));
-    --gradient-hero: linear-gradient(180deg, hsl(35 100% 97%) 0%, hsl(45 100% 95%) 50%, hsl(35 100% 97%) 100%);
-    --gradient-sunset: linear-gradient(135deg, hsl(45 100% 55%), hsl(12 90% 60%), hsl(350 80% 65%));
-    --gradient-fun: linear-gradient(135deg, hsl(45 100% 70%), hsl(12 100% 70%));
-    
-    /* Cartoon shadows - Bold and offset */
-    --shadow-sm: 3px 3px 0 hsl(20 80% 20% / 0.1);
-    --shadow-md: 5px 5px 0 hsl(20 80% 20% / 0.12);
-    --shadow-lg: 8px 8px 0 hsl(20 80% 20% / 0.15);
-    --shadow-card: 6px 6px 0 hsl(20 80% 20% / 0.1);
-    --shadow-cartoon: 4px 4px 0 hsl(20 80% 20% / 0.2);
-    --shadow-pop: 6px 6px 0 hsl(12 90% 60% / 0.3);
-    
-    /* Transitions */
+    --shadow-sm: 0 1px 3px rgba(0,0,0,0.08);
+    --shadow-md: 0 4px 16px rgba(0,0,0,0.1);
+    --shadow-lg: 0 10px 40px rgba(0,0,0,0.13);
+    --shadow-card: 0 2px 8px rgba(0,0,0,0.06), 0 0 0 1px hsl(240 6% 87%);
+    --shadow-cartoon: 0 4px 24px rgba(139,92,246,0.2);
+    --shadow-pop: 0 0 32px rgba(139,92,246,0.4), 0 0 64px rgba(6,182,212,0.15);
+
     --transition-smooth: all 0.3s cubic-bezier(0.4, 0, 0.2, 1);
     --transition-bounce: all 0.4s cubic-bezier(0.68, -0.55, 0.265, 1.55);
-    --transition-wiggle: all 0.2s cubic-bezier(0.25, 0.46, 0.45, 0.94);
 
-    --sidebar-background: 40 100% 99%;
-    --sidebar-foreground: 20 80% 20%;
-    --sidebar-primary: 12 90% 60%;
-    --sidebar-primary-foreground: 40 100% 99%;
-    --sidebar-accent: 45 100% 55%;
-    --sidebar-accent-foreground: 20 80% 20%;
-    --sidebar-border: 30 60% 85%;
-    --sidebar-ring: 12 90% 60%;
+    --sidebar-background: 0 0% 100%;
+    --sidebar-foreground: 240 10% 10%;
+    --sidebar-primary: 263 70% 54%;
+    --sidebar-primary-foreground: 0 0% 100%;
+    --sidebar-accent: 186 94% 40%;
+    --sidebar-accent-foreground: 240 10% 10%;
+    --sidebar-border: 240 6% 87%;
+    --sidebar-ring: 263 70% 54%;
   }
 
-  /* Dark mode - Warm sunset night with deep coral and purple */
+  /* ── Midnight Glass — the main theme ── */
   .dark {
-    --background: 280 25% 10%;
-    --foreground: 35 100% 95%;
-    
-    --card: 280 20% 14%;
-    --card-foreground: 35 100% 95%;
-    
-    --popover: 280 20% 14%;
-    --popover-foreground: 35 100% 95%;
-    
-    /* Deep coral primary */
-    --primary: 8 85% 58%;
-    --primary-foreground: 280 25% 10%;
-    --primary-glow: 8 100% 65%;
-    
-    /* Rich purple secondary */
-    --secondary: 320 70% 55%;
-    --secondary-foreground: 280 25% 10%;
-    
-    --muted: 280 20% 20%;
-    --muted-foreground: 30 30% 65%;
-    
-    /* Warm golden accent */
-    --accent: 38 100% 60%;
-    --accent-foreground: 280 25% 10%;
-    
-    /* Warm purple tertiary */
-    --tertiary: 340 65% 60%;
-    --tertiary-foreground: 280 25% 10%;
-    
+    --background: 240 10% 4%;          /* #09090E near-black */
+    --foreground: 210 20% 95%;         /* soft white */
+
+    --card: 240 10% 7%;                /* #0F0F14 glass base */
+    --card-foreground: 210 20% 95%;
+
+    --popover: 240 10% 7%;
+    --popover-foreground: 210 20% 95%;
+
+    --primary: 263 70% 65%;            /* #8B5CF6 violet-500 */
+    --primary-foreground: 0 0% 100%;
+    --primary-glow: 263 70% 73%;
+
+    --secondary: 186 94% 50%;          /* #06B6D4 cyan-500 */
+    --secondary-foreground: 240 10% 4%;
+
+    --muted: 240 8% 13%;
+    --muted-foreground: 240 6% 50%;
+
+    --accent: 38 92% 53%;              /* #F59E0B amber-500 */
+    --accent-foreground: 240 10% 4%;
+
+    --tertiary: 322 87% 68%;           /* pink */
+    --tertiary-foreground: 240 10% 4%;
+
     --destructive: 0 75% 55%;
-    --destructive-foreground: 35 100% 95%;
-    
-    --border: 280 20% 25%;
-    --input: 280 20% 18%;
-    --ring: 8 85% 58%;
-    
-    /* Dark mode gradients */
-    --gradient-primary: linear-gradient(135deg, hsl(8 85% 58%), hsl(320 70% 55%));
-    --gradient-secondary: linear-gradient(180deg, hsl(280 25% 10%), hsl(280 20% 14%));
-    --gradient-hero: linear-gradient(180deg, hsl(280 25% 10%) 0%, hsl(280 20% 12%) 50%, hsl(280 25% 10%) 100%);
-    --gradient-sunset: linear-gradient(135deg, hsl(38 100% 60%), hsl(8 85% 58%), hsl(320 70% 55%));
-    --gradient-fun: linear-gradient(135deg, hsl(38 100% 65%), hsl(8 100% 65%));
-    
-    /* Dark mode shadows */
-    --shadow-sm: 3px 3px 0 hsl(0 0% 0% / 0.3);
-    --shadow-md: 5px 5px 0 hsl(0 0% 0% / 0.35);
-    --shadow-lg: 8px 8px 0 hsl(0 0% 0% / 0.4);
-    --shadow-card: 6px 6px 0 hsl(0 0% 0% / 0.3);
-    --shadow-cartoon: 4px 4px 0 hsl(0 0% 0% / 0.4);
-    --shadow-pop: 6px 6px 0 hsl(8 85% 58% / 0.4);
-    
-    --sidebar-background: 280 20% 14%;
-    --sidebar-foreground: 35 100% 95%;
-    --sidebar-primary: 8 85% 58%;
-    --sidebar-primary-foreground: 280 25% 10%;
-    --sidebar-accent: 38 100% 60%;
-    --sidebar-accent-foreground: 280 25% 10%;
-    --sidebar-border: 280 20% 25%;
-    --sidebar-ring: 8 85% 58%;
+    --destructive-foreground: 210 20% 98%;
+    --success: 142 70% 45%;
+    --success-foreground: 240 10% 4%;
+
+    --border: 240 8% 14%;
+    --input: 240 8% 10%;
+    --ring: 263 70% 65%;
+
+    --gradient-primary: linear-gradient(135deg, #8B5CF6, #06B6D4);
+    --gradient-secondary: linear-gradient(180deg, hsl(240 10% 4%), hsl(240 10% 6%));
+    --gradient-hero: transparent;
+    --gradient-fun: linear-gradient(135deg, rgba(139,92,246,0.18), rgba(6,182,212,0.18));
+
+    --shadow-sm: 0 1px 3px rgba(0,0,0,0.6);
+    --shadow-md: 0 4px 16px rgba(0,0,0,0.55);
+    --shadow-lg: 0 10px 40px rgba(0,0,0,0.65);
+    --shadow-card: 0 4px 24px rgba(0,0,0,0.5), 0 0 0 1px rgba(255,255,255,0.06);
+    --shadow-cartoon: 0 0 28px rgba(139,92,246,0.35);
+    --shadow-pop: 0 0 40px rgba(139,92,246,0.55), 0 0 80px rgba(6,182,212,0.2);
+
+    --sidebar-background: 240 10% 7%;
+    --sidebar-foreground: 210 20% 95%;
+    --sidebar-primary: 263 70% 65%;
+    --sidebar-primary-foreground: 0 0% 100%;
+    --sidebar-accent: 186 94% 50%;
+    --sidebar-accent-foreground: 240 10% 4%;
+    --sidebar-border: 240 8% 14%;
+    --sidebar-ring: 263 70% 65%;
   }
 }
 
@@ -158,144 +137,175 @@
   }
 }
 
-/* Retro utility classes */
+/* ── Utility classes ──────────────────────────────────────── */
 @layer utilities {
-  .text-balance {
-    text-wrap: balance;
-  }
-  
-  .hover-lift {
-    @apply transition-all duration-300;
-  }
-  
-  .hover-lift:hover {
-    transform: translate(-3px, -3px);
-    box-shadow: var(--shadow-lg);
-  }
-  
-  .section-padding {
-    @apply py-20 lg:py-28;
-  }
-  
-  .container-narrow {
-    @apply max-w-4xl mx-auto;
-  }
+  .text-balance { text-wrap: balance; }
 
-  /* Cartoon bounce effect */
-  .hover-bounce {
-    @apply transition-transform duration-200;
-  }
-  
-  .hover-bounce:hover {
-    transform: scale(1.05) rotate(-1deg);
-  }
+  .hover-lift { @apply transition-all duration-300; }
+  .hover-lift:hover { transform: translateY(-4px); box-shadow: var(--shadow-lg); }
 
-  /* Wiggle animation */
-  .hover-wiggle:hover {
-    animation: wiggle 0.3s ease-in-out;
-  }
+  .section-padding { @apply py-20 lg:py-28; }
+  .container-narrow { @apply max-w-4xl mx-auto; }
+
+  .hover-bounce { @apply transition-transform duration-200; }
+  .hover-bounce:hover { transform: scale(1.03); }
+  .hover-wiggle:hover { animation: wiggle 0.3s ease-in-out; }
 }
 
+/* ── Keyframes ────────────────────────────────────────────── */
 @keyframes wiggle {
   0%, 100% { transform: rotate(0deg); }
-  25% { transform: rotate(-2deg); }
-  75% { transform: rotate(2deg); }
+  25%       { transform: rotate(-2deg); }
+  75%       { transform: rotate(2deg); }
 }
 
 @keyframes float {
   0%, 100% { transform: translateY(0) rotate(0deg); }
-  50% { transform: translateY(-10px) rotate(3deg); }
+  50%       { transform: translateY(-12px) rotate(4deg); }
 }
 
 @keyframes spin-slow {
   from { transform: rotate(0deg); }
-  to { transform: rotate(360deg); }
+  to   { transform: rotate(360deg); }
 }
 
-/* Memphis pattern background */
+/* ── Custom cursor (desktop only) ────────────────────────── */
+@media (hover: hover) and (pointer: fine) {
+  body.custom-cursor,
+  body.custom-cursor * {
+    cursor: none !important;
+  }
+}
+
+/* ── Typewriter blinking caret ───────────────────────────── */
+@keyframes blink {
+  0%, 49% { opacity: 1; }
+  50%, 100% { opacity: 0; }
+}
+.animate-blink { animation: blink 0.9s step-end infinite; }
+
+/* ── Audio equaliser bars ────────────────────────────────── */
+@keyframes audio-bar {
+  0%, 100% { height: 4px; }
+  50%       { height: 16px; }
+}
+.audio-bar { animation: audio-bar 0.75s ease-in-out infinite; }
+
+/* ── Scroll-reveal ───────────────────────────────────────── */
+@keyframes reveal-up {
+  from { opacity: 0; transform: translateY(32px); }
+  to   { opacity: 1; transform: translateY(0); }
+}
+.reveal-up { animation: reveal-up 0.6s cubic-bezier(0.22, 1, 0.36, 1) forwards; }
+
+/* ── Background pattern ──────────────────────────────────── */
 .bg-pattern {
-  background-image: 
-    radial-gradient(circle at 20% 80%, hsl(12 90% 60% / 0.08) 0%, transparent 40%),
-    radial-gradient(circle at 80% 20%, hsl(45 100% 55% / 0.1) 0%, transparent 40%),
-    radial-gradient(circle at 40% 40%, hsl(350 80% 65% / 0.06) 0%, transparent 35%);
+  background: transparent;
 }
 
-.dark .bg-pattern {
-  background-image: 
-    radial-gradient(circle at 20% 80%, hsl(8 85% 58% / 0.15) 0%, transparent 40%),
-    radial-gradient(circle at 80% 20%, hsl(38 100% 60% / 0.12) 0%, transparent 40%),
-    radial-gradient(circle at 40% 40%, hsl(320 70% 55% / 0.1) 0%, transparent 35%);
-}
-
-/* Memphis shapes container */
-.memphis-bg {
-  position: relative;
-  overflow: hidden;
-}
-
-.memphis-bg::before {
-  content: "";
-  position: absolute;
-  inset: 0;
-  background-image: 
-    url("data:image/svg+xml,%3Csvg width='60' height='60' viewBox='0 0 60 60' xmlns='http://www.w3.org/2000/svg'%3E%3Cg fill='none' fill-rule='evenodd'%3E%3Cg fill='%23f97316' fill-opacity='0.06'%3E%3Cpath d='M36 34v-4h-2v4h-4v2h4v4h2v-4h4v-2h-4zm0-30V0h-2v4h-4v2h4v4h2V6h4V4h-4zM6 34v-4H4v4H0v2h4v4h2v-4h4v-2H6zM6 4V0H4v4H0v2h4v4h2V6h4V4H6z'/%3E%3C/g%3E%3C/g%3E%3C/svg%3E");
-  opacity: 0.5;
-  pointer-events: none;
-}
-
-/* Cartoon card style */
+/* ── Glassmorphism card — Midnight Glass ─────────────────── */
 .card-cartoon {
-  @apply transition-all duration-200 border-2 border-foreground/20 rounded-2xl;
+  @apply transition-all duration-300 rounded-xl;
+  background: rgba(255, 255, 255, 0.03);
+  backdrop-filter: blur(24px) saturate(140%);
+  border: 1px solid rgba(255, 255, 255, 0.07);
+  box-shadow: 0 8px 32px rgba(0, 0, 0, 0.5), inset 0 1px 0 rgba(255, 255, 255, 0.05);
+}
+.card-cartoon:hover {
+  transform: translateY(-4px);
+  background: rgba(255, 255, 255, 0.055);
+  border-color: rgba(139, 92, 246, 0.35);
+  box-shadow: 0 16px 48px rgba(0, 0, 0, 0.6), 0 0 0 1px rgba(139, 92, 246, 0.2), inset 0 1px 0 rgba(255, 255, 255, 0.07);
+}
+
+/* Light mode card */
+:root:not(.dark) .card-cartoon {
+  background: rgba(255, 255, 255, 0.88);
+  backdrop-filter: blur(12px);
+  border-color: rgba(0, 0, 0, 0.05);
+  box-shadow: 0 4px 20px rgba(0, 0, 0, 0.07), 0 0 0 1px rgba(0,0,0,0.04);
+}
+:root:not(.dark) .card-cartoon:hover {
+  background: rgba(255, 255, 255, 0.97);
+  border-color: rgba(124, 58, 237, 0.3);
+  box-shadow: 0 8px 32px rgba(0, 0, 0, 0.11), 0 0 0 1px rgba(124, 58, 237, 0.18);
+}
+
+/* ── Glow box ────────────────────────────────────────────── */
+.box-fun {
+  @apply rounded-xl;
+  border: 1px solid rgba(139, 92, 246, 0.35);
   box-shadow: var(--shadow-cartoon);
 }
 
-.card-cartoon:hover {
-  transform: translate(-2px, -2px);
-  box-shadow: var(--shadow-lg);
-}
-
-/* Fun box style - offset shadow */
-.box-fun {
-  @apply border-3 border-foreground/30 rounded-xl;
-  box-shadow: 4px 4px 0 hsl(var(--primary));
-}
-
-/* Gradient text - sunset */
+/* ── Midnight Glass gradient text ────────────────────────── */
 .gradient-text {
   @apply bg-clip-text text-transparent;
-  background-image: linear-gradient(135deg, hsl(12 90% 55%), hsl(350 80% 60%), hsl(45 100% 50%));
+  background-image: var(--gradient-primary);
+  filter: drop-shadow(0 0 20px rgba(139, 92, 246, 0.28));
 }
 
-/* Pill badge style */
+/* ── Pill badge ──────────────────────────────────────────── */
 .pill-fun {
-  @apply rounded-full px-4 py-1.5 font-bold text-sm border-2;
+  @apply rounded-full px-4 py-1.5 font-semibold text-sm;
+  border: 1px solid rgba(255, 255, 255, 0.1);
+  background: rgba(255, 255, 255, 0.05);
+  backdrop-filter: blur(8px);
 }
 
-/* Divider line - colorful */
+/* ── Divider ─────────────────────────────────────────────── */
 .divider {
-  @apply h-1 bg-gradient-to-r from-primary via-accent to-secondary rounded-full;
+  @apply h-px rounded-full;
+  background: linear-gradient(90deg, transparent, rgba(139,92,246,0.5), rgba(6,182,212,0.5), transparent);
 }
 
-/* Floating geometric shapes */
-.shape-circle {
-  @apply w-8 h-8 rounded-full;
-  animation: float 4s ease-in-out infinite;
+/* ── Button glow ─────────────────────────────────────────── */
+.btn-glow:hover {
+  box-shadow: 0 0 28px rgba(139, 92, 246, 0.5), 0 0 60px rgba(139, 92, 246, 0.15);
 }
 
-.shape-triangle {
-  width: 0;
-  height: 0;
-  border-left: 15px solid transparent;
-  border-right: 15px solid transparent;
-  border-bottom: 26px solid currentColor;
-  animation: float 5s ease-in-out infinite;
+/* ── Card shimmer ────────────────────────────────────────── */
+@keyframes shimmer {
+  0%   { background-position: -200% center; }
+  100% { background-position:  200% center; }
+}
+.card-shimmer { position: relative; overflow: hidden; }
+.card-shimmer::after {
+  content: "";
+  position: absolute;
+  inset: 0;
+  border-radius: inherit;
+  background: linear-gradient(105deg, transparent 40%, rgba(139,92,246,0.06) 50%, transparent 60%);
+  background-size: 200% auto;
+  pointer-events: none;
+  opacity: 0;
+  transition: opacity 0.3s;
+}
+.card-shimmer:hover::after {
+  opacity: 1;
+  animation: shimmer 1.2s linear infinite;
 }
 
-.shape-zigzag {
-  animation: float 6s ease-in-out infinite reverse;
+/* ── Dot grid ────────────────────────────────────────────── */
+.bg-dot-grid {
+  background-image: radial-gradient(rgba(255,255,255,0.05) 1px, transparent 1px);
+  background-size: 28px 28px;
 }
 
-/* Hide floating elements when mobile menu is open */
+/* ── Match Silktide cookie icon size to music button (44px) ── */
+#silktide-cookie-icon {
+  width: 44px !important;
+  height: 44px !important;
+  bottom: 24px !important;
+  left: 16px !important;
+}
+#silktide-cookie-icon img,
+#silktide-cookie-icon svg {
+  width: 24px !important;
+  height: 24px !important;
+}
+
+/* ── Hide floaters when mobile menu open ─────────────────── */
 body.mobile-menu-open .silktide-consent-manager-icon,
 body.mobile-menu-open #silktide-consent-manager-icon,
 body.mobile-menu-open [class*="silktide"],

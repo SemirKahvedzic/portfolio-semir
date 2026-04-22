@@ -2,7 +2,6 @@ import { useState, useEffect } from "react";
 import { useLocation, useNavigate } from "react-router-dom";
 import { Button } from "@/components/ui/button";
 import { Menu, X, Sparkles } from "lucide-react";
-import ThemeToggle from "@/components/ThemeToggle";
 
 const Navigation = () => {
   const [isScrolled, setIsScrolled] = useState(false);
@@ -15,7 +14,7 @@ const Navigation = () => {
   // Scroll effect for navbar background (applies on ALL pages)
   useEffect(() => {
     let ticking = false;
-    
+
     const handleScroll = () => {
       if (!ticking) {
         requestAnimationFrame(() => {
@@ -26,12 +25,12 @@ const Navigation = () => {
       }
     };
 
-    window.addEventListener('scroll', handleScroll, { passive: true });
+    window.addEventListener("scroll", handleScroll, { passive: true });
     handleScroll();
-    return () => window.removeEventListener('scroll', handleScroll);
+    return () => window.removeEventListener("scroll", handleScroll);
   }, []);
 
-  // Active section tracking (only on homepage) + URL hash update
+  // Active section tracking (only on homepage) — sections in DOM order
   useEffect(() => {
     if (!isHomePage) {
       setActiveSection(null);
@@ -39,105 +38,87 @@ const Navigation = () => {
     }
 
     let ticking = false;
-    
+
     const handleSectionScroll = () => {
       if (!ticking) {
         requestAnimationFrame(() => {
-          // All sections in order from top to bottom
-          const sections = ['hero', 'skills', 'experience', 'certifications', 'projects', 'contact'];
-          const scrollPosition = window.scrollY + 100;
-          const isNearBottom = window.scrollY + window.innerHeight >= document.documentElement.scrollHeight - 50;
-          
-          let newSection: string;
-          
+          // Must match DOM render order in Index.tsx: hero → projects → skills → experience → certifications → contact
+          const sections = ["hero", "projects", "skills", "experience", "certifications", "contact"];
+          const scrollPosition = window.scrollY + 120;
+          const isNearBottom =
+            window.scrollY + window.innerHeight >= document.documentElement.scrollHeight - 50;
+
+          let newSection = "hero";
+
           if (isNearBottom) {
-            newSection = 'contact';
+            newSection = "contact";
           } else {
-            newSection = 'hero';
-            
             for (const sectionId of sections) {
-              const section = document.getElementById(sectionId);
-              if (section) {
-                const rect = section.getBoundingClientRect();
-                const offsetTop = rect.top + window.scrollY;
-                
-                if (scrollPosition >= offsetTop) {
-                  newSection = sectionId;
-                }
+              const el = document.getElementById(sectionId);
+              if (el) {
+                const offsetTop = el.getBoundingClientRect().top + window.scrollY;
+                if (scrollPosition >= offsetTop) newSection = sectionId;
               }
             }
           }
-          
+
           setActiveSection(newSection);
-          
-          // Update URL hash without triggering scroll
-          const currentHash = window.location.hash.replace('#', '');
+
+          const currentHash = window.location.hash.replace("#", "");
           if (currentHash !== newSection) {
-            window.history.replaceState(null, '', `#${newSection}`);
+            window.history.replaceState(null, "", `#${newSection}`);
           }
-          
+
           ticking = false;
         });
         ticking = true;
       }
     };
 
-    window.addEventListener('scroll', handleSectionScroll, { passive: true });
+    window.addEventListener("scroll", handleSectionScroll, { passive: true });
     handleSectionScroll();
-    return () => window.removeEventListener('scroll', handleSectionScroll);
+    return () => window.removeEventListener("scroll", handleSectionScroll);
   }, [isHomePage]);
 
-  // Close mobile menu when scrolling + toggle body class for hiding floating elements
+  // Close mobile menu on scroll + body class for hiding floaters
   useEffect(() => {
     if (isMobileMenuOpen) {
-      document.body.classList.add('mobile-menu-open');
+      document.body.classList.add("mobile-menu-open");
       const handleScroll = () => setIsMobileMenuOpen(false);
-      window.addEventListener('scroll', handleScroll, { passive: true });
+      window.addEventListener("scroll", handleScroll, { passive: true });
       return () => {
-        document.body.classList.remove('mobile-menu-open');
-        window.removeEventListener('scroll', handleScroll);
+        document.body.classList.remove("mobile-menu-open");
+        window.removeEventListener("scroll", handleScroll);
       };
     } else {
-      document.body.classList.remove('mobile-menu-open');
+      document.body.classList.remove("mobile-menu-open");
     }
   }, [isMobileMenuOpen]);
 
-  // Handle hash navigation when arriving from another page
+  // Handle hash navigation arriving from another page
   useEffect(() => {
     if (isHomePage && location.hash) {
-      const sectionId = location.hash.replace('#', '');
+      const sectionId = location.hash.replace("#", "");
       setTimeout(() => {
-        document.getElementById(sectionId)?.scrollIntoView({ behavior: 'smooth' });
+        document.getElementById(sectionId)?.scrollIntoView({ behavior: "smooth" });
         setActiveSection(sectionId);
       }, 100);
     }
   }, [isHomePage, location.hash]);
 
-  const scrollToSection = (sectionId: string) => {
-    setIsMobileMenuOpen(false);
-    
-    if (!isHomePage) {
-      navigate(`/#${sectionId}`);
-    } else {
-      setActiveSection(sectionId);
-      document.getElementById(sectionId)?.scrollIntoView({ behavior: 'smooth' });
-    }
-  };
-
   const navItems = [
-    { label: "🏠 Home", id: "hero", type: "section" },
-    { label: "💼 Experience", id: "experience", type: "section" },
-    { label: "🏆 Certs", id: "certifications", type: "section" },
-    { label: "🚀 Projects", id: "projects", type: "section" },
-    { label: "📝 Blog", id: "/blog", type: "page" },
-    { label: "🛠️ Services", id: "/qa-testing-sarajevo", type: "page" },
-    { label: "👤 About", id: "/qa-engineer-sarajevo", type: "page" },
-    { label: "📬 Contact", id: "contact", type: "section" }
+    { label: "🏠 Home",       id: "hero",                  type: "section" },
+    { label: "💼 Experience", id: "experience",            type: "section" },
+    { label: "🏆 Certs",      id: "certifications",        type: "section" },
+    { label: "🚀 Projects",   id: "projects",              type: "section" },
+    { label: "📝 Blog",       id: "/blog",                 type: "page" },
+    { label: "🛠️ Services",  id: "/qa-testing-sarajevo",  type: "page" },
+    { label: "👤 About",      id: "/qa-engineer-sarajevo", type: "page" },
+    { label: "📬 Contact",    id: "contact",               type: "section" },
   ];
 
   const handleNavClick = (item: { id: string; type: string }) => {
     setIsMobileMenuOpen(false);
-    
     if (item.type === "page") {
       navigate(item.id);
     } else {
@@ -145,29 +126,30 @@ const Navigation = () => {
         navigate(`/#${item.id}`);
       } else {
         setActiveSection(item.id);
-        document.getElementById(item.id)?.scrollIntoView({ behavior: 'smooth' });
+        document.getElementById(item.id)?.scrollIntoView({ behavior: "smooth" });
       }
     }
   };
 
   const isNavActive = (item: { id: string; type: string }) => {
-    if (item.type === "page") {
-      return location.pathname === item.id;
-    }
+    if (item.type === "page") return location.pathname === item.id;
     return activeSection === item.id;
   };
 
   return (
     <>
-      <nav aria-label="Main navigation" className={`fixed top-0 left-0 right-0 z-50 transition-all duration-300 ${
-        isScrolled || isMobileMenuOpen
-          ? 'bg-card/95 backdrop-blur-md border-b-2 border-foreground/10 shadow-md' 
-          : 'bg-transparent'
-      }`}>
+      <nav
+        aria-label="Main navigation"
+        className={`fixed top-0 left-0 right-0 z-50 transition-all duration-300 ${
+          isScrolled || isMobileMenuOpen
+            ? "bg-background/80 backdrop-blur-xl border-b border-border/50 shadow-md"
+            : "bg-transparent"
+        }`}
+      >
         <div className="container mx-auto px-4 sm:px-6">
           <div className="flex items-center justify-between h-14 sm:h-16">
-            {/* Logo / Name - Fun style */}
-            <button 
+            {/* Logo */}
+            <button
               onClick={() => handleNavClick({ id: "hero", type: "section" })}
               className="font-heading font-bold text-xl text-foreground hover:text-primary transition-colors flex items-center gap-2"
             >
@@ -176,29 +158,30 @@ const Navigation = () => {
               </span>
             </button>
 
-            {/* Desktop Navigation - Pill style */}
-            <div className="hidden lg:flex items-center gap-1 bg-card/80 backdrop-blur-sm rounded-full p-1.5 border-2 border-foreground/10 shadow-sm">
+            {/* Desktop nav */}
+            <div className="hidden lg:flex items-center gap-0.5">
               {navItems.map((item) => (
                 <button
                   key={item.id}
                   onClick={() => handleNavClick(item)}
-                  className={`px-3 xl:px-4 py-2 rounded-full text-sm font-heading font-semibold transition-all ${
-                    isNavActive(item) 
-                      ? 'bg-primary text-primary-foreground shadow-sm' 
-                      : 'text-foreground hover:bg-muted'
-                  }`}
+                  className={`relative px-3 xl:px-4 py-2 text-sm font-heading font-semibold transition-colors duration-150
+                    after:content-[''] after:absolute after:bottom-0 after:left-3 after:right-3 after:h-[2px]
+                    after:rounded-full after:bg-primary after:transition-opacity after:duration-200
+                    ${isNavActive(item)
+                      ? "text-primary after:opacity-100"
+                      : "text-foreground/65 hover:text-foreground after:opacity-0 hover:after:opacity-60"
+                    }`}
                 >
                   {item.label}
                 </button>
               ))}
             </div>
 
-            {/* CTA Button & Theme Toggle - Desktop */}
+            {/* Desktop CTA */}
             <div className="hidden lg:flex items-center gap-2">
-              <ThemeToggle />
-              <a 
-                href="https://cal.com/semir-kahvedzic-kmfakz" 
-                target="_blank" 
+              <a
+                href="https://cal.com/semir-kahvedzic-kmfakz"
+                target="_blank"
                 rel="noopener noreferrer"
               >
                 <Button className="font-heading font-bold rounded-full border-2 border-foreground/20 shadow-cartoon hover:shadow-lg hover:-translate-y-0.5 transition-all">
@@ -208,9 +191,8 @@ const Navigation = () => {
               </a>
             </div>
 
-            {/* Mobile/Tablet Controls */}
+            {/* Mobile controls */}
             <div className="flex items-center gap-2 lg:hidden">
-              <ThemeToggle />
               <Button
                 variant="ghost"
                 size="icon"
@@ -225,16 +207,13 @@ const Navigation = () => {
         </div>
       </nav>
 
-      {/* Fullscreen Mobile Navigation Overlay */}
+      {/* Fullscreen mobile overlay */}
       {isMobileMenuOpen && (
         <div className="fixed inset-0 z-40 lg:hidden">
-          {/* Backdrop with blur */}
-          <div 
+          <div
             className="absolute inset-0 bg-background/95 backdrop-blur-lg"
             onClick={() => setIsMobileMenuOpen(false)}
           />
-          
-          {/* Menu content */}
           <div className="relative z-10 flex flex-col items-center justify-center min-h-screen p-4 sm:p-6 animate-fade-in">
             <div className="flex flex-col items-center gap-2 sm:gap-3 w-full max-w-sm">
               {navItems.map((item, index) => (
@@ -242,25 +221,28 @@ const Navigation = () => {
                   key={item.id}
                   onClick={() => handleNavClick(item)}
                   className={`w-full text-center px-4 sm:px-6 py-3 sm:py-4 rounded-xl sm:rounded-2xl font-heading font-bold text-base sm:text-lg transition-all animate-fade-up ${
-                    isNavActive(item) 
-                      ? 'bg-primary text-primary-foreground shadow-cartoon' 
-                      : 'text-foreground bg-card border-2 border-foreground/10'
+                    isNavActive(item)
+                      ? "bg-primary text-primary-foreground shadow-cartoon"
+                      : "text-foreground bg-card border-2 border-foreground/10"
                   }`}
                   style={{ animationDelay: `${index * 50}ms` }}
                 >
                   {item.label}
                 </button>
               ))}
-              
-              <div className="w-full pt-3 sm:pt-4 mt-1 sm:mt-2 border-t-2 border-foreground/10 animate-fade-up" style={{ animationDelay: '250ms' }}>
-                <a 
-                  href="https://cal.com/semir-kahvedzic-kmfakz" 
-                  target="_blank" 
+
+              <div
+                className="w-full pt-3 sm:pt-4 mt-1 sm:mt-2 border-t-2 border-foreground/10 animate-fade-up"
+                style={{ animationDelay: "250ms" }}
+              >
+                <a
+                  href="https://cal.com/semir-kahvedzic-kmfakz"
+                  target="_blank"
                   rel="noopener noreferrer"
                   className="block"
                 >
-                  <Button 
-                    className="w-full h-12 sm:h-14 font-heading font-bold text-base sm:text-lg rounded-xl sm:rounded-2xl shadow-cartoon" 
+                  <Button
+                    className="w-full h-12 sm:h-14 font-heading font-bold text-base sm:text-lg rounded-xl sm:rounded-2xl shadow-cartoon"
                     onClick={() => setIsMobileMenuOpen(false)}
                   >
                     <Sparkles className="w-4 h-4 sm:w-5 sm:h-5" />

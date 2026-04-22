@@ -10,17 +10,17 @@
 -------------------------------- */
 /* Wrapper (Global) */
 #silktide-wrapper {
-              --focus: 0 0 0 2px #fffbf5, 0 0 0 4px #ff6b35, 0 0 0 6px #fffbf5;
-              --boxShadow: 4px 4px 0px #2d2a26;
-              --fontFamily: 'Nunito', Helvetica Neue, Segoe UI, Arial, sans-serif;
-              --primaryColor: #ff6b35;
-              --primaryForeground: #2d2a26;
-              --backgroundColor: #fffbf5;
-              --textColor: #2d2a26;
-              --backdropBackgroundColor: rgba(45, 42, 38, 0.6);
-              --backdropBackgroundBlur: 8px;
-              --cookieIconColor: #2d2a26;
-              --cookieIconBackgroundColor: #ff6b35;
+              --focus: 0 0 0 2px #020712, 0 0 0 4px #a855f7, 0 0 0 6px #020712;
+              --boxShadow: 0 8px 40px rgba(0,0,0,0.7), 0 0 0 1px rgba(255,255,255,0.08), inset 0 1px 0 rgba(255,255,255,0.06);
+              --fontFamily: 'Inter', 'Helvetica Neue', Segoe UI, Arial, sans-serif;
+              --primaryColor: #a855f7;
+              --primaryForeground: #020712;
+              --backgroundColor: #0f1a2e;
+              --textColor: #eff6ff;
+              --backdropBackgroundColor: rgba(2, 7, 18, 0.8);
+              --backdropBackgroundBlur: 16px;
+              --cookieIconColor: #020712;
+              --cookieIconBackgroundColor: #a855f7;
               position: fixed;
   bottom: 0;
   right: 0;

@@ -22,9 +22,9 @@ const Index = () => {
       <main className="min-h-screen bg-background">
       <Navigation />
       <Hero />
+      <Projects />
       <Skills />
       <Experience />
-      <Projects />
       <Contact />
       <Footer />
       </main>

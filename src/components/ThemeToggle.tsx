@@ -6,11 +6,10 @@ const ThemeToggle = () => {
   const [isDark, setIsDark] = useState(false);
 
   useEffect(() => {
-    // Check for saved theme preference or system preference
+    // Default to dark (Aurora Dark template). Respect saved preference.
     const savedTheme = localStorage.getItem("theme");
-    const prefersDark = window.matchMedia("(prefers-color-scheme: dark)").matches;
-    
-    if (savedTheme === "dark" || (!savedTheme && prefersDark)) {
+    const goingDark = savedTheme !== "light"; // dark unless user explicitly chose light
+    if (goingDark) {
       setIsDark(true);
       document.documentElement.classList.add("dark");
     }
@@ -34,7 +33,7 @@ const ThemeToggle = () => {
       variant="ghost"
       size="icon"
       onClick={toggleTheme}
-      className="h-10 w-10 rounded-full border-2 border-foreground/10 bg-card hover:bg-muted transition-all shadow-sm"
+      className="h-8 w-8 rounded-full border border-white/15 bg-white/5 backdrop-blur-sm hover:bg-white/10 hover:border-primary/50 transition-all"
       aria-label={isDark ? "Switch to light mode" : "Switch to dark mode"}
     >
       {isDark ? (
