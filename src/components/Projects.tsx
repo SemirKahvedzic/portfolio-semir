@@ -1,4 +1,4 @@
-import { useState, useEffect, useCallback } from "react";
+import { useState, useEffect, useCallback, useRef } from "react";
 import { ExternalLink, ChevronLeft, ChevronRight } from "lucide-react";
 import { Button } from "@/components/ui/button";
 import ScrollReveal from "@/components/ScrollReveal";
@@ -64,6 +64,24 @@ const Projects = () => {
   const [cardsPerView, setCardsPerView] = useState(2);
   const [currentIndex, setCurrentIndex] = useState(0);
   const [isTransitioning, setIsTransitioning] = useState(false);
+  const [dragOffset, setDragOffset] = useState(0);
+  const [isDragging, setIsDragging] = useState(false);
+  const transitionTimeoutRef = useRef<number | null>(null);
+  const dragStartXRef = useRef(0);
+  const dragOffsetRef = useRef(0);
+
+  const maxIndex = Math.max(0, projects.length - cardsPerView);
+  const totalDots = Math.ceil(projects.length / cardsPerView);
+  const activeDot = Math.round(currentIndex / cardsPerView);
+  const cardWidthPct = 100 / cardsPerView;
+  const translateX = -(currentIndex * cardWidthPct);
+
+  const clearTransitionTimeout = useCallback(() => {
+    if (transitionTimeoutRef.current !== null) {
+      window.clearTimeout(transitionTimeoutRef.current);
+      transitionTimeoutRef.current = null;
+    }
+  }, []);
 
   useEffect(() => {
     const update = () => setCardsPerView(window.innerWidth >= 768 ? 2 : 1);
@@ -72,28 +90,63 @@ const Projects = () => {
     return () => window.removeEventListener("resize", update);
   }, []);
 
+  useEffect(() => () => clearTransitionTimeout(), [clearTransitionTimeout]);
+
   // Clamp index when cardsPerView changes
   useEffect(() => {
     const max = projects.length - cardsPerView;
     if (currentIndex > max) setCurrentIndex(Math.max(0, max));
   }, [cardsPerView, currentIndex]);
 
-  const maxIndex = projects.length - cardsPerView;
-  const totalDots = Math.ceil(projects.length / cardsPerView);
-  const activeDot = Math.round(currentIndex / cardsPerView);
-
   const goTo = useCallback((targetIndex: number) => {
     if (isTransitioning) return;
+    clearTransitionTimeout();
     setIsTransitioning(true);
     setCurrentIndex(targetIndex);
-    setTimeout(() => setIsTransitioning(false), 500);
-  }, [isTransitioning]);
+    transitionTimeoutRef.current = window.setTimeout(() => {
+      setIsTransitioning(false);
+      transitionTimeoutRef.current = null;
+    }, 500);
+  }, [clearTransitionTimeout, isTransitioning]);
 
-  const prev = () => goTo(Math.max(0, currentIndex - cardsPerView));
-  const next = () => goTo(Math.min(maxIndex, currentIndex + cardsPerView));
+  const prev = useCallback(() => goTo(Math.max(0, currentIndex - cardsPerView)), [cardsPerView, currentIndex, goTo]);
+  const next = useCallback(() => goTo(Math.min(maxIndex, currentIndex + cardsPerView)), [cardsPerView, currentIndex, goTo, maxIndex]);
 
-  const cardWidthPct = 100 / cardsPerView;
-  const translateX  = -(currentIndex * cardWidthPct);
+  const handlePointerDown = useCallback((event: React.PointerEvent<HTMLDivElement>) => {
+    if (maxIndex === 0) return;
+    clearTransitionTimeout();
+    setIsTransitioning(false);
+    setIsDragging(true);
+    dragStartXRef.current = event.clientX;
+    dragOffsetRef.current = 0;
+    setDragOffset(0);
+    event.currentTarget.setPointerCapture(event.pointerId);
+  }, [clearTransitionTimeout, maxIndex]);
+
+  const handlePointerMove = useCallback((event: React.PointerEvent<HTMLDivElement>) => {
+    if (!isDragging) return;
+    const delta = event.clientX - dragStartXRef.current;
+    const clampedDelta = Math.max(-120, Math.min(120, delta));
+    dragOffsetRef.current = clampedDelta;
+    setDragOffset(clampedDelta);
+  }, [isDragging]);
+
+  const handlePointerEnd = useCallback(() => {
+    if (!isDragging) return;
+    const swipeThreshold = 56;
+    const delta = dragOffsetRef.current;
+
+    setIsDragging(false);
+    dragOffsetRef.current = 0;
+    setDragOffset(0);
+
+    if (Math.abs(delta) < swipeThreshold) return;
+    if (delta > 0) {
+      prev();
+      return;
+    }
+    next();
+  }, [isDragging, next, prev]);
 
   return (
     <section id="projects" className="py-12 sm:py-16 md:py-20 lg:py-28 bg-background relative overflow-hidden">
@@ -117,10 +170,22 @@ const Projects = () => {
           <div className="overflow-x-hidden">
             <div className="pb-2 pr-1">
             <div
+              className="cursor-grab touch-pan-y select-none active:cursor-grabbing"
+              onPointerDown={handlePointerDown}
+              onPointerMove={handlePointerMove}
+              onPointerUp={handlePointerEnd}
+              onPointerCancel={handlePointerEnd}
+              onPointerLeave={handlePointerEnd}
+            >
+            <div
               className="flex"
               style={{
-                transform: `translateX(${translateX}%)`,
-                transition: isTransitioning ? "transform 0.5s cubic-bezier(0.4, 0, 0.2, 1)" : "none",
+                transform: `translate3d(calc(${translateX}% + ${dragOffset}px), 0, 0)`,
+                transition: isDragging
+                  ? "none"
+                  : isTransitioning
+                    ? "transform 0.5s cubic-bezier(0.4, 0, 0.2, 1)"
+                    : "none",
               }}
             >
               {projects.map((project, index) => (
@@ -142,6 +207,7 @@ const Projects = () => {
                           alt={project.alt}
                           className="w-full h-full object-cover transition-transform duration-500 group-hover:scale-105 ring-1 ring-inset ring-foreground/5"
                           loading="lazy"
+                          draggable={false}
                           width={600}
                           height={338}
                         />
@@ -174,6 +240,7 @@ const Projects = () => {
                   </div>
                 </div>
               ))}
+            </div>
             </div>
             </div>
           </div>
