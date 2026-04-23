@@ -1,4 +1,4 @@
-import { useEffect, useRef, useCallback } from "react";
+import { useEffect, useRef, useCallback, useState } from "react";
 import { useLocation } from "react-router-dom";
 
 // ── Per-page guide scripts ────────────────────────────────────
@@ -98,9 +98,11 @@ const playChime = () => {
   } catch { /**/ }
 };
 
-// ── Component (background-only, no visible UI) ────────────────
+// ── Component ────────────────────────────────────────────────
 const AudioGuide = () => {
   const { pathname } = useLocation();
+
+  const [isSpeaking, setIsSpeaking] = useState(false);
 
   const supportedRef   = useRef(false);
   const prevPathRef    = useRef<string | null>(null);
@@ -113,6 +115,7 @@ const AudioGuide = () => {
       pendingTimer.current = null;
     }
     if ("speechSynthesis" in window) window.speechSynthesis.cancel();
+    setIsSpeaking(false);
   }, []);
 
   const doSpeak = useCallback((msg: string) => {
@@ -146,8 +149,9 @@ const AudioGuide = () => {
     if (window.speechSynthesis.getVoices().length > 0) pickVoice();
     else window.speechSynthesis.addEventListener("voiceschanged", pickVoice, { once: true });
 
-    utt.onend   = () => { if (!stoppedByUser.current) playChime(); };
-    utt.onerror = () => { /**/ };
+    utt.onstart = () => setIsSpeaking(true);
+    utt.onend   = () => { setIsSpeaking(false); if (!stoppedByUser.current) playChime(); };
+    utt.onerror = () => setIsSpeaking(false);
 
     window.speechSynthesis.speak(utt);
   }, []);
@@ -186,7 +190,88 @@ const AudioGuide = () => {
     };
   }, []);
 
-  return null;
+  return (
+    <div
+      className="fixed z-50 flex flex-col items-center gap-1 pointer-events-none select-none bottom-[72px] right-3 sm:bottom-[80px] sm:right-4 lg:bottom-[88px] lg:right-5"
+      style={{
+        transform: isSpeaking ? "translateY(0) scale(1)" : "translateY(130px) scale(0.8)",
+        opacity: isSpeaking ? 1 : 0,
+        transition: "transform 0.55s cubic-bezier(0.34, 1.56, 0.64, 1), opacity 0.25s ease",
+      }}
+      aria-hidden="true"
+    >
+      {/* Avatar bubble */}
+      <div
+        className={`relative w-[54px] h-[54px] sm:w-[60px] sm:h-[60px] rounded-full flex items-center justify-center${isSpeaking ? " avatar-bobbing" : ""}`}
+        style={{
+          background: "rgba(10, 15, 35, 0.88)",
+          backdropFilter: "blur(14px)",
+          border: "2px solid hsl(var(--primary) / 0.55)",
+          boxShadow: "0 0 32px hsl(var(--primary) / 0.45), 0 6px 24px rgba(0,0,0,0.6)",
+        }}
+      >
+        {/* Pulsing ring */}
+        <span
+          className="absolute inset-0 rounded-full border-2 border-primary/30 animate-ping"
+          style={{ animationDuration: "2.4s" }}
+        />
+
+        {/* Face SVG */}
+        <svg className="w-9 h-9 sm:w-[40px] sm:h-[40px]" viewBox="0 0 48 48" fill="none" xmlns="http://www.w3.org/2000/svg">
+          {/* Face background */}
+          <circle cx="24" cy="24" r="21" className="fill-primary/10" />
+
+          {/* Headphone band arc */}
+          <path
+            d="M9 24 Q9 9 24 9 Q39 9 39 24"
+            className="stroke-primary/85"
+            strokeWidth="2.5"
+            fill="none"
+            strokeLinecap="round"
+          />
+          {/* Headphone cups */}
+          <rect x="6.5" y="22" width="5.5" height="9" rx="2.75" className="fill-primary/85" />
+          <rect x="36" y="22" width="5.5" height="9" rx="2.75" className="fill-primary/85" />
+
+          {/* Eyes */}
+          <circle cx="18" cy="22" r="2.6" className="fill-primary" />
+          <circle cx="30" cy="22" r="2.6" className="fill-primary" />
+          {/* Eye shine */}
+          <circle cx="19.1" cy="20.9" r="0.9" fill="white" opacity="0.85" />
+          <circle cx="31.1" cy="20.9" r="0.9" fill="white" opacity="0.85" />
+
+          {/* Mouth — animated while speaking */}
+          <ellipse
+            cx="24"
+            cy="30.5"
+            rx="5"
+            ry="3"
+            className={`fill-primary${isSpeaking ? " mouth-talking" : ""}`}
+          />
+        </svg>
+      </div>
+
+      {/* Audio bars */}
+      <div className="flex items-end gap-[2.5px] h-[11px] sm:h-[14px]">
+        {[0, 1, 2, 3].map((i) => (
+          <span
+            key={i}
+            className="w-[2px] sm:w-[2.5px] rounded-full audio-bar"
+            style={{
+              background: "hsl(var(--primary) / 0.75)",
+              animationDelay: `${i * 0.18}s`,
+              animationPlayState: isSpeaking ? "running" : "paused",
+            }}
+          />
+        ))}
+      </div>
+
+      {/* Label */}
+      <span className="text-[9px] sm:text-[10px] font-medium text-muted-foreground/75 tracking-wide">
+        Audio Guide
+      </span>
+    </div>
+  );
 };
 
 export default AudioGuide;

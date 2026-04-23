@@ -184,6 +184,24 @@
 }
 .audio-bar { animation: audio-bar 0.75s ease-in-out infinite; }
 
+/* ── Avatar mouth animation ──────────────────────────────── */
+@keyframes mouth-talk {
+  0%, 100% { transform: scaleY(0.25); }
+  50%       { transform: scaleY(1); }
+}
+.mouth-talking {
+  animation: mouth-talk 0.28s ease-in-out infinite;
+  transform-box: fill-box;
+  transform-origin: center;
+}
+
+/* ── Avatar head bob while speaking ─────────────────────── */
+@keyframes avatar-bob {
+  0%, 100% { transform: translateY(0px); }
+  50%       { transform: translateY(-4px); }
+}
+.avatar-bobbing { animation: avatar-bob 0.9s ease-in-out infinite; }
+
 /* ── Scroll-reveal ───────────────────────────────────────── */
 @keyframes reveal-up {
   from { opacity: 0; transform: translateY(32px); }
