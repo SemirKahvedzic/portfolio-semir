@@ -15,23 +15,41 @@ export const useScrollAnimation = (options: UseScrollAnimationOptions = {}) => {
     const element = ref.current;
     if (!element) return;
 
-    const observer = new IntersectionObserver(
-      ([entry]) => {
-        if (entry.isIntersecting) {
-          setIsVisible(true);
-          if (triggerOnce) {
-            observer.unobserve(element);
+    let observer: IntersectionObserver | null = null;
+    let cancelled = false;
+
+    const setup = () => {
+      if (cancelled) return;
+      observer = new IntersectionObserver(
+        ([entry]) => {
+          if (entry.isIntersecting) {
+            setIsVisible(true);
+            if (triggerOnce && observer) {
+              observer.unobserve(element);
+            }
+          } else if (!triggerOnce) {
+            setIsVisible(false);
           }
-        } else if (!triggerOnce) {
-          setIsVisible(false);
-        }
-      },
-      { threshold, rootMargin }
-    );
+        },
+        { threshold, rootMargin }
+      );
+      observer.observe(element);
+    };
 
-    observer.observe(element);
+    // Defer observer setup until the browser is idle so it doesn't
+    // force a layout during the critical initial-load window.
+    const ric = (window as any).requestIdleCallback;
+    const handle = ric
+      ? ric(setup, { timeout: 1000 })
+      : window.setTimeout(setup, 200);
 
-    return () => observer.disconnect();
+    return () => {
+      cancelled = true;
+      const cic = (window as any).cancelIdleCallback;
+      if (ric && cic) cic(handle);
+      else clearTimeout(handle as number);
+      observer?.disconnect();
+    };
   }, [threshold, rootMargin, triggerOnce]);
 
   return { ref, isVisible };
