@@ -258,18 +258,22 @@ const Projects = () => {
             </button>
 
             {/* Dots */}
-            <div className="flex items-center gap-2">
+            <div className="flex items-center gap-1">
               {Array.from({ length: totalDots }).map((_, i) => (
                 <button
                   key={i}
                   onClick={() => goTo(Math.min(i * cardsPerView, maxIndex))}
                   aria-label={`Go to slide ${i + 1}`}
-                  className={`rounded-full transition-all duration-300 ${
-                    i === activeDot
-                      ? "w-6 h-2 bg-primary"
-                      : "w-2 h-2 bg-foreground/25 hover:bg-foreground/50"
-                  }`}
-                />
+                  className="w-6 h-6 flex items-center justify-center group"
+                >
+                  <span
+                    className={`block rounded-full transition-all duration-300 ${
+                      i === activeDot
+                        ? "w-6 h-2 bg-primary"
+                        : "w-2 h-2 bg-foreground/25 group-hover:bg-foreground/50"
+                    }`}
+                  />
+                </button>
               ))}
             </div>
 
