@@ -11,6 +11,14 @@ import Footer from "@/components/Footer";
 const Blog = () => {
   const posts = [
     {
+      slug: "how-vibe-coding-affects-developers-and-qa",
+      title: "How Vibe Coding Affects Developers and Its Impact on QA",
+      excerpt: "Vibe coding is changing how developers ship software - faster prototypes, looser specs, and a flood of AI-generated code. Here's what it means for engineers and QA teams.",
+      date: "April 25, 2026",
+      readTime: "8 min read",
+      tags: ["Vibe Coding", "AI & Developers", "QA Engineering"]
+    },
+    {
       slug: "human-skills-are-the-new-tech-skills",
       title: "Human Skills Are the New Tech Skills in 2026",
       excerpt: "Why critical thinking, communication, and empathy matter more than coding in the age of AI. The real advantage is how well you think.",
