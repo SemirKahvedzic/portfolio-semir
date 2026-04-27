@@ -1,58 +1,103 @@
-# Welcome to your Lovable project
+# Semir Kahvedzic — Portfolio
 
-## Project info
+A modern, feature-rich portfolio website built for a QA Engineer, showcasing professional experience, projects, and an in-depth technical blog. Built with React, TypeScript, and Vite.
 
-## How can I edit this code?
+## Tech Stack
 
-There are several ways of editing your application.
+| Category | Technology |
+|---|---|
+| Framework | React 18 + TypeScript |
+| Build Tool | Vite 5 (SWC compiler) |
+| Styling | Tailwind CSS + shadcn/ui |
+| Routing | React Router DOM 6 |
+| Data Fetching | TanStack Query |
+| Forms | React Hook Form + Zod |
+| Charts | Recharts |
+| Icons | Lucide React |
+| Theming | next-themes (dark/light mode) |
 
-**Use Lovable**
+## Features
 
-Changes made via Lovable will be committed automatically to this repo.
+- **Aurora Background** — Animated gradient with dot grid and noise texture
+- **Custom Cursor** — Animated cursor ring on desktop
+- **Scroll Progress Bar** — Visual page scroll indicator
+- **Dark / Light Mode** — System-aware theme toggle
+- **Audio Guide** — Per-page audio narration across 16 routes
+- **Background Music** — Ambient player with fade-in/fade-out via Web Audio API
+- **16 Blog Posts** — In-depth QA and engineering articles
+- **SEO Optimized** — React Helmet, OG images, sitemap.xml, robots.txt
+- **GDPR Compliant** — Google Consent Mode V2 + cookie manager
+- **Code Splitting** — Lazy-loaded routes and vendor chunks for fast load times
+- **Responsive** — Mobile-first design with proper touch targets
 
-**Use your preferred IDE**
+## Pages
 
-If you want to work locally using your own IDE, you can clone this repo and push changes. Pushed changes will also be reflected in Lovable.
+| Route | Description |
+|---|---|
+| `/` | Home — Hero, Projects, Skills, Experience, Contact |
+| `/blog` | Blog listing with all articles |
+| `/qa-testing-sarajevo` | QA Testing services page |
+| `/qa-engineer-sarajevo` | About / Background page |
+| `/privacy-policy` | Privacy Policy |
+| `/cookie-policy` | Cookie Policy |
 
-The only requirement is having Node.js & npm installed - [install with nvm](https://github.com/nvm-sh/nvm#installing-and-updating)
+## Getting Started
 
-Follow these steps:
+```bash
+# Install dependencies
+npm install
 
-```sh
-# Step 1: Clone the repository using the project's Git URL.
-git clone <YOUR_GIT_URL>
-
-# Step 2: Navigate to the project directory.
-cd <YOUR_PROJECT_NAME>
-
-# Step 3: Install the necessary dependencies.
-npm i
-
-# Step 4: Start the development server with auto-reloading and an instant preview.
+# Start development server (http://localhost:8080)
 npm run dev
+
+# Production build
+npm run build
+
+# Preview production build locally
+npm run preview
+
+# Lint
+npm run lint
 ```
 
-**Edit a file directly in GitHub**
+## Project Structure
 
-- Navigate to the desired file(s).
-- Click the "Edit" button (pencil icon) at the top right of the file view.
-- Make your changes and commit the changes.
+```
+src/
+├── components/         # Feature components (Navbar, Footer, AudioGuide, etc.)
+│   └── ui/             # 49 shadcn/ui primitives
+├── pages/              # Top-level route pages
+│   └── blog/           # Individual blog post pages (16 articles)
+├── App.tsx             # Router with lazy-loaded routes
+└── index.css           # Global styles and design tokens
 
-**Use GitHub Codespaces**
+public/
+├── sitemap.xml
+├── robots.txt
+├── og-image.png
+└── ...                 # Fonts, audio, images
+```
 
-- Navigate to the main page of your repository.
-- Click on the "Code" button (green button) near the top right.
-- Select the "Codespaces" tab.
-- Click on "New codespace" to launch a new Codespace environment.
-- Edit files directly within the Codespace and commit and push your changes once you're done.
+## Design System
 
-## What technologies are used for this project?
+The site uses a custom **"Midnight Glass"** theme built on top of Tailwind CSS:
 
-This project is built with:
+- **Background:** Near-black `#09090E`
+- **Primary:** Violet `#8B5CF6`
+- **Secondary:** Cyan `#06B6D4`
+- **Accent:** Amber `#F59E0B`
+- **Tertiary:** Pink `#E87BA8`
 
-- Vite
-- TypeScript
-- React
-- shadcn-ui
-- Tailwind CSS
+Custom animations include fade-up, slide-in, bounce-in, float, glow-pulse, and more.
 
+## Image Optimization
+
+Run the included compression script to optimize images for production:
+
+```bash
+node scripts/compress-images.mjs
+```
+
+## License
+
+All rights reserved. © Semir Kahvedzic
