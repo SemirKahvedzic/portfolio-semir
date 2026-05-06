@@ -13,7 +13,13 @@ const Hero = () => {
   const typedRole = useTypewriter(ROLES, 75, 2200);
 
   const scrollToSection = (sectionId: string) => {
-    document.getElementById(sectionId)?.scrollIntoView({ behavior: "smooth" });
+    const el = document.getElementById(sectionId);
+    if (!el) return;
+    // Offset the fixed nav (h-14 mobile / h-16 desktop) so the section lands below it
+    const navOffset = window.matchMedia("(min-width: 640px)").matches ? 64 : 56;
+    const top = el.getBoundingClientRect().top + window.scrollY - navOffset;
+    window.scrollTo({ top, behavior: "smooth" });
+    window.history.replaceState(null, "", `#${sectionId}`);
   };
 
   return (
