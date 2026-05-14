@@ -11,7 +11,8 @@ import vibeCodingImage from "@/assets/vibe-coding-developers-qa.webp";
 
 const VibeCodingImpact = () => {
   const postTitle = "How Vibe Coding Affects Developers and Its Impact on QA";
-  const postDescription = "Vibe coding is changing how developers ship software - faster prototypes, looser specs, and a flood of AI-generated code. Here's what it means for engineers and QA teams.";
+  const shortTitle = "How Vibe Coding Affects Developers & QA";
+  const postDescription = "How vibe coding is changing developer workflows and what AI-generated code means for QA teams, testing strategy, and quality.";
   const postSlug = "how-vibe-coding-affects-developers-and-qa";
   const postDate = "April 25, 2026";
   const postDateISO = "2026-04-25";
@@ -19,7 +20,7 @@ const VibeCodingImpact = () => {
   return (
     <>
       <Helmet>
-        <title>{postTitle} | Semir Kahvedžić</title>
+        <title>{shortTitle} | Semir K.</title>
         <meta name="description" content={postDescription} />
         <link rel="canonical" href={`https://portfoliosemir.com/blog/${postSlug}`} />
         <meta property="og:title" content={postTitle} />

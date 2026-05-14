@@ -15,6 +15,7 @@ const NotFound = () => {
     <>
       <Helmet>
         <title>Page Not Found | Semir Kahvedžić</title>
+        <meta name="description" content="The page you're looking for doesn't exist or has been moved. Head back to the homepage to explore Semir Kahvedžić's QA portfolio." />
         <meta name="robots" content="noindex, nofollow" />
       </Helmet>
       <div className="min-h-screen bg-background flex items-center justify-center px-6 relative overflow-hidden">
