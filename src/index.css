@@ -86,7 +86,7 @@
     --secondary-foreground: 240 10% 4%;
 
     --muted: 240 8% 13%;
-    --muted-foreground: 240 6% 50%;
+    --muted-foreground: 240 8% 70%;    /* WCAG AA on dark bg */
 
     --accent: 38 92% 53%;              /* #F59E0B amber-500 */
     --accent-foreground: 240 10% 4%;
