@@ -1,0 +1,35 @@
+# Semir Kahvedžić — QA Engineer Sarajevo
+
+> Portfolio of Semir Kahvedžić, a QA Engineer based in Sarajevo, Bosnia and Herzegovina, specializing in manual testing, Playwright automation, API testing, and security/penetration testing. Available for freelance and full-time roles.
+
+## Pages
+
+- [Home](/): Portfolio overview, hero, projects, skills, experience, and contact.
+- [QA Testing Services Sarajevo](/qa-testing-sarajevo): Manual, automation, API, and security testing services.
+- [QA Engineer Sarajevo](/qa-engineer-sarajevo): Hire-me page detailing engagement options and expertise.
+- [Blog](/blog): Articles on QA, automation, security testing, performance, and career guidance.
+
+## Blog
+
+- [How Vibe Coding Affects Developers and QA](/blog/how-vibe-coding-affects-developers-and-qa): Impact of AI-assisted "vibe coding" on developer workflows and QA practice.
+- [Human Skills Are the New Tech Skills](/blog/human-skills-are-the-new-tech-skills): Why soft skills matter in modern tech roles.
+- [QA Positions Explained — Complete Guide](/blog/qa-positions-explained-complete-guide): Overview of QA roles, titles, and responsibilities.
+- [QA Game Testing Guide](/blog/qa-game-testing-guide): Approaches and tooling for testing video games.
+- [QA Engineer Career Path & Salary Guide 2026](/blog/qa-engineer-career-path-salary-guide-2026): Career levels, skills, and salary ranges.
+- [Building Code Eleven Studio](/blog/building-code-eleven-studio): Behind the scenes of building a creative studio site.
+- [k6 Load Testing Guide](/blog/k6-load-testing-guide): Performance and load testing with k6.
+- [Mobile App Testing Guide](/blog/mobile-app-testing-guide): Best practices for testing mobile applications.
+- [AI Testing — QA Engineer Guide 2026](/blog/ai-testing-qa-engineer-guide-2026): Testing AI-powered features and LLM applications.
+- [Consent Mode v2 — GTM & Analytics Guide](/blog/consent-mode-v2-gtm-analytics-guide): Implementing Google Consent Mode v2 with GTM.
+- [Why SEO Matters for Your Website](/blog/why-seo-matters-for-your-website): SEO fundamentals for product and portfolio sites.
+- [Performance Testing Guide — Tools & Workflow](/blog/performance-testing-guide-tools-workflow): End-to-end performance testing workflow.
+- [SonarQube Code Quality Testing Guide](/blog/sonarqube-code-quality-testing-guide): Static analysis and code quality with SonarQube.
+- [ZAP Pentesting Guide for QA Engineers](/blog/zap-pentesting-guide-qa-engineers): Web app security testing with OWASP ZAP.
+- [Manual Testing Checklist for Web Apps](/blog/manual-testing-checklist-web-apps): A practical manual testing checklist.
+- [Playwright Automation Testing Example](/blog/playwright-automation-testing-example): Practical Playwright automation walkthrough.
+- [How I Test Web Apps — QA Engineer Sarajevo](/blog/how-i-test-web-apps-qa-engineer-sarajevo): Personal testing methodology and workflow.
+
+## Optional
+
+- [Privacy Policy](/privacy-policy)
+- [Cookie Policy](/cookie-policy)
