@@ -167,7 +167,7 @@ const Blog = () => {
         <meta property="og:title" content="QA Testing Blog | Tips, Tutorials & Best Practices" />
         <meta property="og:description" content="Practical QA testing tips, Playwright automation tutorials, and software quality assurance best practices." />
         <meta property="og:url" content="https://portfoliosemir.com/blog" />
-        <meta property="og:type" content="blog" />
+        <meta property="og:type" content="website" />
         <meta name="twitter:title" content="QA Testing Blog | Tips, Tutorials & Best Practices" />
         <meta name="twitter:description" content="Practical QA testing tips, Playwright automation tutorials, and software quality assurance best practices." />
         <script type="application/ld+json">
