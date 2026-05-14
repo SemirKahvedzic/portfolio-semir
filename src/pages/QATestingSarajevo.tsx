@@ -41,7 +41,7 @@ const QATestingSarajevo = () => {
   }];
   return <>
       <Helmet>
-        <title>QA Testing Services in Sarajevo | Manual & Automation QA - Semir Kahvedžić</title>
+        <title>QA Testing Services Sarajevo | Semir K.</title>
         <meta name="description" content="Professional QA testing in Sarajevo. Manual testing, Playwright automation, API testing & QA process setup for your web and mobile apps." />
         <link rel="canonical" href="https://portfoliosemir.com/qa-testing-sarajevo" />
         <meta property="og:title" content="QA Testing Services in Sarajevo | Manual & Automation QA" />
