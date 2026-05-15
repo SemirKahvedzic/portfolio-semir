@@ -8,8 +8,17 @@ import projectObsphera from "@/assets/project-obsphera.webp";
 import projectAutoZuerich from "@/assets/project-auto-zuerich.webp";
 import projectMiILa from "@/assets/project-mi-i-la.webp";
 import projectM2indesign from "@/assets/project-m2indesign.webp";
+import projectTimeoff from "@/assets/project-timeoff.webp";
 
 const projects = [
+  {
+    title: "TimeOff App",
+    description: "White-label attendance and time-off platform for small-to-mid-sized teams. Branding, leave types, holidays, and work week adapt to one company at runtime.",
+    image: projectTimeoff,
+    alt: "TimeOff App - white-label attendance and time-off management platform",
+    link: "https://timeoff.fun/",
+    company: "Personal"
+  },
   {
     title: "Code Eleven Studio",
     description: "A creative software studio building premium digital products with technical excellence and impeccable design.",
