@@ -123,6 +123,8 @@ const Projects = () => {
 
   const handlePointerDown = useCallback((event: React.PointerEvent<HTMLDivElement>) => {
     if (maxIndex === 0) return;
+    // Don't hijack pointer events on interactive children (links, buttons)
+    if ((event.target as HTMLElement).closest("a, button")) return;
     clearTransitionTimeout();
     setIsTransitioning(false);
     setIsDragging(true);
