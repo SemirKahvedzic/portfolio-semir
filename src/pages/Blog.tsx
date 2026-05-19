@@ -11,6 +11,14 @@ import Footer from "@/components/Footer";
 const Blog = () => {
   const posts = [
     {
+      slug: "claude-code-jira-slack-mcp-workflow",
+      title: "Claude Code + Jira + Slack MCP: How It Works and Why It Matters",
+      excerpt: "How Claude Code connects to Jira and Slack via MCP connectors, what each integration unlocks, and why it transforms a developer and QA workflow.",
+      date: "May 19, 2026",
+      readTime: "9 min read",
+      tags: ["Claude Code", "MCP Connectors", "Developer Workflow"]
+    },
+    {
       slug: "how-vibe-coding-affects-developers-and-qa",
       title: "How Vibe Coding Affects Developers and Its Impact on QA",
       excerpt: "Vibe coding is changing how developers ship software - faster prototypes, looser specs, and a flood of AI-generated code. Here's what it means for engineers and QA teams.",
