@@ -50,6 +50,7 @@ const QaGameTestingGuide = lazy(() => import("./pages/blog/QaGameTestingGuide"))
 const QaPositionsGuide = lazy(() => import("./pages/blog/QaPositionsGuide"));
 const HumanSkillsTechPost = lazy(() => import("./pages/blog/HumanSkillsTechPost"));
 const VibeCodingImpact = lazy(() => import("./pages/blog/VibeCodingImpact"));
+const ClaudeCodeMcpWorkflow = lazy(() => import("./pages/blog/ClaudeCodeMcpWorkflow"));
 const PrivacyPolicy = lazy(() => import("./pages/PrivacyPolicy"));
 const CookiePolicy = lazy(() => import("./pages/CookiePolicy"));
 
@@ -91,6 +92,7 @@ const App = () => {
                 <Route path="/blog/qa-positions-explained-complete-guide" element={<QaPositionsGuide />} />
                 <Route path="/blog/human-skills-are-the-new-tech-skills" element={<HumanSkillsTechPost />} />
                 <Route path="/blog/how-vibe-coding-affects-developers-and-qa" element={<VibeCodingImpact />} />
+                <Route path="/blog/claude-code-jira-slack-mcp-workflow" element={<ClaudeCodeMcpWorkflow />} />
                 <Route path="/privacy-policy" element={<PrivacyPolicy />} />
                 <Route path="/cookie-policy" element={<CookiePolicy />} />
                 {/* ADD ALL CUSTOM ROUTES ABOVE THE CATCH-ALL "*" ROUTE */}
