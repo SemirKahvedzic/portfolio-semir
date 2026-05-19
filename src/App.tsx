@@ -50,6 +50,7 @@ const QaGameTestingGuide = lazy(() => import("./pages/blog/QaGameTestingGuide"))
 const QaPositionsGuide = lazy(() => import("./pages/blog/QaPositionsGuide"));
 const HumanSkillsTechPost = lazy(() => import("./pages/blog/HumanSkillsTechPost"));
 const VibeCodingImpact = lazy(() => import("./pages/blog/VibeCodingImpact"));
+const ClaudeCodeMcpWorkflow = lazy(() => import("./pages/blog/ClaudeCodeMcpWorkflow"));
 const PrivacyPolicy = lazy(() => import("./pages/PrivacyPolicy"));
 const CookiePolicy = lazy(() => import("./pages/CookiePolicy"));
 
