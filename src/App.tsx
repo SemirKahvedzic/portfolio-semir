@@ -8,8 +8,6 @@ import { HelmetProvider } from "react-helmet-async";
 import ScrollToTop from "./components/ScrollToTop";
 import ScrollProgress from "./components/ScrollProgress";
 import AuroraBackground from "./components/AuroraBackground";
-import AudioGuide from "./components/AudioGuide";
-import MusicPlayer from "./components/MusicPlayer";
 
 // Global handler for unhandled promise rejections (prevents DOM crashes from GTM/external scripts)
 const useGlobalErrorHandler = () => {
