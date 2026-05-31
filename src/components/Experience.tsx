@@ -10,14 +10,27 @@ import weownLogo from "@/assets/weown-logo-96.webp";
 const Experience = () => {
   const experiences = [
     {
+      title: "QA Lead and Marketing Support",
+      company: "Roarington by TCCT",
+      companyUrl: "https://roarington.com/",
+      logo: roaringtonLogo,
+      location: "Sarajevo",
+      period: "May 2026 - Present",
+      employmentType: "Full Time",
+      current: true,
+      color: "bg-primary",
+      description: "Leading quality assurance at Roarington, working closely with developers to ensure quality across the entire stack. Own the end-to-end QA process - testing UI/UX, frontend, and backend. Conduct security code reviews, monitor application stability and performance, collaborate with the development team across the build and release cycle, and support the Marketing team with weekly newsletters and social media content.",
+      technologies: ["Jira", "Manual Testing", "QA Leadership", "Security Reviews", "UI/UX Testing", "Marketing Support"]
+    },
+    {
       title: "QA Engineer",
       company: "Roarington by TCCT",
       companyUrl: "https://roarington.com/",
       logo: roaringtonLogo,
       location: "Sarajevo",
-      period: "Mar 2025 - Present",
+      period: "Mar 2025 - May 2026",
       employmentType: "Full Time",
-      current: true,
+      current: false,
       color: "bg-primary",
       description: "Conducting comprehensive testing including 3D showrooms, Digital Twins, and projects like the Basel Art Museum. Performing security testing using ZAP and SonarQube.",
       technologies: ["3D Testing", "Digital Twins", "ZAP", "SonarQube", "Contentful", "HubSpot"]
