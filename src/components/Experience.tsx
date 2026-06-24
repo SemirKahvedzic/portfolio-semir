@@ -19,7 +19,7 @@ const Experience = () => {
       employmentType: "Full Time",
       current: true,
       color: "bg-primary",
-      description: "Leading quality assurance at Roarington, working closely with developers to ensure quality across the entire stack. Own the end-to-end QA process - testing UI/UX, frontend, and backend. Conduct security code reviews, monitor application stability and performance, collaborate with the development team across the build and release cycle, and support the Marketing team with weekly newsletters and social media content.",
+      description: "Leading quality assurance at Roarington, working closely with developers to ensure quality across the entire stack. Own the end-to-end QA process - testing UI/UX, frontend, and backend to ensure a seamless, high-quality product. Conduct security code reviews to identify vulnerabilities and strengthen application safety. Monitor applications to ensure stability, performance, and a reliable user experience. Collaborate closely with the development team throughout the build and release cycle, and support the Marketing team by contributing to weekly newsletters and social media content.",
       technologies: ["Jira", "Manual Testing", "QA Leadership", "Security Reviews", "UI/UX Testing", "Marketing Support"]
     },
     {
