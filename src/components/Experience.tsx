@@ -1,5 +1,5 @@
 import { Badge } from "@/components/ui/badge";
-import { Building, Calendar, MapPin, ExternalLink } from "lucide-react";
+import { Calendar, MapPin, ExternalLink } from "lucide-react";
 import { Button } from "@/components/ui/button";
 import ScrollReveal from "@/components/ScrollReveal";
 import roaringtonLogo from "@/assets/roarington-logo-96.webp";
