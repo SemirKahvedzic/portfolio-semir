@@ -9,6 +9,7 @@ import projectAutoZuerich from "@/assets/project-auto-zuerich.webp";
 import projectMiILa from "@/assets/project-mi-i-la.webp";
 import projectM2indesign from "@/assets/project-m2indesign.webp";
 import projectTimeoff from "@/assets/project-timeoff.webp";
+import projectElleResidence from "@/assets/project-elle-residence.png.asset.json";
 
 const projects = [
   {
@@ -49,6 +50,14 @@ const projects = [
     image: projectM2indesign,
     alt: "m2indesign interior design studio Sarajevo - website development project",
     link: "https://m2indesign.com/",
+    company: "Personal"
+  },
+  {
+    title: "ELLE Residence",
+    description: "Luxury apartments website for a new residential collection in Sarajevo, featuring elegant visuals, multilingual content, and a smooth inquiry flow.",
+    image: projectElleResidence.url,
+    alt: "ELLE Residence - luxury apartments website in Sarajevo",
+    link: "https://www.elle-residence.com/",
     company: "Personal"
   },
   {
