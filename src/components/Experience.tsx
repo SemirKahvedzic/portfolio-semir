@@ -286,7 +286,7 @@ const Experience = () => {
         <div id="certifications" className="mt-12 sm:mt-16 md:mt-20">
           <ScrollReveal>
             <h3 className="text-lg sm:text-xl md:text-2xl font-heading font-bold mb-4 sm:mb-6 md:mb-8 text-center text-foreground">
-              🏆 11 Certifications
+              🏆 10 Certifications
             </h3>
           </ScrollReveal>
           <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-3 sm:gap-4 md:gap-5">
