@@ -148,16 +148,6 @@ const Experience = () => {
       skills: ["Python", "Linux", "SQL"]
     },
     {
-      title: "C# & .NET for Beginners",
-      issuer: "Academy 387",
-      date: "Feb 2023",
-      emoji: "💻",
-      color: "bg-secondary",
-      description: "Fundamentals of C# and .NET including OOP and data structures.",
-      file: "",
-      skills: ["C#", ".NET", "OOP"]
-    },
-    {
       title: "Quality Assurance",
       issuer: "freeCodeCamp",
       date: "Nov 2022",
@@ -296,7 +286,7 @@ const Experience = () => {
         <div id="certifications" className="mt-12 sm:mt-16 md:mt-20">
           <ScrollReveal>
             <h3 className="text-lg sm:text-xl md:text-2xl font-heading font-bold mb-4 sm:mb-6 md:mb-8 text-center text-foreground">
-              🏆 11 Certifications
+              🏆 10 Certifications
             </h3>
           </ScrollReveal>
           <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-3 sm:gap-4 md:gap-5">
