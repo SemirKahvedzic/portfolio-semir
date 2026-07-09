@@ -296,7 +296,7 @@ const Experience = () => {
         <div id="certifications" className="mt-12 sm:mt-16 md:mt-20">
           <ScrollReveal>
             <h3 className="text-lg sm:text-xl md:text-2xl font-heading font-bold mb-4 sm:mb-6 md:mb-8 text-center text-foreground">
-              🏆 10 Certifications
+              🏆 11 Certifications
             </h3>
           </ScrollReveal>
           <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-3 sm:gap-4 md:gap-5">
@@ -310,16 +310,18 @@ const Experience = () => {
                   <div className="relative bg-card border-2 border-foreground/15 rounded-xl sm:rounded-2xl p-3 sm:p-4 md:p-5 h-full flex flex-col transition-transform group-hover:-translate-x-0.5 group-hover:-translate-y-0.5">
                     <div className="flex items-start justify-between mb-1.5 sm:mb-2">
                       <span className="text-xl sm:text-2xl">{cert.emoji}</span>
-                      <Button 
-                        variant="ghost" 
-                        size="icon" 
-                        className="h-7 w-7 sm:h-8 sm:w-8 rounded-full text-muted-foreground hover:text-primary hover:bg-primary/10" 
-                        asChild
-                      >
-                        <a href={cert.file} target="_blank" rel="noopener noreferrer" aria-label={`View ${cert.title} certificate`}>
-                          <ExternalLink size={14} className="sm:w-4 sm:h-4" />
-                        </a>
-                      </Button>
+                      {cert.file && (
+                        <Button 
+                          variant="ghost" 
+                          size="icon" 
+                          className="h-7 w-7 sm:h-8 sm:w-8 rounded-full text-muted-foreground hover:text-primary hover:bg-primary/10" 
+                          asChild
+                        >
+                          <a href={cert.file} target="_blank" rel="noopener noreferrer" aria-label={`View ${cert.title} certificate`}>
+                            <ExternalLink size={14} className="sm:w-4 sm:h-4" />
+                          </a>
+                        </Button>
+                      )}
                     </div>
                     <h4 className="font-heading font-bold text-foreground text-xs sm:text-sm md:text-base mb-0.5 sm:mb-1 leading-tight">
                       {cert.title}
