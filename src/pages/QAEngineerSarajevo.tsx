@@ -34,14 +34,14 @@ const QAEngineerSarajevo = () => {
   return <>
       <Helmet>
         <title>About | Semir Kahvedžić - QA Engineer Sarajevo</title>
-        <meta name="description" content="QA Engineer in Sarajevo with 4+ years in manual testing, Playwright automation & API testing. Available for full-time, contract & remote roles." />
+        <meta name="description" content="QA Engineer in Sarajevo with 5+ years in manual testing, Playwright automation & API testing. Available for full-time, contract & remote roles." />
         <link rel="canonical" href="https://portfoliosemir.com/qa-engineer-sarajevo" />
         <meta property="og:title" content="About | Semir Kahvedžić - QA Engineer" />
-        <meta property="og:description" content="Experienced QA Engineer in Sarajevo with 4+ years in manual testing, Playwright automation, security testing. Available for hire." />
+        <meta property="og:description" content="Experienced QA Engineer in Sarajevo with 5+ years in manual testing, Playwright automation, security testing. Available for hire." />
         <meta property="og:url" content="https://portfoliosemir.com/qa-engineer-sarajevo" />
         <meta property="og:type" content="profile" />
         <meta name="twitter:title" content="About | Semir Kahvedžić - QA Engineer" />
-        <meta name="twitter:description" content="Experienced QA Engineer in Sarajevo with 4+ years in manual testing, Playwright automation, security testing. Available for hire." />
+        <meta name="twitter:description" content="Experienced QA Engineer in Sarajevo with 5+ years in manual testing, Playwright automation, security testing. Available for hire." />
         <script type="application/ld+json">
           {JSON.stringify({
             "@context": "https://schema.org",
@@ -69,7 +69,7 @@ const QAEngineerSarajevo = () => {
                 "name": "What is your experience with test automation?",
                 "acceptedAnswer": {
                   "@type": "Answer",
-                  "text": "I have 4+ years of experience with test automation, specializing in Playwright and Cypress. I've built comprehensive automation frameworks from scratch, implemented CI/CD pipelines with Azure DevOps and GitHub Actions, and created end-to-end test suites for web applications, APIs, and 3D applications."
+                  "text": "I have 5+ years of experience with test automation, specializing in Playwright and Cypress. I've built comprehensive automation frameworks from scratch, implemented CI/CD pipelines with Azure DevOps and GitHub Actions, and created end-to-end test suites for web applications, APIs, and 3D applications."
                 }
               },
               {
@@ -147,7 +147,7 @@ const QAEngineerSarajevo = () => {
               </h1>
               
               <p className="text-sm sm:text-base md:text-lg lg:text-xl text-muted-foreground max-w-3xl mb-6 sm:mb-8">
-                Software Quality Assurance Engineer with 4+ years of experience in manual testing,
+                Software Quality Assurance Engineer with 5+ years of experience in manual testing,
                 automation testing (Playwright), and security testing. Based in Sarajevo, available 
                 for full-time, contract, and remote positions.
               </p>
@@ -315,7 +315,7 @@ const QAEngineerSarajevo = () => {
                       What is your experience with test automation?
                     </AccordionTrigger>
                     <AccordionContent className="text-muted-foreground pb-4 sm:pb-5 text-sm sm:text-base">
-                      I have 4+ years of experience with test automation, specializing in Playwright and Cypress. 
+                      I have 5+ years of experience with test automation, specializing in Playwright and Cypress. 
                       I've built comprehensive automation frameworks from scratch, implemented CI/CD pipelines with 
                       Azure DevOps and GitHub Actions, and created end-to-end test suites for web applications, 
                       APIs, and 3D applications.

@@ -126,7 +126,7 @@ const Hero = () => {
             >
               QA Engineer based in Sarajevo - available for freelance QA testing and full-time roles.
               Specialising in penetration testing, security assessment, and test automation.
-              4+ years of making software bulletproof. 💪
+              5+ years of making software bulletproof. 💪
             </p>
 
             {/* Quick links */}
