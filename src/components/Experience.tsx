@@ -148,16 +148,6 @@ const Experience = () => {
       skills: ["Python", "Linux", "SQL"]
     },
     {
-      title: "C# & .NET for Beginners",
-      issuer: "Academy 387",
-      date: "Feb 2023",
-      emoji: "💻",
-      color: "bg-secondary",
-      description: "Fundamentals of C# and .NET including OOP and data structures.",
-      file: "",
-      skills: ["C#", ".NET", "OOP"]
-    },
-    {
       title: "Quality Assurance",
       issuer: "freeCodeCamp",
       date: "Nov 2022",
