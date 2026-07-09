@@ -226,7 +226,7 @@ const QATestingSarajevo = () => {
                 </h2>
                 
                 <div className="grid grid-cols-1 sm:grid-cols-2 gap-4">
-                  {["4+ years of professional QA experience", "Expertise in web, mobile & 3D app testing", "Security testing with OWASP ZAP & SonarQube", "Test automation with Playwright & Python", "Clear communication & detailed reporting", "Flexible engagement models", "Experience with startups and enterprises", "Based in Sarajevo, available remotely"].map((item, index) => <div key={index} className="flex items-center gap-3 bg-card border-2 border-foreground/10 rounded-xl p-4">
+                  {["5+ years of professional QA experience", "Expertise in web, mobile & 3D app testing", "Security testing with OWASP ZAP & SonarQube", "Test automation with Playwright & Python", "Clear communication & detailed reporting", "Flexible engagement models", "Experience with startups and enterprises", "Based in Sarajevo, available remotely"].map((item, index) => <div key={index} className="flex items-center gap-3 bg-card border-2 border-foreground/10 rounded-xl p-4">
                       <CheckCircle className="w-5 h-5 text-primary flex-shrink-0" />
                       <span className="text-foreground font-medium">{item}</span>
                     </div>)}

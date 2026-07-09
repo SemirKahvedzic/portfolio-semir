@@ -12,12 +12,12 @@ const Index = () => {
     <>
       <Helmet>
         <title>QA Engineer Sarajevo | Testing Services - Semir K.</title>
-        <meta name="description" content="QA Engineer in Sarajevo with 4+ years in manual testing, Playwright automation, security & API testing. Available for freelance and full-time roles." />
+        <meta name="description" content="QA Engineer in Sarajevo with 5+ years in manual testing, Playwright automation, security & API testing. Available for freelance and full-time roles." />
         <link rel="canonical" href="https://portfoliosemir.com/" />
         <meta property="og:title" content="QA Engineer Sarajevo | Manual & Automation Testing" />
-        <meta property="og:description" content="QA Engineer in Sarajevo with 4+ years in manual testing, Playwright automation, security & API testing. Available for freelance and full-time roles." />
+        <meta property="og:description" content="QA Engineer in Sarajevo with 5+ years in manual testing, Playwright automation, security & API testing. Available for freelance and full-time roles." />
         <meta name="twitter:title" content="QA Engineer Sarajevo | Manual & Automation Testing" />
-        <meta name="twitter:description" content="QA Engineer in Sarajevo with 4+ years in manual testing, Playwright automation, security & API testing." />
+        <meta name="twitter:description" content="QA Engineer in Sarajevo with 5+ years in manual testing, Playwright automation, security & API testing." />
       </Helmet>
       <main className="min-h-screen bg-background">
       <Navigation />
