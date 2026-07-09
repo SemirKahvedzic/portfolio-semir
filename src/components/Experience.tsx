@@ -78,11 +78,21 @@ const Experience = () => {
 
   const certificates = [
     {
+      title: "Claude Code in Action",
+      issuer: "Anthropic",
+      date: "Apr 2026",
+      emoji: "🤖",
+      color: "bg-primary",
+      description: "Agentic coding with Claude Code: context, tools, MCP, GitHub workflows.",
+      file: "https://www.coursera.org/account/accomplishments/verify/DI646HSW76TC",
+      skills: ["Claude Code", "MCP", "AI Workflows"]
+    },
+    {
       title: "Web Application Pentesting",
       issuer: "TryHackMe",
       date: "Sep 2025",
       emoji: "🔓",
-      color: "bg-primary",
+      color: "bg-secondary",
       description: "31+ hours of web app penetration testing training.",
       file: "https://tryhackme-certificates.s3-eu-west-1.amazonaws.com/THM-W0KR2LMB4O.pdf",
       skills: ["Penetration Testing", "Web Security"]
@@ -92,7 +102,7 @@ const Experience = () => {
       issuer: "TryHackMe",
       date: "Aug 2025",
       emoji: "🛡️",
-      color: "bg-secondary",
+      color: "bg-accent",
       description: "45+ hours of cybersecurity fundamentals.",
       file: "https://tryhackme-certificates.s3-eu-west-1.amazonaws.com/THM-HLX9OKCHI7.pdf",
       skills: ["Security Fundamentals", "Risk Assessment"]
@@ -102,18 +112,28 @@ const Experience = () => {
       issuer: "IBM",
       date: "Aug 2025",
       emoji: "📈",
-      color: "bg-accent",
+      color: "bg-primary",
       description: "Digital marketing and SEO strategies.",
       file: "https://www.coursera.org/account/accomplishments/verify/165V6VXTRHL2",
       skills: ["SEO", "Content Marketing"]
+    },
+    {
+      title: "ChatGPT + Zapier: Automate Email Replies with AI",
+      issuer: "Coursera",
+      date: "Jul 2025",
+      emoji: "⚡",
+      color: "bg-secondary",
+      description: "AI-powered email automation and content strategy.",
+      file: "https://www.coursera.org/account/accomplishments/verify/IIOIP5SCFKDW",
+      skills: ["AI Automation", "Zapier", "ChatGPT"]
     },
     {
       title: "Playwright Python & Pytest",
       issuer: "Packt",
       date: "Apr 2025",
       emoji: "🎭",
-      color: "bg-primary",
-      description: "Web automation testing mastery.",
+      color: "bg-accent",
+      description: "Web automation, CI/CD with GitHub Actions, BDD.",
       file: "https://www.coursera.org/account/accomplishments/verify/C4XTJV2P8YYY",
       skills: ["Playwright", "Python", "Pytest"]
     },
@@ -122,20 +142,50 @@ const Experience = () => {
       issuer: "Google",
       date: "Feb 2024",
       emoji: "🔐",
-      color: "bg-secondary",
+      color: "bg-primary",
       description: "8 courses on cybersecurity foundations.",
       file: "https://www.coursera.org/account/accomplishments/specialization/EY4EJY3GAA5R",
       skills: ["Python", "Linux", "SQL"]
     },
     {
+      title: "C# & .NET for Beginners",
+      issuer: "Academy 387",
+      date: "Feb 2023",
+      emoji: "💻",
+      color: "bg-secondary",
+      description: "Fundamentals of C# and .NET including OOP and data structures.",
+      file: "",
+      skills: ["C#", ".NET", "OOP"]
+    },
+    {
       title: "Quality Assurance",
       issuer: "freeCodeCamp",
-      date: "2022",
+      date: "Nov 2022",
       emoji: "✅",
       color: "bg-accent",
-      description: "Comprehensive QA certification.",
+      description: "TDD, assertion libraries, functional and integration testing.",
       file: "https://www.freecodecamp.org/certification/kahvedzic-semir/quality-assurance-v7",
       skills: ["QA", "Test Automation"]
+    },
+    {
+      title: "Professional Software Testing",
+      issuer: "Academy 387",
+      date: "Apr 2022",
+      emoji: "🧪",
+      color: "bg-primary",
+      description: "Test planning, execution, defect lifecycle, SDLC integration.",
+      file: "",
+      skills: ["Test Planning", "SDLC", "Defect Management"]
+    },
+    {
+      title: "Responsive Web Design",
+      issuer: "freeCodeCamp",
+      date: "2022",
+      emoji: "🎨",
+      color: "bg-secondary",
+      description: "HTML5 and CSS3 fundamentals: flexbox, grid, and accessibility.",
+      file: "https://www.freecodecamp.org/certification/kahvedzic-semir/responsive-web-design",
+      skills: ["HTML5", "CSS3", "Accessibility"]
     }
   ];
 
