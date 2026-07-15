@@ -237,8 +237,8 @@ const Hero = () => {
           style={{ animationDelay: "0.8s" }}
         >
           {[
-            { value: "4+", label: "Years Experience" },
-            { value: "6", label: "Certifications" },
+            { value: "5+", label: "Years Experience" },
+            { value: "10", label: "Certifications" },
             { value: "11+", label: "Blog Articles" },
           ].map((stat) => (
             <div
