@@ -25,7 +25,7 @@ const projects = [
     description: "White-label attendance and time-off platform for small-to-mid-sized teams. Branding, leave types, holidays, and work week adapt to one company at runtime.",
     image: projectTimeoff,
     alt: "TimeOff App - white-label attendance and time-off management platform",
-    link: "https://timeoff.fun/",
+    link: "https://people.roarington.com/",
     company: "Personal"
   },
   {
