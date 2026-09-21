@@ -38,10 +38,17 @@ const Navigation = () => {
     }
 
     let ticking = false;
+    let rafId = 0;
+    let cancelled = false;
 
     const handleSectionScroll = () => {
       if (!ticking) {
-        requestAnimationFrame(() => {
+        rafId = requestAnimationFrame(() => {
+          ticking = false;
+          // Bail out if we navigated away before this frame ran, otherwise
+          // replaceState would append the hash to the new page's URL.
+          if (cancelled || window.location.pathname !== "/") return;
+
           // Must match DOM render order in Index.tsx: hero → projects → skills → experience → certifications → contact
           const sections = ["hero", "projects", "skills", "experience", "certifications", "contact"];
           const scrollPosition = window.scrollY + 120;
@@ -66,10 +73,8 @@ const Navigation = () => {
 
           const currentHash = window.location.hash.replace("#", "");
           if (currentHash !== newSection) {
-            window.history.replaceState(null, "", `#${newSection}`);
+            window.history.replaceState(null, "", `/#${newSection}`);
           }
-
-          ticking = false;
         });
         ticking = true;
       }
@@ -77,7 +82,11 @@ const Navigation = () => {
 
     window.addEventListener("scroll", handleSectionScroll, { passive: true });
     handleSectionScroll();
-    return () => window.removeEventListener("scroll", handleSectionScroll);
+    return () => {
+      cancelled = true;
+      cancelAnimationFrame(rafId);
+      window.removeEventListener("scroll", handleSectionScroll);
+    };
   }, [isHomePage]);
 
   // Close mobile menu on scroll + body class for hiding floaters
