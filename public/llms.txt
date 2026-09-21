@@ -11,6 +11,7 @@
 
 ## Blog
 
+- [How My QA Background Helps Me Build Applications From Scratch](/blog/how-qa-background-helps-build-applications-from-scratch): Moving from QA into development and why a testing mindset is a head start.
 - [How Vibe Coding Affects Developers and QA](/blog/how-vibe-coding-affects-developers-and-qa): Impact of AI-assisted "vibe coding" on developer workflows and QA practice.
 - [Human Skills Are the New Tech Skills](/blog/human-skills-are-the-new-tech-skills): Why soft skills matter in modern tech roles.
 - [QA Positions Explained — Complete Guide](/blog/qa-positions-explained-complete-guide): Overview of QA roles, titles, and responsibilities.

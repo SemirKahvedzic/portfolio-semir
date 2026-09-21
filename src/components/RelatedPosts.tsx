@@ -17,6 +17,27 @@ interface RelatedPostsProps {
 
 const allPosts: RelatedPost[] = [
   {
+    slug: "how-qa-background-helps-build-applications-from-scratch",
+    title: "How My QA Background Helps Me Build Applications From Scratch",
+    excerpt: "How years of breaking other people's code became an advantage when building apps from the first line.",
+    date: "September 21, 2026",
+    tags: ["QA to Developer", "Software Development"]
+  },
+  {
+    slug: "claude-code-jira-slack-mcp-workflow",
+    title: "Claude Code + Jira + Slack MCP: How It Works and Why It Matters",
+    excerpt: "How Claude Code connects to Jira and Slack via MCP connectors and what it unlocks for dev and QA.",
+    date: "May 19, 2026",
+    tags: ["Claude Code", "MCP Connectors"]
+  },
+  {
+    slug: "how-vibe-coding-affects-developers-and-qa",
+    title: "How Vibe Coding Affects Developers and Its Impact on QA",
+    excerpt: "What AI-generated code and looser specs mean for engineers and QA teams.",
+    date: "April 25, 2026",
+    tags: ["Vibe Coding", "QA Engineering"]
+  },
+  {
     slug: "human-skills-are-the-new-tech-skills",
     title: "Human Skills Are the New Tech Skills in 2026",
     excerpt: "Why critical thinking and communication matter more than coding in the age of AI.",

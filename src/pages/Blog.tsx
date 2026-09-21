@@ -11,6 +11,14 @@ import Footer from "@/components/Footer";
 const Blog = () => {
   const posts = [
     {
+      slug: "how-qa-background-helps-build-applications-from-scratch",
+      title: "How My QA Background Helps Me Build Applications From Scratch",
+      excerpt: "Moving from QA into development: how years of breaking other people's code became an advantage when building backend and frontend apps from the first line.",
+      date: "September 21, 2026",
+      readTime: "6 min read",
+      tags: ["QA to Developer", "Software Development", "Career Growth"]
+    },
+    {
       slug: "claude-code-jira-slack-mcp-workflow",
       title: "Claude Code + Jira + Slack MCP: How It Works and Why It Matters",
       excerpt: "How Claude Code connects to Jira and Slack via MCP connectors, what each integration unlocks, and why it transforms a developer and QA workflow.",
