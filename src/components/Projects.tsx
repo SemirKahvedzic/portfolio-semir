@@ -9,15 +9,15 @@ import projectAutoZuerich from "@/assets/project-auto-zuerich.webp";
 import projectMiILa from "@/assets/project-mi-i-la.webp";
 import projectM2indesign from "@/assets/project-m2indesign.webp";
 import projectTimeoff from "@/assets/project-timeoff.webp";
-import projectElleResidence from "@/assets/project-elle-residence.webp";
+import projectEllaSarajevo from "@/assets/project-ella-sarajevo.webp";
 
 const projects = [
   {
-    title: "ELLE Residence",
+    title: "Ella Sarajevo",
     description: "Luxury apartments website for a new residential collection in Sarajevo, featuring elegant visuals, multilingual content, and a smooth inquiry flow.",
-    image: projectElleResidence,
-    alt: "ELLE Residence - luxury apartments website in Sarajevo",
-    link: "https://www.elle-residence.com/",
+    image: projectEllaSarajevo,
+    alt: "Ella Sarajevo - luxury apartments website in Sarajevo",
+    link: "https://www.ellasarajevo.com/",
     company: "Personal"
   },
   {
