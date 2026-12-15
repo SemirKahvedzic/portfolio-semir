@@ -6,7 +6,7 @@ import MemphisShapes from "@/components/MemphisShapes";
 const profileHero = "/profile-hero-optimized.webp";
 import { useTypewriter } from "@/hooks/useTypewriter";
 
-const ROLES = ["🔍 QA Engineer", "🛡️ Security Tester", "🤖 Automation Expert", "🐛 Bug Hunter"];
+const ROLES = ["🧭 QA Lead", "🔍 QA Engineer", "🛡️ Security Tester", "🤖 Automation Expert", "🐛 Bug Hunter"];
 
 const Hero = () => {
   const [isFlipped, setIsFlipped] = useState(false);
@@ -126,7 +126,7 @@ const Hero = () => {
             >
               QA Engineer based in Sarajevo - available for freelance QA testing and full-time roles.
               Specialising in penetration testing, security assessment, and test automation.
-              5+ years of making software bulletproof. 💪
+              4+ years of making software bulletproof. 💪
             </p>
 
             {/* Quick links */}

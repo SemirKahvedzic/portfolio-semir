@@ -8,10 +8,22 @@ import weownLogo from "@/assets/weown-logo-96.webp";
 
 
 const Experience = () => {
-  const experiences = [
+  const experiences: {
+    title: string;
+    company: string;
+    companyUrl?: string;
+    logo?: string;
+    location: string;
+    period: string;
+    employmentType: string;
+    current: boolean;
+    color: string;
+    description: string;
+    technologies: string[];
+  }[] = [
     {
-      title: "QA Lead and Marketing Support",
-      company: "Roarington by TCCT",
+      title: "QA Lead & Marketing Support",
+      company: "Roarington",
       companyUrl: "https://roarington.com/",
       logo: roaringtonLogo,
       location: "Sarajevo",
@@ -19,8 +31,8 @@ const Experience = () => {
       employmentType: "Full Time",
       current: true,
       color: "bg-primary",
-      description: "Leading quality assurance at Roarington, working closely with developers to ensure quality across the entire stack. Own the end-to-end QA process - testing UI/UX, frontend, and backend to ensure a seamless, high-quality product. Conduct security code reviews to identify vulnerabilities and strengthen application safety. Monitor applications to ensure stability, performance, and a reliable user experience. Collaborate closely with the development team throughout the build and release cycle, and support the Marketing team by contributing to weekly newsletters and social media content.",
-      technologies: ["Jira", "Manual Testing", "QA Leadership", "Security Reviews", "UI/UX Testing", "Marketing Support"]
+      description: "Promoted from QA Engineer to lead quality assurance for Roarington's streaming and 3D platforms, owning QA strategy across the full stack, from UI/UX to backend security. I own end-to-end QA for UI/UX, frontend and backend across many releases, combining manual and automated testing (Playwright / PyTest) to keep regression coverage on every release. Introduced security code reviews that catch vulnerabilities before production, and set up application monitoring for stability and performance. I work alongside developers through the full build and release cycle and contribute to weekly newsletters and social media content for Marketing.",
+      technologies: ["QA Leadership", "Playwright", "PyTest", "Security Code Reviews", "Monitoring", "Jira", "Marketing Support"]
     },
     {
       title: "QA Engineer",
@@ -32,34 +44,34 @@ const Experience = () => {
       employmentType: "Full Time",
       current: false,
       color: "bg-primary",
-      description: "Conducting comprehensive testing including 3D showrooms, Digital Twins, and projects like the Basel Art Museum. Performing security testing using ZAP and SonarQube.",
-      technologies: ["3D Testing", "Digital Twins", "ZAP", "SonarQube", "Contentful", "HubSpot"]
+      description: "QA for immersive 3D experiences, Digital Twins and cultural projects such as the Basel Art Museum, with a strong focus on application security. Tested 3D showrooms and Digital Twin solutions, introduced security testing with OWASP ZAP and SonarQube, wrote manual test cases and built automated UI and regression tests with Playwright (Python) and PyTest. Also managed content in Contentful and supported marketing automation in HubSpot.",
+      technologies: ["3D Testing", "Digital Twins", "Playwright", "PyTest", "OWASP ZAP", "SonarQube", "Contentful", "HubSpot"]
     },
     {
-      title: "Software Quality Assurance Engineer",
+      title: "Software QA Engineer",
       company: "OVRLAY",
       companyUrl: "https://www.obsphera.ai/",
       logo: ovrlayLogo,
       location: "Sarajevo",
-      period: "Dec 2023 - Mar 2025",
+      period: "Jun 2024 - Mar 2025",
       employmentType: "Full Time",
       current: false,
       color: "bg-secondary",
-      description: "Focused on ensuring comprehensive software quality assurance for cutting-edge applications and platforms.",
-      technologies: ["QA Testing", "Software Quality", "Testing Methodologies"]
+      description: "Ensured the quality, performance and security of web applications and 3D Digital Twin experiences across browsers and devices. Covered cross-browser and cross-device testing via BrowserStack, ran load tests with k6 and security scans with OWASP ZAP and SonarQube, and tested 3D content and Digital Twin experiences. Implemented and validated analytics and tracking (GA, Matomo, GTM), contributed to WordPress/Webflow builds and reviewed Figma designs for UX issues.",
+      technologies: ["BrowserStack", "k6", "OWASP ZAP", "SonarQube", "Digital Twins", "GA / GTM", "Matomo", "Figma"]
     },
     {
-      title: "Software Quality Assurance Tester",
-      company: "WeOWN",
+      title: "Software QA Engineer",
+      company: "WeOwn",
       companyUrl: undefined,
       logo: weownLogo,
       location: "Sarajevo",
-      period: "May 2022 - Dec 2023",
+      period: "May 2022 - Jun 2024",
       employmentType: "Full Time",
       current: false,
       color: "bg-accent",
-      description: "Conducted penetration testing and security testing. Utilized Matomo, Azure DevOps, Postman API, and Swagger API for testing.",
-      technologies: ["Penetration Testing", "Security Testing", "Azure DevOps", "OWASP ZAP", "Blockchain"]
+      description: "Security-focused QA on a blockchain platform, covering penetration testing, API and load testing, and smart contract validation. Performed penetration and security testing on web apps and APIs (OWASP ZAP), tested APIs with Postman and Swagger, ran load tests with k6, and tested smart contracts and MetaMask integrations. Provided technical customer support via HubSpot and Zendesk while working in an Agile team on Azure DevOps.",
+      technologies: ["Penetration Testing", "OWASP ZAP", "Postman", "Swagger", "k6", "Blockchain", "MetaMask", "Azure DevOps"]
     },
     {
       title: "Technical Support / Content Editor",
@@ -71,8 +83,21 @@ const Experience = () => {
       employmentType: "Part Time",
       current: false,
       color: "bg-primary",
-      description: "Provided technical and customer support using HubSpot, Zendesk, and MetaMask. Managed content editing.",
-      technologies: ["HubSpot", "Zendesk", "MetaMask", "Technical Support"]
+      description: "Supported users and managed platform content, which gave me a deep understanding of the product before moving into QA. Provided first- and second-level technical support, handled content management, editing and validation for brand consistency, ran regression testing on content updates, and liaised with the Media team on content publishing, asset delivery and campaign support.",
+      technologies: ["Technical Support", "Content Editing", "Regression Testing", "Cross-team Collaboration"]
+    },
+    {
+      title: "Owner & Operator",
+      company: "Restoran Vrelo Bosne",
+      companyUrl: undefined,
+      logo: undefined,
+      location: "Sarajevo",
+      period: "Jan 2018 - Sep 2022",
+      employmentType: "Full Time",
+      current: false,
+      color: "bg-secondary",
+      description: "Founded and operated a full-service restaurant in Sarajevo. Managed day-to-day operations including staff, inventory and supplier relationships, oversaw customer experience, quality control and brand identity, and developed business strategy, budgeting and financial oversight.",
+      technologies: ["Operations", "Team Management", "Quality Control", "Budgeting"]
     }
   ];
 
@@ -148,6 +173,16 @@ const Experience = () => {
       skills: ["Python", "Linux", "SQL"]
     },
     {
+      title: "C# & .NET for Beginners",
+      issuer: "Academy 387",
+      date: "Feb 2023",
+      emoji: "💻",
+      color: "bg-secondary",
+      description: "C# and .NET fundamentals: OOP principles, data structures, application development basics.",
+      file: "",
+      skills: ["C#", ".NET", "OOP"]
+    },
+    {
       title: "Quality Assurance",
       issuer: "freeCodeCamp",
       date: "Nov 2022",
@@ -170,7 +205,7 @@ const Experience = () => {
     {
       title: "Responsive Web Design",
       issuer: "freeCodeCamp",
-      date: "2022",
+      date: "Apr 2021",
       emoji: "🎨",
       color: "bg-secondary",
       description: "HTML5 and CSS3 fundamentals: flexbox, grid, and accessibility.",
@@ -192,7 +227,7 @@ const Experience = () => {
               💼 My Journey
             </h2>
             <p className="text-xs sm:text-sm md:text-base text-muted-foreground max-w-2xl mx-auto px-2">
-              5+ years of breaking software and making it better!
+              4+ years of breaking software and making it better!
             </p>
           </div>
         </ScrollReveal>
@@ -210,14 +245,20 @@ const Experience = () => {
                   <div className="flex items-start gap-2.5 sm:gap-3 md:gap-4 mb-2 sm:mb-3">
                     <div className="flex-shrink-0">
                       <div className="w-10 h-10 sm:w-12 sm:h-12 md:w-14 md:h-14 rounded-lg sm:rounded-xl overflow-hidden border-2 border-foreground/10 bg-background p-1 sm:p-1.5">
-                        <img 
-                          src={exp.logo} 
-                          alt={`${exp.company} logo`} 
-                          className="w-full h-full object-contain"
-                          width="48"
-                          height="48"
-                          loading="lazy"
-                        />
+                        {exp.logo ? (
+                          <img
+                            src={exp.logo}
+                            alt={`${exp.company} logo`}
+                            className="w-full h-full object-contain"
+                            width="48"
+                            height="48"
+                            loading="lazy"
+                          />
+                        ) : (
+                          <div className="w-full h-full flex items-center justify-center text-muted-foreground" aria-hidden="true">
+                            <Briefcase className="w-1/2 h-1/2" />
+                          </div>
+                        )}
                       </div>
                     </div>
                     <div className="flex-1 min-w-0">
@@ -286,7 +327,7 @@ const Experience = () => {
         <div id="certifications" className="mt-12 sm:mt-16 md:mt-20">
           <ScrollReveal>
             <h3 className="text-lg sm:text-xl md:text-2xl font-heading font-bold mb-4 sm:mb-6 md:mb-8 text-center text-foreground">
-              🏆 10 Certifications
+              🏆 {certificates.length} Certifications
             </h3>
           </ScrollReveal>
           <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-3 sm:gap-4 md:gap-5">

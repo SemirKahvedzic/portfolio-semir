@@ -17,7 +17,7 @@ const Skills = () => {
       icon: <Bug className="w-5 h-5" />,
       color: "bg-primary",
       bgColor: "bg-primary/10",
-      skills: ["Manual Testing", "Penetration Testing", "Security Testing", "Performance Testing", "Load Testing", "3D Testing"]
+      skills: ["Manual Testing", "Penetration Testing", "Security Testing", "Performance Testing", "Load Testing", "Automated Testing", "API Testing", "3D Testing"]
     },
     {
       title: "Security & Cybersecurity",
@@ -31,7 +31,7 @@ const Skills = () => {
       icon: <Code className="w-5 h-5" />,
       color: "bg-accent",
       bgColor: "bg-accent/10",
-      skills: ["Azure DevOps", "Visual Studio Code", "Postman API", "Swagger API", "Python", "Playwright", "PyTest", "Webflow", "WordPress", "Figma", "Lovable"]
+      skills: ["Azure DevOps", "Visual Studio Code", "Postman API", "Swagger API", "Python", "Playwright", "PyTest", "Webflow", "WordPress", "Figma", "Lovable", "Jira", "Bitbucket", "SharePoint"]
     },
     {
       title: "Analytics & SEO",
@@ -52,7 +52,7 @@ const Skills = () => {
       icon: <Gauge className="w-5 h-5" />,
       color: "bg-accent",
       bgColor: "bg-accent/10",
-      skills: ["BrowserStack", "3D Models", "Unreal Engine", "Digital Twins", "WebApps", "Mobile Apps", "k6 Load Testing"]
+      skills: ["BrowserStack", "3D Models", "Unreal Engine", "Blender", "Digital Twins", "WebApps", "Mobile Apps", "k6 Load Testing"]
     }
   ];
 
